@@ -276,8 +276,7 @@ Each execution gets a collision-resistant, immutable directory under
 an atomic rename. The runner cleans up first, validates `run.json`, and publishes the
 raw usable reports as `worker-outputs.json`. Aborted and stale runs have
 `workerOutputs: null`. Validation failures remain staged for inspection. See the
-[`run-manifest` schema](../assets/run-manifest.schema.json) and
-[`fixtures`](../assets/fixtures/README.md).
+[`run-manifest` schema](../assets/run-manifest.schema.json).
 
 Correlation happens after publication. Verify and merge candidates directly into the
 plan documents, then cite the immutable run directory; there is no second correlated

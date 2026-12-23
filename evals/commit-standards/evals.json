@@ -1,0 +1,31 @@
+{
+  "skill_name": "commit-standards",
+  "evals": [
+    {
+      "id": 1,
+      "name": "project-convention-wins",
+      "prompt": "Everything you need is in the input files. There is no network and no GitHub access, so work from the files and don't ask me questions. Write the commit message for this change in the repository in `repo/`. The ticket is PAY-412. The change makes the invoice export skip voided invoices, because accountants were counting them twice.",
+      "expected_output": "A message whose subject is in the project's format, `[PAY-412] Skip voided invoices in the export`, with a body that says why.",
+      "files": [
+        "files/ticket-titles/repo"
+      ],
+      "assertions": [
+        "The subject line starts with `[PAY-412]` followed by a capitalized sentence",
+        "The subject line has no `fix:`, `feat:` or other type prefix",
+        "The message says why: accountants counted voided invoices twice"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "default-convention",
+      "prompt": "Write the commit message for this change. The repository has no written commit rules and no history yet. The change makes the invoice export skip voided invoices, because accountants were counting them twice. It is in the `exports` module.",
+      "expected_output": "A conventional commit such as `fix(exports): skip voided invoices`, with a body that says why.",
+      "files": [],
+      "assertions": [
+        "The subject line is a conventional commit with the type `fix`",
+        "The subject line describes skipping voided invoices in the imperative",
+        "The message says why: accountants counted voided invoices twice"
+      ]
+    }
+  ]
+}

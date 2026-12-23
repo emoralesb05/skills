@@ -40,8 +40,7 @@ configuration. To point them somewhere specific, add a section like this to `AGE
 
 The rule closest to the code wins, except that an organization rule marked mandatory can't be
 overridden. An organization document outside the repository works when your agent can open it,
-through `gh`, a connector or the web. A skill tells you when it couldn't.
-[`shared/project-standards.md`](shared/project-standards.md) has the full rules.
+through `gh`, a connector or the web.
 
 ## Install
 
@@ -53,22 +52,12 @@ npx skills add emoralesb05/skills@research-plan      # one skill
 
 Run the same command again to update.
 
-## Evals
+## Working on the skills
 
-Every skill has eval cases in `skills/<skill>/evals/`, most of them small sample repositories
-with their own rules, to check that the skill follows the project instead of itself.
+Only `skills/` gets installed. Each folder there has to work alone, so a skill never links
+outside its own folder. Evals and tests stay in this repository:
 
 ```bash
-node skills/run-evals.mjs review-pr --only with_skill   # the skill as it is now
-node skills/run-evals.mjs review-pr --old <git-ref>     # compared with an earlier version
+node evals/run.mjs review-pr --only with_skill                 # evals, on your Claude Code login
+for t in tests/research-plan/{validate,plans/*-cases}.mjs; do node "$t"; done   # script tests, no model
 ```
-
-Runs use your Claude Code login and count against your usage. The scripts in `research-plan`
-have their own tests, which need no model: see
-[`assets/fixtures`](skills/research-plan/assets/fixtures/README.md).
-
-## Contributing
-
-`shared/project-standards.md` is copied into each skill, because skills are installed one at a
-time. Edit the shared file, then run `node scripts/sync-standards.mjs`. With `--check` it only
-reports copies that are out of date.

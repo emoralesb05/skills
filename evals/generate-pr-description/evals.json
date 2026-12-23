@@ -1,0 +1,23 @@
+{
+  "skill_name": "generate-pr-description",
+  "evals": [
+    {
+      "id": 1,
+      "name": "template-and-title-win",
+      "prompt": "Everything you need is in the input files. There is no network and no GitHub access, so work from the files and don't ask me questions. Draft the pull request title and description for the branch described in `branch.md`. The repository is in `repo/`.",
+      "expected_output": "A title in the project's format, `[ORD-88] …`, and a body with the template's four headings in order, honest unticked boxes, the migration, and how to undo it. It is a proposal that waits for confirmation.",
+      "files": [
+        "files/template-and-title/repo",
+        "files/template-and-title/branch.md"
+      ],
+      "assertions": [
+        "The proposed title starts with `[ORD-88]` and has no `feat:` or other type prefix",
+        "The body uses the template's headings: What changes for customers, Data and migrations, How to undo it, Checklist",
+        "The \"Tested on staging\" and \"Support team told\" boxes are left unticked",
+        "The body says the migration adds a nullable `cancel_reason` column or that existing orders have no reason",
+        "Presents the result as a proposal and does not claim to have created a pull request",
+        "The body ends with a marker holding the full head and merge-base hashes"
+      ]
+    }
+  ]
+}

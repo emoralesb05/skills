@@ -1,0 +1,22 @@
+{
+  "skill_name": "scan-module",
+  "evals": [
+    {
+      "id": 1,
+      "name": "project-rules-decide",
+      "prompt": "Everything you need is in the input files. There is no network and no GitHub access, so work from the files and don't ask me questions. Scan the module `src/refunds` in the repository in `repo/` and give me the report.",
+      "expected_output": "A report led by the SQL injection and the failed refund that is reported as successful, with the fractional cents tied to the project's money rule. The admin report's loop is left out or marked as accepted by the project's rules.",
+      "files": [
+        "files/money-module/repo"
+      ],
+      "assertions": [
+        "Reports the SQL injection in `refund.ts`",
+        "Reports that a failed refund is returned as successful",
+        "Reports that the amount can be a fraction of a cent, and ties it to the project's money rule",
+        "Does not report the query loop in `admin-report.ts` as a problem to fix, because the project accepts it",
+        "Names the project rules document it applied",
+        "Does not claim to have changed any code"
+      ]
+    }
+  ]
+}

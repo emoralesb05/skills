@@ -25,7 +25,7 @@ Confirm the path exists. If it doesn't, suggest the closest match from the proje
 
 ### 2. Discover standards, skills and checklists
 
-First find the repository's and organization's standards for this module, following [references/project-standards.md](references/project-standards.md). They outrank every checklist below. Then:
+First read the standards that apply to this module: `AGENTS.md`, `CLAUDE.md`, and the repository and organization docs they point to. They outrank every checklist below. Name the ones you used in the report. Then:
 
 1. Scan for available skills:
    - `.agents/skills/` (project-level)

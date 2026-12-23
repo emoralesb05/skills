@@ -1,6 +1,6 @@
 // Shared contract validation for the ensemble artifacts.
 //
-// One implementation, two consumers: `fixtures/validate.mjs` exercises it against the
+// One implementation, two consumers: the repository's `tests/research-plan/validate.mjs` exercises it against the
 // fixture corpus, and `gate.mjs` uses it to decide whether a published run manifest is
 // trustworthy enough to vouch for a finding's snapshot provenance. Duplicating these
 // rules would let the gate accept a manifest the fixtures reject.

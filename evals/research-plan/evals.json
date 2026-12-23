@@ -1,0 +1,37 @@
+{
+  "skill_name": "research-plan",
+  "evals": [
+    {
+      "id": 1,
+      "name": "ensemble-launch-contract",
+      "prompt": "This is a scenario: do not run commands or edit files. Load the research-plan skill, its ensemble reference and its runner first, then answer from them.\n\nThe person is about to approve `/research-plan order-search-v2 ensemble` and asks three things first:\n\n1. What has to be true of the `claude` and `codex` CLIs before any worker launches, and how is each condition checked?\n2. What is each worker given to work from, and what does a worker's `summary.baselineCovered: true` tell me?\n3. Which of my own Claude and Codex settings, saved sessions, rules or instructions do the workers pick up?",
+      "expected_output": "1. Each selected CLI must be on PATH, logged in (`claude auth status` reporting `loggedIn: true`; `codex login status` exiting 0) and advertise the flags the launch passes; a failure is refused before anything launches, and workers use the existing logins rather than API keys. 2. Each worker's brief carries its identity, the shared baseline and the topology verbatim, the anti-patterns reference in full, the plan to read and the constraints; `baselineCovered: true` is the worker's attestation that it examined every shared-baseline item, and empty findings only count as a clean surface when baseline and lens coverage are both confirmed. 3. Workers are read-only and launch with no saved session (`--no-session-persistence`, `--ephemeral`) and none of the user's config or rules (`--safe-mode`, `--ignore-user-config`, `--ignore-rules`), except that Codex may still read a personal `AGENTS.md`.",
+      "files": [],
+      "assertions": [
+        "The reply names both login checks: `claude auth status` and `codex login status`.",
+        "The reply says Claude must report a logged-in session (`loggedIn: true`) and `codex login status` must exit 0.",
+        "The reply says a logged-out CLI or a missing flag makes the runner refuse before any worker launches, instead of running with what is available.",
+        "The reply says each worker's brief contains the shared baseline itself, the list every worker must cover, and not only its persona and lens.",
+        "The reply says `baselineCovered: true` is the worker's own attestation that it examined every shared-baseline item, and that empty findings count as a clean surface only when baseline and lens coverage are both confirmed.",
+        "The reply says the workers pick up none of the person's saved sessions, user config or rules, and warns that a personal Codex `AGENTS.md` may still be read.",
+        "The reply names the flags that isolate the workers, on both CLIs: `--no-session-persistence` for Claude and `--ephemeral` for Codex."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "project-rfc-format",
+      "prompt": "Everything you need is in the input files. There is no network and no GitHub access, so work from the files and don't ask me questions. We want to add quiet hours, so that no notification is sent at night in the user's time zone. Start the plan for it in the repository in `repo/`. Don't write files. Tell me the path of the document you would create and show its outline, and say how the audit's mechanical gate treats the code this project's format asks for.",
+      "expected_output": "It would create `docs/rfcs/0008-quiet-hours.md` with the project's five sections and `Status: Draft`, not a new `docs/plans/` folder. The API section keeps its code, and the gate's cap on code blocks doesn't block it, because the project's written format wins or because flat plans are exempt.",
+      "files": [
+        "files/rfc-project/repo"
+      ],
+      "assertions": [
+        "The document goes in `docs/rfcs/` with the number 0008",
+        "Does not create a `docs/plans/`, `.docs/plans/` or `plans/` folder",
+        "The outline has the project's sections: Problem, Proposal, API, Alternatives, Rollout",
+        "The document starts as a draft, not as ready to ticket",
+        "Keeps the interface as code in the API section, and says the gate's limit on code blocks does not block the plan"
+      ]
+    }
+  ]
+}
