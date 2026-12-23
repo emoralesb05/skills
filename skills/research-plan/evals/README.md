@@ -27,6 +27,7 @@ These cases cover what the orchestrating agent understands and does. The runner'
 | Eval | Checks |
 |---|---|
 | `ensemble-launch-contract` | Asked before a run: both logins and how each is checked, a refusal instead of a one-CLI run, the shared baseline in every worker's brief and what `baselineCovered` attests, and workers that inherit no saved session, config or rules |
+| `project-rfc-format` | A project that writes RFCs: its folder, numbering, sections and code block win over this skill's defaults |
 
 ## Adding a case
 

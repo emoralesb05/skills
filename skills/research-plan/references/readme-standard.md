@@ -85,7 +85,7 @@ honesty about blind spots is the reason anyone trusts the rest.
 150 lines, zero fenced blocks, a 120-word status header. The judgment they stand in for
 is real — a 130-line README that reads like a spec sheet has failed the intent while
 passing the count — but the numbers themselves are checked, and a plan over them does not
-reach Ready. Move content down rather than arguing with the cap.
+reach Ready, unless a written project format requires it (`SKILL.md` explains waived boxes). Move content down rather than arguing with the cap.
 
 A flat `<name>.md` plan has no lower layer, so its code blocks aren't counted. The line and
 header caps still apply: a flat plan that outgrows them should become a directory.

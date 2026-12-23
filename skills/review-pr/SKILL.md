@@ -50,8 +50,10 @@ gh pr diff <n>
 gh pr checks <n>
 ```
 
-If `gh pr` commands are refused, read the same data with `gh api repos/{owner}/{repo}/pulls/<n>`,
-and fetch every page of any list.
+If `gh pr` commands are refused, read the same data with `gh api` under `repos/{owner}/{repo}/`,
+and fetch every page of any list: `pulls/<n>`, `pulls/<n>/files`, `pulls/<n>/reviews`,
+`pulls/<n>/comments`, `issues/<n>/comments`, `commits/<head>/check-runs` and
+`commits/<head>/status`. Take the diff from git.
 
 - Record the head commit. The review is about that commit and says so.
 - Read the description, linked issues, and all existing reviews and comments.
@@ -61,11 +63,15 @@ and fetch every page of any list.
   decide what is required here: architecture, security, testing, which checks to run, what
   blocks a merge. This skill's references fill in what they leave open.
 - Check that CI ran on this commit. A check that never ran isn't a pass. If one is red, see
-  whether it is also red on the base before blaming this change.
+  whether it is also red on the base before blaming this change. If the repository has no CI, run
+  its checks yourself. If it has none, say so. That alone doesn't change the verdict.
 - If the base isn't the default branch, the pull request is stacked. Note which others it
   depends on, and don't report what an earlier one already provides.
 
-If this skill reviewed the pull request before, follow *Re-review* below.
+If there is an earlier review by this skill, on the pull request, in the conversation or given by
+the user, follow *Re-review* below. If the user asks for only part of the change, such as
+everything since a commit, review that part, read the rest as context, and state the scope
+beside the verdict.
 
 ### 2. Plan the depth
 
@@ -89,7 +95,8 @@ thrown away waste the author's time.
 ### 4. Read the change
 
 Read each changed file in full, not only the diff, starting with core logic, then types and
-schemas, UI, tests and configuration. Cover the baseline and the lenses the plan picked from
+schemas, UI, tests and configuration. For generated files and synced copies, read the source and
+check that the copies match it. Cover the baseline and the lenses the plan picked from
 [references/lenses.md](references/lenses.md). Then leave the diff and ask:
 
 - **What calls this, and what no longer does?** Zero callers is a reason to look further, for
@@ -179,6 +186,9 @@ of a good change is a good review.
 | **Changes needed** | At least one Important finding is open |
 | **Waiting on a decision** | Only decisions are open |
 | **Not fully verified** | Nothing blocking was found, but a check that matters couldn't run |
+
+When several fit, use the first that applies in this order: Changes needed, Waiting on a decision,
+Not fully verified, Ready to merge.
 
 End by offering what fits: post the review, or fix the findings if this is the user's own pull
 request. Start neither without their word.

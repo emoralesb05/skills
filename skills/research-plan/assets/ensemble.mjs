@@ -177,6 +177,26 @@ function removeEmptyRunDirs() {
   }
 }
 
+// An interrupted run must not leave paid workers going or a locked worktree behind.
+const running = new Set()
+let interrupted = false
+for (const [signal, code] of [['SIGINT', 130], ['SIGTERM', 143], ['SIGHUP', 129]]) {
+  process.on(signal, async () => {
+    if (interrupted) return
+    interrupted = true
+    log(`${signal}: stopping ${running.size} worker(s)`)
+    // `timeout` passes the signal on to the CLI it wraps.
+    const closed = Promise.all([...running].map((p) => new Promise((done) => p.once('close', done))))
+    for (const p of running) p.kill('SIGTERM')
+    await Promise.race([closed, new Promise((done) => setTimeout(done, 10_000))])
+    for (const p of running) p.kill('SIGKILL')
+    cleanupWorktree()
+    removeEmptyRunDirs()
+    log(`interrupted, nothing published${existsSync(staging) ? `; partial output is in ${staging}` : ''}${cleanupSucceeded ? '' : ` (${cleanupError})`}`)
+    process.exit(code)
+  })
+}
+
 function terminate(status, extra = {}) {
   cleanupWorktree()
 
@@ -249,7 +269,7 @@ try {
   if (snap.snapshotMode === 'materialized') {
     // Untrimmed, unlike `sh`: a patch can end in a blank context line, and losing it is a
     // corrupt patch.
-    const patch = execFileSync('git', ['diff', '--binary', 'HEAD', '--', planPath], { cwd: planDir, maxBuffer: 1 << 28 })
+    const patch = execFileSync('git', ['diff', '--binary', '--no-ext-diff', '--src-prefix=a/', '--dst-prefix=b/', 'HEAD', '--', planPath], { cwd: planDir, maxBuffer: 1 << 28 })
     if (patch.length) execFileSync('git', ['apply', '--whitespace=nowarn'], { cwd: worktree, input: patch })
     // Same exclusion as the hash: `.research-runs` is the audit trail, not the plan, and
     // copying it in would put a previous run's records inside the tree being audited.
@@ -320,10 +340,13 @@ try {
          '--cd', worktree, '--output-schema', schemaPath, '-o', join(dir, 'output.json'), '--json']
     const out = [], err = []
     const p = spawn(TIMEOUT_BIN, args, { cwd: worktree })
+    running.add(p)
     p.stdin.end(brief(w))
     p.stdout.on('data', (d) => out.push(d))
     p.stderr.on('data', (d) => err.push(d))
     p.on('close', (code) => {
+      running.delete(p)
+      if (interrupted) return // the signal handler ends the run; don't start a retry
       writeFileSync(join(dir, w.cli === 'claude' ? 'envelope.json' : 'events.jsonl'), Buffer.concat(out))
       writeFileSync(join(dir, 'stderr.log'), Buffer.concat(err))
       done({ dir, code, durationMs: Date.now() - t0 })

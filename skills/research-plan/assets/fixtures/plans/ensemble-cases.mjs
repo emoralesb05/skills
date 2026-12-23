@@ -59,6 +59,7 @@ const fakeCli = (cli) => [
   '  findings: [], openQuestions: [], coverageGaps: [],',
   '}',
   "if (env.FIXTURE_MOVES_HEAD) require('node:child_process').execFileSync('git', ['commit', '-q', '--allow-empty', '-m', 'moved'], { cwd: env.FIXTURE_MOVES_HEAD })",
+  "if (env.FIXTURE_HANGS) { writeFileSync(env.FIXTURE_HANGS, String(process.pid)); setInterval(() => {}, 1000); return }",
   'if (env.FIXTURE_CAPTURE) {',
   "  writeFileSync(join(env.FIXTURE_CAPTURE, report.workerId + '.json'), JSON.stringify({ args, brief }))",
   '}',
@@ -105,7 +106,7 @@ function withFakeRunner(fn) {
       const sent = JSON.parse(readFileSync(join(capture, name), 'utf8'))
       return [sent.brief.match(/^cli: (.+)$/m)[1], sent]
     }))
-    fn({ root, plan, git, run, launched })
+    fn({ root, plan, git, run, launched, bin })
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
@@ -166,6 +167,27 @@ test('a run whose head moved publishes a stale manifest that offers no evidence'
     if (!id) throw new Error(`nothing published: ${stderr}`)
     const manifest = JSON.parse(readFileSync(join(base, sha, id, 'run.json'), 'utf8'))
     if (manifest.status !== 'stale' || manifest.workerOutputs !== null) throw new Error(JSON.stringify(manifest.status))
+  })
+})
+
+test('an interrupted run stops its worker and removes its worktree', () => {
+  withFakeRunner(({ root, plan, bin }) => {
+    const pidFile = join(root, 'worker.pid')
+    // The runner needs an event loop to receive the signal, so a shell drives it.
+    const script = `node "$1" "$2" --selection codex & r=$!
+      for i in $(seq 100); do [ -s "$3" ] && break; sleep 0.1; done
+      kill -TERM $r; wait $r; echo "exit $?"`
+    const out = execFileSync('bash', ['-c', script, 'x', RUNNER, plan, pidFile], {
+      cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
+      env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, FIXTURE_HANGS: pidFile },
+    })
+    if (!out.includes('exit 143')) throw new Error(out)
+    const pid = Number(readFileSync(pidFile, 'utf8'))
+    let alive = true
+    try { process.kill(pid, 0) } catch { alive = false }
+    if (alive) { process.kill(pid, 'SIGKILL'); throw new Error('the worker outlived the runner') }
+    const trees = execFileSync('git', ['worktree', 'list'], { cwd: root, encoding: 'utf8' }).trim().split('\n')
+    if (trees.length !== 1) throw new Error(`worktree left behind: ${trees[1]}`)
   })
 })
 

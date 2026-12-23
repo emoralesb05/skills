@@ -61,7 +61,7 @@ export function build(root) {
   }
   const P = 'plans'
 
-  w(`${P}/INDEX.md`, `# Plans\n\n- [clean](./clean/README.md)\n- [drifted](./drifted/README.md)\n- [undetermined](./undetermined/README.md)\n- [expired](./expired/README.md)\n- [archived](./archived/README.md)\n- [anchors](./anchors/README.md)\n- [dirlink](./dirlink/README.md)\n- [verdicts](./verdicts/README.md)\n- [badpath](./badpath/README.md)\n- [unvouched](./unvouched/README.md)\n- [fresh](./fresh/README.md)\n- [stubvouch](./stubvouch/README.md)\n- [solovouch](./solovouch/README.md)\n- [noevidence](./noevidence/README.md)\n- [sibling](./sibling/README.md)\n- rechecked, mentioned, retagged, dashes, dashdead, barelink, wrapped, committed, editedprobe, flat\n`)
+  w(`${P}/INDEX.md`, `# Plans\n\n- [clean](./clean/README.md)\n- [drifted](./drifted/README.md)\n- [undetermined](./undetermined/README.md)\n- [expired](./expired/README.md)\n- [archived](./archived/README.md)\n- [anchors](./anchors/README.md)\n- [dirlink](./dirlink/README.md)\n- [verdicts](./verdicts/README.md)\n- [badpath](./badpath/README.md)\n- [unvouched](./unvouched/README.md)\n- [fresh](./fresh/README.md)\n- [stubvouch](./stubvouch/README.md)\n- [solovouch](./solovouch/README.md)\n- [noevidence](./noevidence/README.md)\n- [sibling](./sibling/README.md)\n- rechecked, mentioned, retagged, dashes, dashdead, barelink, wrapped, committed, editedprobe, flat, uncommitted, inprogress, terms, unparsed\n`)
   w(`${P}/sibling/README.md`, `# Sibling\n\n> **Status:** 📋 Plan\n> **Related:** [dirlink](../dirlink)\n`)
 
   const research = (id, extra, probe = 'probe 01') =>
@@ -175,7 +175,14 @@ export function build(root) {
   // --- rfcs / listed: a plans README that is a writing guide, and one that is an index
   w('rfcs/README.md', '# RFCs\n\nNumber them in order. See the [template](https://example.invalid/t).\n')
   w('listed/README.md', '# Plans\n\n- [A](./0001-a.md)\n')
+  w('guide/README.md', '# RFCs\n\nFor an example, see [A](./0001-a.md).\n')
+  for (const name of ['0001-a', '0002-b', '0003-c', '0004-d']) w(`guide/${name}.md`, readme(name, 'Body.'))
   for (const dir of ['rfcs', 'listed']) for (const name of ['0001-a', '0002-b']) w(`${dir}/${name}.md`, readme(name, 'Body.'))
+
+  // --- terms / unparsed: ids that aren't findings, and findings that aren't parsed
+  w(`${P}/terms.md`, readme('Terms', 'Move the files to S3 in Q3.'))
+  w(`${P}/unparsed/README.md`, readme('Unparsed', 'Decided per F1.'))
+  w(`${P}/unparsed/RESEARCH.md`, '# Research\n\n- F1: the queue drops messages (**measured**)\n')
 
   // --- flat: one file, with a code block
   w(`${P}/flat.md`, readme('Flat', '```sql\nselect 1;\n```'))
@@ -247,6 +254,15 @@ export function build(root) {
   // uncommitted - the gate reads the working tree, which is the mid-loop reality this
   // case represents. Stamping it earlier made the fixture pass under the old code too,
   // proving nothing.
+  for (const name of ['uncommitted', 'inprogress']) {
+    w(`${P}/${name}/README.md`, readme(name, 'Decided per [F1](./RESEARCH.md#f1).'))
+    w(`${P}/${name}/RESEARCH.md`, research('F1', ''))
+    w(`${P}/${name}/probes/01-a.ts`, probe('src/kept.ts'))
+    const id = execFileSync('node', [SNAPSHOT, join(root, P, name), '--publish'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+    w(`${P}/${name}/RESEARCH.md`, research('F1', '').replaceAll('SNAP', '`' + id + '`'))
+  }
+  w(`${P}/uncommitted/probes/01-a.ts`, probe('src/kept.ts') + 'export const threshold = 43\n')
+
   const headNow = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim()
   const fr = join(root, P, 'fresh', 'RESEARCH.md')
   writeFileSync(fr, execFileSync('cat', [fr], { encoding: 'utf8' }).replaceAll('SNAP', '`' + headNow + '`'))

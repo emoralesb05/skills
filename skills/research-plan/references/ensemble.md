@@ -160,6 +160,10 @@ worker that cannot execute is `degraded`, never `ok`. Existing findings are fram
 claims to reverify. Workers are read-only, their returned identity must match their
 assignment, and invalid output gets one fresh retry.
 
+A run can take half an hour: 15 minutes for each attempt (`--timeout`), and one retry. Start it
+in the background, or give the shell a longer limit than that. Stopping the runner stops its
+workers and removes the worktree.
+
 Preflight fails rather than degrades. Each selected CLI must be on `PATH`, logged in
 (`claude auth status` reporting `loggedIn: true`; `codex login status` exiting `0`), and
 advertise every flag the launch depends on. Workers run on that existing login — no API
@@ -279,8 +283,12 @@ Correlation happens after publication. Verify and merge candidates directly into
 plan documents, then cite the immutable run directory; there is no second correlated
 ledger inside the run to mutate or reconcile.
 
-Add `.research-runs/` to the project's gitignore unless the team wants the audit trail
-committed.
+**Commit the published records with the plan.** A `<sha>+<diffHash12>` stamp is only valid
+while its record exists, so in a clone without `.research-runs/` the gate fails and the
+findings have to be measured again. Ignore only the working folders, `.research-runs/**/.tmp-*`
+and `.research-runs/**/.wt-*`. If the team keeps the whole folder out of git, say that the
+stamps verify in this checkout only. An ensemble record holds the workers' raw logs, so check
+them for anything that shouldn't be in the repository before committing.
 
 **`ensemble` with `audit`.** The authored plan stays untouched, but a real run publishes
 its raw audit trail and that write must be disclosed. Use solo audit if even that is

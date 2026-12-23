@@ -156,7 +156,7 @@ function knownSnapshots() {
         let m
         try { m = JSON.parse(readFileSync(full, 'utf8')) } catch { continue }
         if (!vouches(m, full)) continue
-        out.set(m.snapshotId, m.changedFiles ?? {})
+        out.set(m.snapshotId, m.changedFiles ?? out.get(m.snapshotId) ?? null)
       }
     }
   }
@@ -284,7 +284,12 @@ const adoption = (total, adopted) => (total > 0 && adopted === 0 ? 'adoption' : 
 
 const citedIds = new Set([...unfenced(README).matchAll(ID)].map((m) => m[1]))
 // A checker that parsed nothing must say so. `0/0` is never a pass - see anti-patterns § 10.
-const blind = RESEARCH && findings.length === 0 && citedIds.size > 0
+// `S3`, `Q3` and `P95` look like finding ids too, so a citation alone isn't proof that
+// findings exist. A bold provenance tag is, and so is an entry that starts with an id in a
+// RESEARCH.md, which exists to hold findings.
+const holdsFindings = RESEARCH && (/\*\*[^*\n]*\b(?:measured|decided|asserted|build-gated)\b[^*\n]*\*\*/i.test(unfenced(RESEARCH)) ||
+  (isDir && /^(?:#{1,6}|[-*|])\s*(?:finding\s+)?\**[A-Z]{1,3}\d+\b/im.test(unfenced(RESEARCH))))
+const blind = holdsFindings && findings.length === 0 && citedIds.size > 0
 const blindMsg = `BLIND: parsed 0 findings from RESEARCH.md but README cites ${citedIds.size} id(s) — ` +
   `the checker could not read this plan's finding format, so nothing here was checked`
 
@@ -383,18 +388,25 @@ const blindMsg = `BLIND: parsed 0 findings from RESEARCH.md but README cites ${c
       !existsSync(resolve(repoRoot, t)))
     if (unresolved.length) { badPaths.push({ f, paths: unresolved }); continue }
 
-    const behind = Number(git(['rev-list', '--count', `${f.sha}..HEAD`]) ?? 0)
-    if (git(['rev-list', '--count', `${f.sha}..HEAD`]) === null) continue // sha-stamped owns it
-    if (behind === 0) continue
+    if (git(['cat-file', '-e', `${f.sha}^{commit}`]) === null) continue // sha-stamped owns it
     const rel = relative(repoRoot, planDir)
     const probeRel = rel.startsWith('..') ? null : join(rel, relative(planDir, probeFile))
     const paths = [...touches, ...(probeRel ? [probeRel] : [])]
-    // A dirty stamp's base commit predates the measured files, so committing them shows up
-    // as a change. One that is byte-for-byte what the snapshot recorded has not drifted.
-    const measuredAs = knownSnaps.get(f.snapshotId) ?? {}
-    const changed = (gitRoot(['diff', '--name-only', '--no-renames', '-z', `${f.sha}..HEAD`, '--', ...paths]) ?? '')
-      .split('\0').filter(Boolean)
-      .filter((p) => !(p in measuredAs) || measuredAs[p] !== gitRoot(['rev-parse', '-q', '--verify', `HEAD:${p}`]))
+    // Compare what is on disk, not only what is committed: a fix pass edits probes before
+    // anyone commits them. A dirty stamp's base commit predates the measured files, so its
+    // record says what they were. One that is still byte-for-byte that has not drifted.
+    const list = (args) => (gitRoot(args) ?? '').split('\0').filter(Boolean)
+    const measuredAs = f.snapshotId?.includes('+') ? knownSnaps.get(f.snapshotId) : {}
+    const under = (p) => paths.some((t) => p === t || p.startsWith(`${t.replace(/\/$/, '')}/`))
+    const onDisk = (p) => (existsSync(join(repoRoot, p)) ? gitRoot(['hash-object', '--', p]) : null)
+    const changed = measuredAs
+      ? [...new Set([
+          ...list(['diff', '--name-only', '--no-renames', '-z', f.sha, '--', ...paths]),
+          ...list(['ls-files', '-o', '--exclude-standard', '-z', '--', ...paths]),
+          ...Object.keys(measuredAs).filter(under),
+        ])].filter((p) => !(p in measuredAs) || measuredAs[p] !== onDisk(p))
+      // A record from before changedFiles existed can only be compared by commit.
+      : list(['diff', '--name-only', '--no-renames', '-z', `${f.sha}..HEAD`, '--', ...paths])
     if (changed.length) drifted.push({ f, first: changed[0] })
   }
 
@@ -490,13 +502,20 @@ const blindMsg = `BLIND: parsed 0 findings from RESEARCH.md but README cites ${c
   }
 
   const plansRoot = dirname(planPath)
-  // A README is an index only when it lists some plan. Otherwise it is a guide to writing
-  // them, and asking for an entry there would be this skill's rule, not the project's.
+  // A README is an index only when it lists at least half of the other plans. Otherwise it is
+  // a guide to writing them, perhaps with an example, and asking for an entry there would be
+  // this skill's rule, not the project's.
   const plans = readdirSync(plansRoot, { withFileTypes: true })
     .filter((e) => !e.name.startsWith('.') && (e.isDirectory() || e.name.endsWith('.md')) && !['INDEX.md', 'README.md'].includes(e.name))
     .map((e) => e.name.replace(/\.md$/, ''))
-  const isIndex = (f) => existsSync(f) && (basename(f) === 'INDEX.md' ||
-    [...readFileSync(f, 'utf8').matchAll(/\]\(([^)\s]+)/g)].some((m) => plans.includes(m[1].replace(/^\.\//, '').split(/[/#]/)[0].replace(/\.md$/, ''))))
+  const others = plans.filter((p) => p !== basename(planPath).replace(/\.md$/, ''))
+  const isIndex = (f) => {
+    if (!existsSync(f)) return false
+    if (basename(f) === 'INDEX.md') return true
+    const linked = new Set([...readFileSync(f, 'utf8').matchAll(/\]\(([^)\s]+)/g)]
+      .map((m) => m[1].replace(/^\.\//, '').split(/[/#]/)[0].replace(/\.md$/, '')))
+    return others.length > 0 && others.filter((p) => linked.has(p)).length * 2 >= others.length
+  }
   const index = ['INDEX.md', 'README.md'].map((f) => join(plansRoot, f)).find(isIndex)
   const name = basename(planPath).replace(/\.md$/, '')
   if (index && resolve(index) !== resolve(planPath)) {

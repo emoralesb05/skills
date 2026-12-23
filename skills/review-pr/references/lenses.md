@@ -27,11 +27,13 @@ other problems you meet on the way.
 | **State and failure** | Background jobs, queues, webhooks, caches, streams, retries, shared state | What happens when it runs twice, at the same time, halfway or late. A dependency's failure that looks like an empty result. Missing cleanup and time limits |
 | **Data** | Migrations, backfills, changed stored shapes, large reads | Locks on busy tables. Safe re-runs. Old rows under new code, and new rows under old code. Time zones and cutoffs. Memory and cost at real size. A way back |
 | **Product flow** | Screens, copy, emails, flags, prompts, anything users meet | The whole path from where users start to where it ends. Loading, empty and error states. Accessibility. Who sees it with the flag off. Whether anyone would notice it failing |
+| **Instructions** | Docs, prompts, skills or runbooks that people or agents follow | Two places that contradict each other. A command, flag, path or default that doesn't match the code. A step that can't be done as written. An exception stated once and ignored elsewhere |
 
 If several match and only one is planned, take the highest in the table.
 
 ## Changes to prompts, agents and models
 
-Tests rarely cover these. Name the evaluation that measures the behavior, say whether the
-author ran it on the model that ships, and whether it reaches what the change adds. Report that
+Tests rarely cover these. Name the evaluation that measures the behavior, say whether it
+reaches what the change adds, and whether there is a recorded result on the model that ships.
+A statement that it ran, without the result, isn't one. Report that
 under *Checks*. Don't start a paid run without asking.

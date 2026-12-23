@@ -38,7 +38,8 @@ commit that was reviewed:
 
 Find it by that marker **and** your own account, since anyone can paste a marker. Then update it
 with `PATCH repos/{owner}/{repo}/issues/comments/{id}`. If there is none, create it with
-`gh pr comment <n> --body-file <file>`.
+`gh pr comment <n> --body-file <file>`, or
+`gh api repos/{owner}/{repo}/issues/<n>/comments -F body=@<file>`.
 
 ## The inline threads
 

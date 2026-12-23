@@ -98,7 +98,7 @@ Usually that identity is a commit SHA. When the measurement was taken against an
 tree measured was not the tree that SHA names. Stamp those with a snapshot id,
 `<sha>+<diffHash12>`, computed and published by
 [`assets/snapshot.mjs`](../assets/snapshot.mjs). Committing the plan afterwards doesn't
-stale them, as long as the measured files are committed unchanged.
+stale them, as long as the measured files are unchanged and the record is committed too.
 
 Concretely, when advancing a plan:
 
