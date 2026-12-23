@@ -3,7 +3,7 @@
 Test cases for the skill in the [Agent Skills eval format](https://agentskills.io/skill-creation/evaluating-skills): `evals.json` holds each prompt, its expected output, and its assertions.
 
 ```
-evals/
+evals/research-plan/
 ├── evals.json     # the test cases
 └── checks.json    # a regex, with drafts it must pass and fail, for each assertion code can check
 ```

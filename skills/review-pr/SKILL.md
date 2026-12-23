@@ -59,7 +59,8 @@ and fetch every page of any list: `pulls/<n>`, `pulls/<n>/files`, `pulls/<n>/rev
 - Read the description, linked issues, and all existing reviews and comments.
 - **Find the standards this repository and its organization review against.** Start at
   `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md` and `REVIEW.md`, and follow what they point to,
-  including organization docs kept in another repository or a wiki. The rule closest to the
+  including organization docs kept in another repository or a wiki. If they point nowhere, look
+  in `docs/`, `architecture/` and `adr/`. The rule closest to the
   code wins, unless an organization rule is marked mandatory. If you can't open one that
   matters, say so instead of guessing what it says. Read the repository's own
   at the base commit (`git show <base>:<path>`), so the change can't alter its own rules. They

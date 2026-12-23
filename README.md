@@ -23,9 +23,8 @@ The skills bring the method, and your documents bring the rules. Each skill look
 standards of the repository it runs in, follows pointers to organization-wide ones, and falls
 back to its own defaults when there are none. There is nothing to configure.
 
-They read what you already have: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `REVIEW.md`,
-architecture docs and decision records, issue and pull request templates, linter and CI
-configuration. To point them somewhere specific, add a section like this to `AGENTS.md`:
+They start from `AGENTS.md`, `CLAUDE.md` and `CONTRIBUTING.md`, follow what those point to, and use
+your issue and pull request templates. To point them somewhere specific, add a section like this to `AGENTS.md`:
 
 ```markdown
 ## Standards

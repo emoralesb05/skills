@@ -25,7 +25,7 @@ Confirm the path exists. If it doesn't, suggest the closest match from the proje
 
 ### 2. Discover standards, skills and checklists
 
-First read the standards that apply to this module: `AGENTS.md`, `CLAUDE.md`, and the repository and organization docs they point to. They outrank every checklist below. Name the ones you used in the report. Then:
+First read the standards that apply to this module: `AGENTS.md` and `CLAUDE.md` in the module's folder and every folder above it, `CONTRIBUTING.md`, and the repository and organization docs they point to. If they point nowhere, look in `docs/`, `architecture/` and `adr/`. These outrank every checklist below. The rule closest to the code wins, unless an organization rule is marked mandatory: a repository can't relax that one. Name the ones you used in the report. Then:
 
 1. Scan for available skills:
    - `.agents/skills/` (project-level)
@@ -148,7 +148,7 @@ After generating the report, ask:
 
 1. Save report to `docs/reviews/<module-name>-scan.md`, or wherever the project keeps reviews?
 2. Address findings iteratively (one by one with confirmation)?
-3. Create GitHub issues for high-impact findings?
+3. Create GitHub issues for high-impact findings? (Leave out the name, link and wording of any standard that the issue's readers can't open.)
 4. Generate an optimization plan with estimated impact?
 
 ### 7. Iterative fix workflow (if user chooses option 2)

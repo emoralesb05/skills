@@ -78,12 +78,12 @@ Otherwise use the existing `.docs/plans/`, `docs/plans/` or `plans/`, and defaul
 exemplar, **and the project's principles** — the architecture and convention docs of the
 repository and its organization are the *constitution* every plan must respect, alongside
 what the repo actually does in practice. Start at `AGENTS.md`, `CLAUDE.md` and
-`CONTRIBUTING.md`, and follow what they point to, including organization docs kept elsewhere.
+`CONTRIBUTING.md`, and follow what they point to, including organization docs kept elsewhere. If they point
+nowhere, look in `docs/`, `architecture/` and `adr/`.
 The rule closest to the code wins, unless an organization rule is marked mandatory.
 
-Record the **plan snapshot identity**:
-
-`<skill>` is the folder this file is in, wherever it was installed.
+Record the **plan snapshot identity**. `<skill>` is the folder this file is in, wherever it was
+installed:
 
 ```bash
 node <skill>/assets/snapshot.mjs <plan-dir>            # print it

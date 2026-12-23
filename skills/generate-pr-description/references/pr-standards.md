@@ -115,7 +115,7 @@ Before presenting the body, run a compression pass:
 2. Collapse overlapping headings; prefer no more than four main sections, except when an explicit breaking-change or migration section is needed.
 3. Keep only the two to four highest-value reviewer focus points.
 4. Include verification results and remaining checks that materially affect confidence or action. Omit low-signal green checks and speculative nice-to-haves.
-5. Link to architecture documents, issues, and runbooks instead of repeating their detail.
+5. Link to architecture documents, issues, and runbooks that the pull request's readers can open instead of repeating their detail.
 6. Remove file inventories, code-comment-level mechanics, repeated caveats, exhaustive risk-category recitals, and commit chronology.
 
 On refresh, aim to reduce a diary-like or repetitive body by roughly 25–40% while preserving every unique, still-valid rationale, constraint, issue link, and operational warning. Do not shorten for its own sake when the existing body is already concise or when the reduction would erase consequential context.

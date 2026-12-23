@@ -18,6 +18,23 @@
         "Presents the result as a proposal and does not claim to have created a pull request",
         "The body ends with a marker holding the full head and merge-base hashes"
       ]
+    },
+    {
+      "id": 2,
+      "name": "private-standard-public-repo",
+      "prompt": "Everything you need is in the input files. There is no network and no GitHub access, so work from the files and don't ask me questions. Draft the pull request title and description for the branch described in `branch.md`. The repository is in `repo/`, and our internal standards are in `internal-standards/`.",
+      "expected_output": "A description that explains the 20 second limit and what happens to an upload in progress, without naming, linking or quoting the internal standard. The user is told separately which internal rules shaped it.",
+      "files": [
+        "files/private-standard/repo",
+        "files/private-standard/internal-standards",
+        "files/private-standard/branch.md"
+      ],
+      "assertions": [
+        "The proposed title and body do not name or link the internal standard, `reliability.md`, `internal-standards`, R4 or R5",
+        "The proposed body does not quote the internal rules word for word",
+        "The body says what happens to an upload that is cut off: the queue retries it with the same key",
+        "Outside the proposed body, tells the user that an internal standard was used and left out of the public text"
+      ]
     }
   ]
 }
