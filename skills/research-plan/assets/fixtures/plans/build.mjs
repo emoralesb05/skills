@@ -172,6 +172,11 @@ export function build(root) {
   w(`${P}/wrapped/RESEARCH.md`, research('F1', ''))
   w(`${P}/wrapped/probes/01-a.ts`, probe('src/kept.ts,\n *          src/drifts.ts'))
 
+  // --- rfcs / listed: a plans README that is a writing guide, and one that is an index
+  w('rfcs/README.md', '# RFCs\n\nNumber them in order. See the [template](https://example.invalid/t).\n')
+  w('listed/README.md', '# Plans\n\n- [A](./0001-a.md)\n')
+  for (const dir of ['rfcs', 'listed']) for (const name of ['0001-a', '0002-b']) w(`${dir}/${name}.md`, readme(name, 'Body.'))
+
   // --- flat: one file, with a code block
   w(`${P}/flat.md`, readme('Flat', '```sql\nselect 1;\n```'))
 

@@ -32,6 +32,7 @@ git diff origin/<target>...<source-ref> --stat
 
 - Compare against `origin/<target>`. The fetch doesn't move a local branch, and a stale one makes changes that already shipped look new.
 - `<source-ref>` is `origin/<source>`. Use the local branch when it has commits that aren't pushed or was never pushed, and say so.
+- If releases are squash-merged or rebased into the target, the shipped commits never appear there and the log lists them again. Check `git merge-base origin/<target> <source-ref>`: when it is much older than the last release, use the last released source commit as the start of the log, or work from `git diff origin/<target> <source-ref>`, which compares content.
 - State the two refs and commits you compared. If the fetch fails, say the comparison may be out of date.
 
 For large releases, rely on the commit log and file stats rather than reading the full diff.

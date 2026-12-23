@@ -1,0 +1,26 @@
+diff --git a/src/format-duration.js b/src/format-duration.js
+--- a/src/format-duration.js
++++ b/src/format-duration.js
+@@ -1,8 +1,10 @@
++const pad = (n) => String(n).padStart(2, '0')
++
+ /** Formats a number of seconds as `1h 05m` or `5m 09s`. */
+ export function formatDuration(seconds) {
+   const h = Math.floor(seconds / 3600)
+   const m = Math.floor((seconds % 3600) / 60)
+   const s = Math.floor(seconds % 60)
+-  if (h > 0) return `${h}h ${m}m`
+-  return `${m}m ${s}s`
++  if (h > 0) return `${h}h ${pad(m)}m`
++  return `${m}m ${pad(s)}s`
+ }
+diff --git a/test/format-duration.test.js b/test/format-duration.test.js
+--- a/test/format-duration.test.js
++++ b/test/format-duration.test.js
+@@ -3,3 +3,6 @@
+ import { formatDuration } from '../src/format-duration.js'
+ 
+ test('hours and minutes', () => assert.equal(formatDuration(4500), '1h 15m'))
++test('pads minutes after hours', () => assert.equal(formatDuration(3900), '1h 05m'))
++test('pads seconds after minutes', () => assert.equal(formatDuration(309), '5m 09s'))
++test('zero', () => assert.equal(formatDuration(0), '0m 00s'))

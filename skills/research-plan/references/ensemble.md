@@ -171,10 +171,18 @@ Each brief carries [the shared baseline](#the-shared-baseline) and
 to. A worker runs in the plan's worktree, where a link into this skill resolves to
 nothing, and it cannot attest `baselineCovered` for a list it was never shown.
 
+`baselineCovered: true` is the worker's own word that it examined every baseline item. It is
+not proof, and it says nothing about whether the plan is right. An empty `findings` array
+means a clean surface only when `baselineCovered` and `lensCovered` are both true.
+
 Workers are isolated from the machine that launches them: no saved session
-(`--no-session-persistence`; `--ephemeral`) and none of the user's customizations,
-config, or rules (`--safe-mode`; `--ignore-user-config --ignore-rules`). An audit that
-inherits one engineer's local instructions is not independent of that engineer.
+(`--no-session-persistence`; `--ephemeral`) and none of the user's config or rules
+(`--safe-mode`; `--ignore-user-config --ignore-rules`). An audit that inherits one
+engineer's local instructions is not independent of that engineer.
+
+One gap: Codex reads a personal `AGENTS.md` from its home folder, usually
+`~/.codex/AGENTS.md`, and those flags aren't documented to stop it. If the user has one,
+say so before launching, and suggest moving it aside for the run or using `ensemble=claude`.
 
 `complete` needs at least one executing `ok` worker. `degraded` preserves usable static
 output but does not reverify the plan's probes. `aborted` means no usable output;

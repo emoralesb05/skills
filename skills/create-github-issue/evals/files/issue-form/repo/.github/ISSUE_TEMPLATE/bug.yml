@@ -1,0 +1,16 @@
+name: Bug
+description: Something is broken
+title: "Bug: "
+labels: ["triage"]
+body:
+  - type: textarea
+    attributes: { label: What happens }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Steps to see it }
+    validations: { required: true }
+  - type: dropdown
+    attributes:
+      label: Who is affected
+      options: [Everyone, Some customers, Only us]
+    validations: { required: true }

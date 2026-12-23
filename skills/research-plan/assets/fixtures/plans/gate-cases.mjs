@@ -72,6 +72,10 @@ const CASES = [
     expect: { staleness: false }, kind: { staleness: 'defect' } },
   { plan: 'flat.md', why: 'a flat plan has no lower layer, so its code blocks are allowed',
     expect: { 'readme-caps': true, registration: true } },
+  { plan: '../rfcs/0002-b.md', why: 'a README that explains how to write plans is not an index',
+    expect: { registration: true } },
+  { plan: '../listed/0002-b.md', why: 'a README that links the other plans is an index, so a missing entry fails',
+    expect: { registration: false } },
 ]
 
 const root = build(mkdtempSync(join(tmpdir(), 'gate-cases-')))

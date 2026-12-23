@@ -1,0 +1,83 @@
+{
+  "definitions": 1,
+  "repo": "acme/shop",
+  "window": "2026-06-01..2026-08-31",
+  "coverage": {
+    "complete": true,
+    "failed": [],
+    "capped": [],
+    "excluded": {
+      "bots": 6,
+      "titles": []
+    }
+  },
+  "pullRequests": 62,
+  "noPeerFeedback": 0.45,
+  "hoursToFirstResponse": {
+    "count": 48,
+    "median": 5.2,
+    "p90": 71.4
+  },
+  "hoursToMerge": {
+    "count": 62,
+    "median": 19.8,
+    "p90": 140.3
+  },
+  "reviewDepth": {
+    "none": 14,
+    "approvalOnly": 14,
+    "commentOnly": 29,
+    "commitOnly": 0,
+    "commentAndCommit": 5
+  },
+  "changedAfterFeedback": 0.71,
+  "automatedReview": 0.9,
+  "reviewerSpread": {
+    "reviewers": 3,
+    "busiestShare": 0.79
+  },
+  "bySize": {
+    "under 100": {
+      "pullRequests": 31,
+      "noPeerFeedback": 0.39
+    },
+    "100-399": {
+      "pullRequests": 17,
+      "noPeerFeedback": 0.41
+    },
+    "400-999": {
+      "pullRequests": 9,
+      "noPeerFeedback": 0.56
+    },
+    "1000 and up": {
+      "pullRequests": 5,
+      "noPeerFeedback": 0.8
+    }
+  },
+  "byArea": [
+    {
+      "area": "src/checkout",
+      "pullRequests": 18,
+      "noPeerFeedback": 0.22
+    },
+    {
+      "area": "src/billing",
+      "pullRequests": 11,
+      "noPeerFeedback": 0.73
+    }
+  ],
+  "followUps": [
+    {
+      "pullRequest": 311,
+      "earlier": 298,
+      "kind": "fixes",
+      "daysLater": 2.1
+    },
+    {
+      "pullRequest": 330,
+      "earlier": 322,
+      "kind": "reverts",
+      "daysLater": 0.4
+    }
+  ]
+}

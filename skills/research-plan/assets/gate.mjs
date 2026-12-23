@@ -490,7 +490,14 @@ const blindMsg = `BLIND: parsed 0 findings from RESEARCH.md but README cites ${c
   }
 
   const plansRoot = dirname(planPath)
-  const index = ['INDEX.md', 'README.md'].map((f) => join(plansRoot, f)).find((f) => existsSync(f))
+  // A README is an index only when it lists some plan. Otherwise it is a guide to writing
+  // them, and asking for an entry there would be this skill's rule, not the project's.
+  const plans = readdirSync(plansRoot, { withFileTypes: true })
+    .filter((e) => !e.name.startsWith('.') && (e.isDirectory() || e.name.endsWith('.md')) && !['INDEX.md', 'README.md'].includes(e.name))
+    .map((e) => e.name.replace(/\.md$/, ''))
+  const isIndex = (f) => existsSync(f) && (basename(f) === 'INDEX.md' ||
+    [...readFileSync(f, 'utf8').matchAll(/\]\(([^)\s]+)/g)].some((m) => plans.includes(m[1].replace(/^\.\//, '').split(/[/#]/)[0].replace(/\.md$/, ''))))
+  const index = ['INDEX.md', 'README.md'].map((f) => join(plansRoot, f)).find(isIndex)
   const name = basename(planPath).replace(/\.md$/, '')
   if (index && resolve(index) !== resolve(planPath)) {
     if (!readFileSync(index, 'utf8').includes(name)) problems.push(`not listed in ${basename(index)}`)

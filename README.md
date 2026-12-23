@@ -55,8 +55,17 @@ Run the same command again to update.
 
 ## Evals
 
-`research-plan` has eval cases. Run them with `node skills/run-evals.mjs research-plan`, which
-uses your Claude Code login and counts against your usage.
+Every skill has eval cases in `skills/<skill>/evals/`, most of them small sample repositories
+with their own rules, to check that the skill follows the project instead of itself.
+
+```bash
+node skills/run-evals.mjs review-pr --only with_skill   # the skill as it is now
+node skills/run-evals.mjs review-pr --old <git-ref>     # compared with an earlier version
+```
+
+Runs use your Claude Code login and count against your usage. The scripts in `research-plan`
+have their own tests, which need no model: see
+[`assets/fixtures`](skills/research-plan/assets/fixtures/README.md).
 
 ## Contributing
 
