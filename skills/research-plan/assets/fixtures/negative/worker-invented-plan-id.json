@@ -1,0 +1,30 @@
+{
+  "workerId": "w1",
+  "cli": "claude",
+  "persona": "empiricist",
+  "lens": "constraint",
+  "headSha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+  "executionMode": "executing",
+  "summary": {
+    "baselineCovered": true,
+    "lensCovered": true,
+    "statement": "Covered."
+  },
+  "findings": [
+    {
+      "localId": "F99",
+      "claimKey": "some-claim",
+      "claim": "Something is true.",
+      "tag": "decided",
+      "affects": "Decision 1",
+      "evidence": "Read the code path end to end.",
+      "probe": null,
+      "wouldRefute": "A counterexample in the dispatch table.",
+      "existingFindingId": null,
+      "disposition": "new"
+    }
+  ],
+  "openQuestions": [],
+  "coverageGaps": [],
+  "snapshotId": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+}

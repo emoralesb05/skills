@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "research-plan solo snapshot record",
+  "description": "Published by assets/snapshot.mjs when an audit runs against a dirty plan. It vouches for a `<sha>+<diffHash12>` finding stamp without requiring an ensemble run. Codex-strict: additionalProperties:false and every key required except changedFiles, which older records lack. Cross-field invariants are in assets/contracts.mjs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "schemaVersion", "runId", "mode", "plan", "headSha", "workspaceHeadSha", "workspaceDiffHash", "snapshotMode", "snapshotId"],
+  "properties": {
+    "kind": { "type": "string", "enum": ["snapshot-record"] },
+    "schemaVersion": { "type": "string" },
+    "runId": { "type": "string", "description": "Derived from the diff hash, not the clock: the same state republishes to the same place instead of accumulating a record per audit pass." },
+    "mode": { "type": "string", "enum": ["solo"], "description": "An ensemble run publishes a full run manifest instead." },
+    "plan": { "type": "string", "description": "Plan path relative to the repo root. The gate refuses a record naming a different plan." },
+    "headSha": { "type": "string" },
+    "workspaceHeadSha": { "type": "string" },
+    "workspaceDiffHash": { "type": "string", "description": "git hash-object output: 40 hex (sha1) or 64 (sha256)." },
+    "snapshotMode": { "type": "string", "enum": ["materialized"], "description": "A clean tree needs no record - the bare SHA is its own provenance." },
+    "snapshotId": { "type": "string" },
+    "changedFiles": { "type": "object", "description": "Repo-relative path to git blob hash (null when deleted) for each plan file that differed from headSha. The gate uses it to tell committing a measured file from editing it." }
+  }
+}

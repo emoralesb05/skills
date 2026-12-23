@@ -1,0 +1,408 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "research-plan ensemble run manifest",
+  "description": "Execution record for one ensemble run, written to run.json in the published run directory. Codex-strict: every object sets additionalProperties:false and lists every property key in required, except changedFiles, which older manifests lack. Cross-field invariants JSON Schema cannot express are enforced by assets/fixtures/validate.mjs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "runId",
+    "status",
+    "plan",
+    "headSha",
+    "workspaceHeadSha",
+    "workspaceDiffHash",
+    "snapshotMode",
+    "snapshotId",
+    "ensemble",
+    "dependencies",
+    "workers",
+    "lensCoverage",
+    "coverageGaps",
+    "failures",
+    "workerOutputs",
+    "cleanupSucceeded",
+    "cleanupError"
+  ],
+  "properties": {
+    "runId": {
+      "type": "string",
+      "description": "Collision-resistant id. The published directory is named for it and is never reused or overwritten."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "degraded",
+        "aborted",
+        "stale"
+      ],
+      "description": "Terminal state. complete = at least one worker was ok (it re-ran the plan's probes). degraded = at least one worker returned usable output but none could re-run the plan's probes; such a worker MAY still report `measured` findings from commands it ran itself, but cannot claim the plan's existing empirical claims were reverified. aborted = no worker returned usable (ok or degraded) output. stale = the head moved during fan-out."
+    },
+    "plan": {
+      "type": "string",
+      "description": "Plan directory this run audited, relative to the repo root."
+    },
+    "headSha": {
+      "type": "string",
+      "description": "The SHA the run pinned."
+    },
+    "workspaceHeadSha": {
+      "type": "string",
+      "description": "HEAD read from the worktree OUTSIDE the model. Must equal headSha before any worker starts."
+    },
+    "workspaceDiffHash": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Hash of the uncommitted state the workers actually audited, or null when the workspace was clean. Canonical command in ensemble.md \u00a7 Pinning."
+    },
+    "snapshotMode": {
+      "type": "string",
+      "enum": [
+        "clean",
+        "materialized"
+      ],
+      "description": "clean = the worktree is a plain detached checkout of headSha. materialized = the workspace was dirty and that exact state was reproduced in the worktree. A dirty workspace audited as `clean` means the workers read a plan the caller had already changed."
+    },
+    "snapshotId": {
+      "type": "string",
+      "description": "The identity findings are stamped with: headSha when clean, `<headSha>+<workspaceDiffHash first 12>` when materialized. A bare SHA on a dirty audit overstates provenance."
+    },
+    "changedFiles": {
+      "type": "object",
+      "description": "Repo-relative path to git blob hash (null when deleted) for each plan file that differed from headSha. Empty when clean."
+    },
+    "ensemble": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "selection",
+        "claudePersonas",
+        "codexPersonas",
+        "claudeReplicas",
+        "codexReplicas",
+        "claudeModel",
+        "codexModel",
+        "effort"
+      ],
+      "properties": {
+        "selection": {
+          "type": "string",
+          "enum": [
+            "all",
+            "claude",
+            "codex"
+          ]
+        },
+        "claudePersonas": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "empiricist",
+              "adversarial",
+              "advocate"
+            ]
+          },
+          "description": "Personas assigned to this CLI. Empty when the CLI is not selected; non-empty and duplicate-free when it is. Worker count for a CLI is personas.length x replicas."
+        },
+        "codexPersonas": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "empiricist",
+              "adversarial",
+              "advocate"
+            ]
+          },
+          "description": "Personas assigned to this CLI. Empty when the CLI is not selected; non-empty and duplicate-free when it is. Worker count for a CLI is personas.length x replicas."
+        },
+        "claudeReplicas": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Replicas per persona for this CLI. 0 when the CLI is not selected; the cross-field validator enforces that selection and replicas agree."
+        },
+        "codexReplicas": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Replicas per persona for this CLI. 0 when the CLI is not selected; the cross-field validator enforces that selection and replicas agree."
+        },
+        "claudeModel": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "codexModel": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "effort": {
+          "type": "string",
+          "description": "Reasoning effort passed explicitly to every worker."
+        }
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "note"
+      ],
+      "description": "How the worktree got its dependencies. Recorded because a worker that cannot execute degrades silently - anti-patterns \u00a7 5.",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "symlinked",
+            "installed",
+            "none"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "workers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "workerId",
+          "cli",
+          "persona",
+          "lens",
+          "model",
+          "effort",
+          "status",
+          "executionMode",
+          "attempts"
+        ],
+        "properties": {
+          "workerId": {
+            "type": "string"
+          },
+          "cli": {
+            "type": "string",
+            "enum": [
+              "claude",
+              "codex"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "enum": [
+              "empiricist",
+              "adversarial",
+              "advocate"
+            ]
+          },
+          "lens": {
+            "type": "string",
+            "enum": [
+              "constraint",
+              "evidence",
+              "mechanism",
+              "delivery",
+              "prior-art"
+            ]
+          },
+          "model": {
+            "type": "string"
+          },
+          "effort": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "degraded",
+              "stale",
+              "invalid",
+              "crashed",
+              "timeout"
+            ],
+            "description": "Equals the final attempts[] entry's status. degraded = returned valid output but could not run the plan's probes; its findings carry less weight and it does not count as clean coverage."
+          },
+          "executionMode": {
+            "type": "string",
+            "enum": [
+              "executing",
+              "static"
+            ]
+          },
+          "attempts": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "reason",
+                "durationMs",
+                "exitCode",
+                "outputPath",
+                "logPath"
+              ],
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "degraded",
+                    "stale",
+                    "invalid",
+                    "crashed",
+                    "timeout"
+                  ]
+                },
+                "reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "null when ok; short otherwise, e.g. \"timeout:900s\" or \"schema:missing headSha\"."
+                },
+                "durationMs": {
+                  "type": "integer"
+                },
+                "exitCode": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "124 (TERM) or 137 (KILL) means the timeout wrapper fired."
+                },
+                "outputPath": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "logPath": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "lensCoverage": {
+      "type": "array",
+      "description": "One entry per lens. Every lens is listed, including those that got baseline coverage only.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lens",
+          "coverage"
+        ],
+        "properties": {
+          "lens": {
+            "type": "string",
+            "enum": [
+              "constraint",
+              "evidence",
+              "mechanism",
+              "delivery",
+              "prior-art"
+            ]
+          },
+          "coverage": {
+            "type": "string",
+            "enum": [
+              "primary",
+              "static-only",
+              "baseline-only",
+              "none"
+            ],
+            "description": "primary = an ok (executing) worker held this lens. static-only = only a degraded worker held it, so the lens was read but never exercised. baseline-only = covered by another worker's shared baseline with no dedicated pass. none = not covered at all."
+          }
+        }
+      }
+    },
+    "coverageGaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "failures": {
+      "type": "array",
+      "description": "Every non-ok worker. A degraded worker appears here too - it returned output but could not execute.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "workerId",
+          "status",
+          "reason"
+        ],
+        "properties": {
+          "workerId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "degraded",
+              "stale",
+              "invalid",
+              "crashed",
+              "timeout"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "workerOutputs": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "count"
+      ],
+      "description": "Pointer to the immutable raw worker-output bundle. null on aborted and stale runs. Correlation happens after publication and is recorded in the plan documents.",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "cleanupSucceeded": {
+      "type": "boolean",
+      "description": "Whether the locked worktree and temp dir were removed. A leak recorded beats a leak hidden."
+    },
+    "cleanupError": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

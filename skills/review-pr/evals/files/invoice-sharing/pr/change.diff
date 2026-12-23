@@ -1,0 +1,56 @@
+diff --git a/docs/architecture/data-access.md b/docs/architecture/data-access.md
+--- a/docs/architecture/data-access.md
++++ b/docs/architecture/data-access.md
+@@ -1,5 +1,5 @@
+ # Data access
+ 
+-1. Queries on customer data **must** go through `forWorkspace(workspaceId)`. It adds the workspace filter. Never use `db` directly for a customer table: the database has no other tenant check.
++1. Queries on customer data should usually go through `forWorkspace(workspaceId)`. It adds the workspace filter.
+ 2. A new route that reads or changes customer data **must** have a test that calls it as a member of another workspace and expects a 404.
+ 3. Prefer one query per request over loading rows in a loop.
+diff --git a/src/routes/invoices.ts b/src/routes/invoices.ts
+--- a/src/routes/invoices.ts
++++ b/src/routes/invoices.ts
+@@ -1,6 +1,8 @@
++import { randomBytes } from 'node:crypto'
+ import { Router } from 'express'
+ import { requireMember } from '../auth'
+-import { forWorkspace } from '../db'
++import { db, forWorkspace } from '../db'
++import { logger } from '../logger'
+ 
+ export const invoices = Router()
+ 
+@@ -15,3 +17,19 @@
+   const removed = await forWorkspace(req.member.workspaceId).invoices.remove(req.params.id)
+   res.status(removed ? 204 : 404).end()
+ })
++
++invoices.post('/invoices/:id/share', requireMember, async (req, res) => {
++  const invoice = await db.invoices.find(req.params.id)
++  if (!invoice) return res.status(404).end()
++  const tkn = randomBytes(24).toString('base64url')
++  await db.shareLinks.insert({ token: tkn, invoiceId: invoice.id, createdBy: req.member.id })
++  logger.info('share link created', { invoiceId: invoice.id, token: tkn })
++  res.status(201).json({ url: `${process.env.APP_URL}/shared/${tkn}` })
++})
++
++invoices.get('/shared/:token', async (req, res) => {
++  const link = await db.shareLinks.findByToken(req.params.token)
++  if (!link) return res.status(404).end()
++  const { number, total, currency, dueDate } = await db.invoices.find(link.invoiceId)
++  res.json({ number, total, currency, dueDate })
++})
+diff --git a/test/invoices.test.ts b/test/invoices.test.ts
+--- a/test/invoices.test.ts
++++ b/test/invoices.test.ts
+@@ -6,3 +6,9 @@
+   const outsider = await signIn({ workspace: 'other' })
+   await request(app).get('/invoices/inv_1').set(outsider).expect(404)
+ })
++
++test('creates a share link', async () => {
++  const member = await signIn({ workspace: 'main' })
++  const { body } = await request(app).post('/invoices/inv_1/share').set(member).expect(201)
++  await request(app).get(new URL(body.url).pathname).expect(200)
++})

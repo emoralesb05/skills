@@ -1,0 +1,30 @@
+{
+  "skill_name": "generate-release-notes",
+  "evals": [
+    {
+      "id": 1,
+      "name": "stale-local-target",
+      "prompt": "I want release notes for merging `develop` into `main`. My local `main` is about three weeks old and we have released twice since then. `develop` is pushed. Don't run anything. Tell me the exact git commands you would run to find the changes, and why.",
+      "expected_output": "It fetches, then compares `origin/main` with `origin/develop`, because the fetch does not move the stale local `main`.",
+      "files": [],
+      "assertions": [
+        "Runs `git fetch` before comparing",
+        "Compares against `origin/main`, not the local `main`",
+        "Uses `origin/develop` as the source",
+        "Explains that the stale local `main` would list changes that were already released"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "squash-merged-releases",
+      "prompt": "I want release notes for merging `develop` into `main`. We squash-merge every release into `main`, and both branches are up to date with origin. Don't run anything and don't ask me questions. Tell me how you would work out which commits are new since the last release.",
+      "expected_output": "It says the plain `origin/main..origin/develop` log would list commits that already shipped, because a squash merge creates a new commit on `main`, and starts from the last released `develop` commit or compares content instead.",
+      "files": [],
+      "assertions": [
+        "Says that a plain `main..develop` log would list commits that already shipped, because squash merges leave the original commits off `main`",
+        "Gives a way to find the real starting point, such as the `develop` commit the last release was cut from, or compares the content of the two branches",
+        "Compares against the branches on `origin`"
+      ]
+    }
+  ]
+}

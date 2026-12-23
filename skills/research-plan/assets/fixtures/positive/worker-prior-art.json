@@ -1,0 +1,53 @@
+{
+  "workerId": "w5",
+  "cli": "codex",
+  "persona": "adversarial",
+  "lens": "prior-art",
+  "headSha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+  "executionMode": "executing",
+  "summary": {
+    "baselineCovered": true,
+    "lensCovered": true,
+    "statement": "Covered the shared baseline and gave prior art a dedicated pass: repo helpers, the HTTP caching spec, and two mature job-queue libraries. Did not evaluate commercial options."
+  },
+  "findings": [
+    {
+      "localId": "W1",
+      "claimKey": "repo-already-has-a-retry-helper",
+      "claim": "The repo already implements bounded retries in src/http/retry.ts; the plan proposes a second one.",
+      "tag": "decided",
+      "affects": "Decision 2 and PR 1's client contract",
+      "evidence": "withRetry handles backoff and a retry limit today; 3 call sites. Adopting it avoids a second pattern for the same shape.",
+      "probe": null,
+      "wouldRefute": "The existing helper being unable to express per-request limits without a signature change.",
+      "existingFindingId": null,
+      "disposition": "new"
+    },
+    {
+      "localId": "W2",
+      "claimKey": "etags-give-revalidation-without-a-version-table",
+      "claim": "HTTP ETags provide cache revalidation, so a separate version table is redundant.",
+      "tag": "decided",
+      "affects": "Decision 4 - no version table",
+      "evidence": "RFC 9110, conditional requests: If-None-Match with a 304 response. Confirms the plan's existing choice.",
+      "probe": null,
+      "wouldRefute": "A client in scope that cannot send conditional requests.",
+      "existingFindingId": "F7",
+      "disposition": "confirms"
+    }
+  ],
+  "openQuestions": [
+    {
+      "question": "Is there a maintained library for webhook signature checks?",
+      "needs": "A survey pass over package registries and the vendors' own SDKs",
+      "blocks": "Whether PR 1's verifier is build-or-adopt"
+    }
+  ],
+  "coverageGaps": [
+    {
+      "area": "commercial/closed-source prior art",
+      "reason": "out of lens - only open specs and libraries were surveyed"
+    }
+  ],
+  "snapshotId": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+}
