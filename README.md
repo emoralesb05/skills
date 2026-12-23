@@ -13,6 +13,7 @@ and other agents that support it.
 | [`commit-standards`](skills/commit-standards/SKILL.md) | Conventional commit format. Agents load it when they need it |
 | [`generate-pr-description`](skills/generate-pr-description/SKILL.md) | Draft or refresh a pull request description written for reviewers |
 | [`scan-module`](skills/scan-module/SKILL.md) | Check one module for performance, security and quality issues |
+| [`review-pr`](skills/review-pr/SKILL.md) | Review a pull request at a depth that fits it, with verified findings and separate decisions for people |
 | [`review-collab-audit`](skills/review-collab-audit/SKILL.md) | Learn from merged pull requests how the review process works and what to improve |
 | [`generate-release-notes`](skills/generate-release-notes/SKILL.md) | Summarize the changes between two branches as release notes |
 
