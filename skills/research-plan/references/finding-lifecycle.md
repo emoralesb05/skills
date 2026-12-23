@@ -26,7 +26,7 @@ The header line format:
 
 ```md
 ### F39 — the new search index returns the same results as the current query
-> `probe 14` · **measured** · `a1b2c3d` · 2026-08-04 · **LIVE**
+> `probe 14` · **measured** · `a1b2c3d` · 2026-03-10 · **LIVE**
 ```
 
 Tag describes *how much weight the evidence carries*. Status describes *whether it
@@ -96,8 +96,9 @@ identity it was gathered at, and re-verify when the code the probe touches moves
 Usually that identity is a commit SHA. When the measurement was taken against an
 **uncommitted** workspace — the common case mid-loop — a bare SHA overstates it: the
 tree measured was not the tree that SHA names. Stamp those with a snapshot id,
-`<sha>+<diffHash12>`, computed by the canonical command in
-[`ensemble.md`](./ensemble.md) § Pinning.
+`<sha>+<diffHash12>`, computed and published by
+[`assets/snapshot.mjs`](../assets/snapshot.mjs). Committing the plan afterwards doesn't
+stale them, as long as the measured files are committed unchanged.
 
 Concretely, when advancing a plan:
 
@@ -114,7 +115,7 @@ own clock, with no commit involved. Give them a **dated re-measure trigger** ins
 SHA, in a form a checker can read:
 
 ```
-> **measured** · production sweep 2026-08-04 — re-measure by 2026-11-01 · **LIVE**
+> **measured** · production sweep 2026-03-10 — re-measure by 2026-06-10 · **LIVE**
 ```
 
 `assets/gate.mjs` parses `re-measure by <YYYY-MM-DD>`, accepts the finding as legitimately

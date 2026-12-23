@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "research-plan ensemble run manifest",
-  "description": "Execution record for one ensemble run, written to run.json in the published run directory. Codex-strict: every object sets additionalProperties:false and lists every property key in required. Cross-field invariants JSON Schema cannot express are enforced by assets/fixtures/validate.mjs.",
+  "description": "Execution record for one ensemble run, written to run.json in the published run directory. Codex-strict: every object sets additionalProperties:false and lists every property key in required, except changedFiles, which older manifests lack. Cross-field invariants JSON Schema cannot express are enforced by assets/fixtures/validate.mjs.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -68,6 +68,10 @@
     "snapshotId": {
       "type": "string",
       "description": "The identity findings are stamped with: headSha when clean, `<headSha>+<workspaceDiffHash first 12>` when materialized. A bare SHA on a dirty audit overstates provenance."
+    },
+    "changedFiles": {
+      "type": "object",
+      "description": "Repo-relative path to git blob hash (null when deleted) for each plan file that differed from headSha. Empty when clean."
     },
     "ensemble": {
       "type": "object",

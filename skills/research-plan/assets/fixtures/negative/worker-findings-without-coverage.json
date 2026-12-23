@@ -25,14 +25,14 @@
     },
     {
       "localId": "W2",
-      "claimKey": "explain-estimate-underestimates-expression-predicates",
+      "claimKey": "planner-misjudges-computed-filter-size",
       "claim": "The planner row estimate is unusable as a volume bound on expression predicates.",
       "tag": "measured",
       "affects": "Decision 7 - the counted volume bound",
       "evidence": "A filter on a computed value estimated 20 rows and returned 20,000 - 1,000x low.",
-      "probe": "probes/04-explain-estimate-accuracy.ts",
+      "probe": "probes/03-filter-selectivity.ts",
       "wouldRefute": "Estimates within one order of magnitude across computed, function, and LIKE predicates.",
-      "existingFindingId": "F46",
+      "existingFindingId": "F12",
       "disposition": "confirms"
     }
   ],

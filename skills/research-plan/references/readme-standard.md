@@ -17,7 +17,7 @@ The single rule that decides every sentence:
 > **If a sentence's grammatical subject is a finding ID, a function, a table, a
 > column, or a file path, it belongs below the README.**
 
-"F46 measured the planner estimate 1,000× low on a computed filter" is an
+"F12 measured the planner estimate 1,000× low on a computed filter" is an
 agent-layer sentence — its subject is a finding. "We can't predict result size
 before running a query, so the budget counts rows as they arrive" is the same fact
 as a README sentence. Write the second; link the first.
@@ -86,6 +86,9 @@ honesty about blind spots is the reason anyone trusts the rest.
 is real — a 130-line README that reads like a spec sheet has failed the intent while
 passing the count — but the numbers themselves are checked, and a plan over them does not
 reach Ready. Move content down rather than arguing with the cap.
+
+A flat `<name>.md` plan has no lower layer, so its code blocks aren't counted. The line and
+header caps still apply: a flat plan that outgrows them should become a directory.
 
 ## Banned from the README
 

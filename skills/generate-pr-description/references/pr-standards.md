@@ -163,7 +163,7 @@ Use “Not run” or “Still required” plainly. Never pre-check tasks that ha
 
 ## Titles and issue links
 
-Use `type(scope): description` for every proposed title. Follow the repository's `commit-standards` skill when available. Keep an existing title when it remains accurate and conventional; otherwise propose a replacement that describes the final scope.
+The project's title format comes first. Without one, use `type(scope): description` and follow the `commit-standards` skill when available. Keep an existing title when it remains accurate and fits that format; otherwise propose a replacement that describes the final scope.
 
 Preserve valid issue references and their semantics, including `Closes`, `Fixes`, or non-closing links. Change or remove them only when current evidence shows they are stale or the user directs it. Put issue references near the end, immediately before the freshness marker.
 
@@ -174,7 +174,7 @@ Before any GitHub mutation, show:
 1. Mode: draft or refresh, including the PR number and state in refresh mode
 2. Base branch and `<merge-base>..HEAD` full hashes
 3. Freshness result in refresh mode, including local/remote head divergence when present
-4. Proposed conventional title
+4. Proposed title
 5. Complete proposed body, including the new marker
 6. A concise note about materially preserved or rewritten human context in refresh mode
 
@@ -216,7 +216,7 @@ Completed:
 Still required:
 - Exercise a production-sized export in staging and observe memory use.
 
-Closes #229
+Closes #123
 
 <!-- pr-description: head=0123456789abcdef0123456789abcdef01234567 merge-base=89abcdef0123456789abcdef0123456789abcdef -->
 ```

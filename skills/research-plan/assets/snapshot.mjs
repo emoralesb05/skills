@@ -58,10 +58,19 @@ const dirty = git(['status', '--porcelain', '--', planPath, ...EXCLUDE])
 
 let workspaceDiffHash = null
 let snapshotMode = 'clean'
+// Path -> blob hash (null when deleted) for each plan file that differs from headSha. Once
+// the plan is committed, this is what tells a probe that was measured from one edited since.
+const changedFiles = {}
 if (dirty) {
   snapshotMode = 'materialized'
   // --binary so two different binary edits cannot produce identical textual diffs.
   const diff = git(['diff', '--binary', 'HEAD', '--', planPath, ...EXCLUDE], { maxBuffer: 1 << 28 })
+  const blob = (f) => (existsSync(join(repoRoot, f)) ? git(['hash-object', join(repoRoot, f)]) : null)
+  const names = (args) => git([...args, '--', planPath, ...EXCLUDE]).split('\0').filter(Boolean)
+  for (const f of [
+    ...names(['diff', '--name-only', '--no-renames', '-z', 'HEAD']),
+    ...names(['ls-files', '-o', '--exclude-standard', '--full-name', '-z']),
+  ].sort()) changedFiles[f] = blob(f)
   // Untracked files contribute path + mode + blob hash. Contents alone would hash two
   // swapped files identically, and `git ls-files -s --others` prints only the name.
   // --full-name: git prints paths relative to CWD by default, and CWD is the nested
@@ -86,7 +95,7 @@ if (asJson) {
   // Every field an ensemble manifest needs, so it never re-derives them.
   console.log(JSON.stringify({
     plan: planRel, headSha, workspaceHeadSha: headSha,
-    workspaceDiffHash, snapshotMode, snapshotId,
+    workspaceDiffHash, snapshotMode, snapshotId, changedFiles,
   }, null, 2))
   process.exit(0)
 }
@@ -114,6 +123,7 @@ const record = {
   workspaceDiffHash,
   snapshotMode,
   snapshotId,
+  changedFiles,
 }
 writeFileSync(join(dir, 'snapshot.json'), JSON.stringify(record, null, 2) + '\n')
 console.error(`published ${relative(planDir, join(dir, 'snapshot.json'))}`)

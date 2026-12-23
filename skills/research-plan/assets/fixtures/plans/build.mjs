@@ -3,7 +3,10 @@
 // history (staleness diffs paths across commits), so they cannot be static files.
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const SNAPSHOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'snapshot.mjs')
 
 /** A manifest that passes the shared contract validator - the only kind that vouches. */
 function manifest(sha, diff12) {
@@ -58,7 +61,7 @@ export function build(root) {
   }
   const P = 'plans'
 
-  w(`${P}/INDEX.md`, `# Plans\n\n- [clean](./clean/README.md)\n- [drifted](./drifted/README.md)\n- [undetermined](./undetermined/README.md)\n- [expired](./expired/README.md)\n- [archived](./archived/README.md)\n- [anchors](./anchors/README.md)\n- [dirlink](./dirlink/README.md)\n- [verdicts](./verdicts/README.md)\n- [badpath](./badpath/README.md)\n- [unvouched](./unvouched/README.md)\n- [fresh](./fresh/README.md)\n- [stubvouch](./stubvouch/README.md)\n- [solovouch](./solovouch/README.md)\n- [noevidence](./noevidence/README.md)\n- [sibling](./sibling/README.md)\n`)
+  w(`${P}/INDEX.md`, `# Plans\n\n- [clean](./clean/README.md)\n- [drifted](./drifted/README.md)\n- [undetermined](./undetermined/README.md)\n- [expired](./expired/README.md)\n- [archived](./archived/README.md)\n- [anchors](./anchors/README.md)\n- [dirlink](./dirlink/README.md)\n- [verdicts](./verdicts/README.md)\n- [badpath](./badpath/README.md)\n- [unvouched](./unvouched/README.md)\n- [fresh](./fresh/README.md)\n- [stubvouch](./stubvouch/README.md)\n- [solovouch](./solovouch/README.md)\n- [noevidence](./noevidence/README.md)\n- [sibling](./sibling/README.md)\n- rechecked, mentioned, retagged, dashes, dashdead, barelink, wrapped, committed, editedprobe, flat\n`)
   w(`${P}/sibling/README.md`, `# Sibling\n\n> **Status:** 📋 Plan\n> **Related:** [dirlink](../dirlink)\n`)
 
   const research = (id, extra, probe = 'probe 01') =>
@@ -143,6 +146,35 @@ export function build(root) {
     `# Research\n\n### F1 — measured claim <a id="f1"></a>\n> \`probe 01\` · **measured** · SNAP · **LIVE**\n\n### D1 — a judgment call <a id="d1"></a>\n> **decided** · **LIVE**\n\n## Verification log\n\n| Finding | Verdict |\n|---|---|\n| F1 | \`refuted\` |\n`)
   w(`${P}/verdicts/probes/01-a.ts`, probe('src/kept.ts'))
 
+  // --- rechecked / mentioned: which row of the verification log is the finding's verdict
+  const logged = (rows) => research('F1', '').replace(/\| F1 \| `holds` \|\n$/, rows)
+  for (const [name, rows] of [
+    ['rechecked', '| F1 | `holds` |\n| F1 | `refuted` |\n'],
+    ['mentioned', '| F2 | `holds`, builds on F1 |\n| F1 | `refuted` |\n'],
+  ]) {
+    w(`${P}/${name}/README.md`, readme(name, 'Decided per [F1](./RESEARCH.md#f1).'))
+    w(`${P}/${name}/RESEARCH.md`, logged(rows))
+    w(`${P}/${name}/probes/01-a.ts`, probe('src/kept.ts'))
+  }
+
+  // --- retagged: measured, unstamped and unbacked, with prose that uses another tag's word
+  w(`${P}/retagged/README.md`, readme('Retagged', 'Decided per [F1](./RESEARCH.md#f1).'))
+  w(`${P}/retagged/RESEARCH.md`,
+    `# Research\n\n### F1 — a claim <a id="f1"></a>\n> **measured** · **LIVE**\n> The second PR was decided on this number.\n\n## Verification log\n\n| Finding | Verdict |\n|---|---|\n| F1 | \`holds\` |\n`)
+
+  // --- dashes / dashdead / barelink: link forms
+  w(`${P}/dashes/README.md`, readme('Dashes', 'See [why](#why--now).\n\n## Why — now\n\nBecause.'))
+  w(`${P}/dashdead/README.md`, readme('Dashdead', 'See [why](#why-now).\n\n## Why — now\n\nBecause.'))
+  w(`${P}/barelink/README.md`, readme('Barelink', 'See [this](MISSING.md).'))
+
+  // --- wrapped: the drifting path is on the second line of the list
+  w(`${P}/wrapped/README.md`, readme('Wrapped', 'Decided per [F1](./RESEARCH.md#f1).'))
+  w(`${P}/wrapped/RESEARCH.md`, research('F1', ''))
+  w(`${P}/wrapped/probes/01-a.ts`, probe('src/kept.ts,\n *          src/drifts.ts'))
+
+  // --- flat: one file, with a code block
+  w(`${P}/flat.md`, readme('Flat', '```sql\nselect 1;\n```'))
+
   w('src/kept.ts', 'export const kept = 1\n')
   w('src/drifts.ts', 'export const drifts = 1\n')
 
@@ -151,7 +183,7 @@ export function build(root) {
 
   // Stamp every SNAP placeholder. `dirlink` gets a dirty-workspace snapshot id to prove
   // `<sha>+<diffHash12>` parses and resolves via its base SHA.
-  for (const p of ['clean', 'drifted', 'undetermined', 'archived', 'anchors', 'verdicts']) {
+  for (const p of ['clean', 'drifted', 'undetermined', 'archived', 'anchors', 'verdicts', 'rechecked', 'mentioned', 'wrapped']) {
     const f = join(root, P, p, 'RESEARCH.md')
     writeFileSync(f, execFileSync('cat', [f], { encoding: 'utf8' }).replaceAll('SNAP', '`' + sha + '`'))
   }
@@ -192,6 +224,18 @@ export function build(root) {
   w('src/drifts.ts', 'export const drifts = 2\n')
   w('unrelated.txt', 'churn\n')
   git('add', '-A'); git('commit', '-qm', 'edit drifts + unrelated churn')
+
+  // committed / editedprobe: the documented flow for a new plan. Measure it uncommitted,
+  // publish the snapshot, stamp, then commit. editedprobe changes its probe in between.
+  for (const name of ['committed', 'editedprobe']) {
+    w(`${P}/${name}/README.md`, readme(name, 'Decided per [F1](./RESEARCH.md#f1).'))
+    w(`${P}/${name}/RESEARCH.md`, research('F1', ''))
+    w(`${P}/${name}/probes/01-a.ts`, probe('src/kept.ts'))
+    const id = execFileSync('node', [SNAPSHOT, join(root, P, name), '--publish'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+    w(`${P}/${name}/RESEARCH.md`, research('F1', '').replaceAll('SNAP', '`' + id + '`'))
+  }
+  w(`${P}/editedprobe/probes/01-a.ts`, probe('src/kept.ts') + 'export const threshold = 43\n')
+  git('add', '-A'); git('commit', '-qm', 'new plans')
 
   // `fresh` is stamped with the FINAL head, so behind === 0 and the early-return branch
   // is genuinely exercised. Stamped after the last commit and deliberately left

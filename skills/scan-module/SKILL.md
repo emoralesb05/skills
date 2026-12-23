@@ -146,7 +146,7 @@ For each file, check optimization opportunities using the loaded checklists and 
 
 After generating the report, ask:
 
-1. Save report to `docs/reviews/<module-name>-scan.md`?
+1. Save report to `docs/reviews/<module-name>-scan.md`, or wherever the project keeps reviews?
 2. Address findings iteratively (one by one with confirmation)?
 3. Create GitHub issues for high-impact findings?
 4. Generate an optimization plan with estimated impact?
@@ -164,4 +164,4 @@ For each finding, prioritized by impact:
    Progress: 4/12 addressed (33%) — 2 applied, 1 skipped, 1 modified
    ```
 
-If paused, save progress to `docs/reviews/<module-name>-scan-progress.md`.
+If paused, offer to save progress beside the report, as `<module-name>-scan-progress.md`.

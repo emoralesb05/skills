@@ -53,7 +53,7 @@ Read [references/pr-standards.md](references/pr-standards.md) before drafting. I
    - End every proposed body with a marker containing the current full hashes.
 
 8. Propose the result.
-   - Keep or propose a title in `type(scope): description` form, using the project's `commit-standards` skill when available.
+   - Write the title in the project's own format when step 3 or its recent merged pull requests show one, such as `[ABC-123] Title`. Otherwise use `type(scope): description`, with the `commit-standards` skill when available.
    - Present the mode, base, full-diff range, freshness result, proposed title, and complete proposed body.
    - Separate completed verification from checks still required. Never claim a check ran without evidence tied to the described revision.
 

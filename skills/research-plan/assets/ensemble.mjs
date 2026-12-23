@@ -164,15 +164,30 @@ function cleanupWorktree() {
   }
 }
 
+/** Setup failed before any worker launched: there is no run to record, so leave nothing. */
+function abortSetup(reason) {
+  cleanupWorktree()
+  removeEmptyRunDirs()
+  die(`setup failed, no worker launched: ${reason}${cleanupSucceeded ? '' : ` (and ${cleanupError})`}`)
+}
+
+function removeEmptyRunDirs() {
+  for (const dir of [runsRoot, dirname(runsRoot)]) {
+    try { rmdirSync(dir) } catch { /* preserve non-empty pre-existing audit trails */ }
+  }
+}
+
 function terminate(status, extra = {}) {
   cleanupWorktree()
 
-  const usable = workers.filter((w) => w.status === 'ok' || w.status === 'degraded')
+  // Output gathered while the head moved describes a commit the plan has left. It stays
+  // under each attempt for inspection, and the manifest doesn't offer it as evidence.
+  const usable = status === 'stale' ? [] : workers.filter((w) => w.status === 'ok' || w.status === 'degraded')
   const manifest = {
     runId, status, plan: relative(repoRoot, planPath) || '.',
     headSha: snap.headSha, workspaceHeadSha: snap.workspaceHeadSha,
     workspaceDiffHash: snap.workspaceDiffHash, snapshotMode: snap.snapshotMode,
-    snapshotId: snap.snapshotId,
+    snapshotId: snap.snapshotId, changedFiles: snap.changedFiles,
     ensemble: {
       selection, claudePersonas: personas.claude, codexPersonas: personas.codex,
       claudeReplicas: replicas.claude, codexReplicas: replicas.codex,
@@ -227,13 +242,15 @@ try {
 
   // Verified OUTSIDE the model, per the standard.
   const wtHead = sh('git', ['rev-parse', '--short', 'HEAD'], { cwd: worktree })
-  if (wtHead !== snap.headSha) { terminate('aborted', {}) }
+  if (wtHead !== snap.headSha) abortSetup(`the worktree is at ${wtHead}, not ${snap.headSha}`)
 
   // Materialize a dirty plan, or workers audit a version that excludes the very edits
   // being audited while findings are stamped with the snapshot that includes them.
   if (snap.snapshotMode === 'materialized') {
-    const patch = sh('git', ['diff', '--binary', 'HEAD', '--', planPath], { cwd: planDir, maxBuffer: 1 << 28 })
-    if (patch) execFileSync('git', ['apply', '--whitespace=nowarn'], { cwd: worktree, input: patch + '\n' })
+    // Untrimmed, unlike `sh`: a patch can end in a blank context line, and losing it is a
+    // corrupt patch.
+    const patch = execFileSync('git', ['diff', '--binary', 'HEAD', '--', planPath], { cwd: planDir, maxBuffer: 1 << 28 })
+    if (patch.length) execFileSync('git', ['apply', '--whitespace=nowarn'], { cwd: worktree, input: patch })
     // Same exclusion as the hash: `.research-runs` is the audit trail, not the plan, and
     // copying it in would put a previous run's records inside the tree being audited.
     // statSync guards the copy - git can list a path that is not a regular file.
@@ -262,9 +279,7 @@ try {
     cleanupWorktree()
     // Dry-run proves setup only. It does not audit the plan and therefore must not leave
     // a manifest that the provenance gate could mistake for audit evidence.
-    for (const dir of [runsRoot, dirname(runsRoot)]) {
-      try { rmdirSync(dir) } catch { /* preserve non-empty pre-existing audit trails */ }
-    }
+    removeEmptyRunDirs()
     if (!cleanupSucceeded) die(`--dry-run cleanup failed: ${cleanupError}`)
     log('--dry-run: preflight, snapshot, worktree, materialization, and cleanup verified; nothing published')
     process.exit(0)
@@ -357,6 +372,7 @@ try {
   const usable = workers.filter((w) => w.status === 'ok' || w.status === 'degraded').length
   terminate(usable === 0 ? 'aborted' : ok > 0 ? 'complete' : 'degraded')
 } catch (e) {
+  if (!workers.some((w) => w.attempts.length)) abortSetup(e.message)
   log(`unhandled: ${e.message}`)
   terminate('aborted')
 }

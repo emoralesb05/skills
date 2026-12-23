@@ -95,11 +95,16 @@ const covered = new Map()
 for (const r of withFeedback) for (const login of r.reviewers) covered.set(login, (covered.get(login) ?? 0) + 1)
 
 const mergedAt = new Map(prs.map((pr) => [pr.number, pr.mergedAt]))
-const REFERENCE = /\b(fix(?:es|ed)?|follow[- ]?up (?:to|for|on)|regression (?:from|in)|reverts?)\s+(?:PR\s+)?([\w.-]+\/[\w.-]+)?#(\d+)/gi
+const LINK = String.raw`(?:https?:\/\/[^\s/]+\/[\w.-]+\/[\w.-]+\/(?:pull|issues)\/|(?:[\w.-]+\/[\w.-]+)?#)\d+`
+// A verb, then one or more references: "Fixes: #1", "follow-up to #1 and #2", "reverts <url>".
+const REFERENCE = new RegExp(String.raw`\b(fix(?:es|ed)?(?: for)?|follow[- ]?up(?: (?:to|for|on|of))?|regression (?:from|in)|reverts?):?\s+(?:PR\s+)?(${LINK}(?:(?:,\s*(?:and\s+)?|\s+and\s+|\s*&\s*)${LINK})*)`, 'gi')
+const ONE = /(?:https?:\/\/[^\s/]+\/([\w.-]+\/[\w.-]+)\/(?:pull|issues)\/|([\w.-]+\/[\w.-]+)?#)(\d+)/gi
 const followUps = []
 for (const pr of prs) {
   const seen = new Set()
-  for (const [, kind, otherRepo, id] of `${pr.title}\n${pr.body}`.matchAll(REFERENCE)) {
+  const mentions = [...`${pr.title}\n${pr.body}`.matchAll(REFERENCE)]
+    .flatMap(([, kind, refs]) => [...refs.matchAll(ONE)].map((ref) => ({ kind, otherRepo: ref[1] ?? ref[2], id: ref[3] })))
+  for (const { kind, otherRepo, id } of mentions) {
     const earlier = Number(id)
     if (otherRepo && otherRepo.toLowerCase() !== meta.repo.toLowerCase()) continue
     if (seen.has(earlier) || earlier === pr.number || !(mergedAt.get(earlier) < pr.mergedAt)) continue

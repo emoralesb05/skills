@@ -20,8 +20,9 @@ details, and are the source of truth for them — do not restate or fork their r
 
 ## Where plans live
 
-The project's plans directory — commonly `.docs/plans/`, `docs/plans/`, or `plans/`.
-Detect the existing one; if none, default to `docs/plans/`. The rest of this doc says
+Where the project's standards say design docs, RFCs or plans go. If they don't say, the
+existing plans directory, commonly `.docs/plans/`, `docs/plans/` or `plans/`. If there is
+none, default to `docs/plans/`. The rest of this doc says
 `<plans>/` for it.
 
 ## Two shapes

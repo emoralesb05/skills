@@ -133,15 +133,16 @@ constraint still reports it.
 
 ### Assignment
 
-Defaults: both CLIs, personas `empiricist,adversarial`, one replica each → **4 workers**,
-one lens apiece. Bounds, enforced before launch and **failing rather than clamping**:
+Defaults: `empiricist` on Claude and `adversarial` on Codex, one replica each → **2
+workers**, one lens apiece. Bounds, enforced before launch and **failing rather than clamping**:
 replicas `1..5` per persona per CLI, total workers ≤ 12.
 
 Worker count is **per CLI: `personas.length x replicas`**, summed across selected CLIs.
-The default (`empiricist,adversarial` on both, one replica each) is four workers against
-five lenses, so one lens gets baseline coverage only — record which in the manifest.
-Five dedicated passes need five workers: add `advocate` to one CLI's persona list
-(2+3 = 5), or a second replica (`claudeReplicas: 2` gives 2x2+2 = 6). **Lens assignment must be balanced**: no lens gets a second worker while another has had
+The default is two workers against five lenses: `constraint` and `evidence` get a dedicated
+pass, and the other three get baseline coverage only. The manifest records that, and so
+should the report. Five dedicated passes need five workers, for example
+`--claude-personas empiricist,adversarial,advocate --codex-personas empiricist,adversarial`
+(3+2). Say what a larger run costs before launching it. **Lens assignment must be balanced**: no lens gets a second worker while another has had
 none. The order carries no meaning — only the balance does — and the manifest records the
 assignment. Persona and CLI don't constrain lens
 assignment.

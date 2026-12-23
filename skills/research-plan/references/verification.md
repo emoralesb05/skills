@@ -71,7 +71,7 @@ were written by the person who knew what the code should do.
 - If a claim can be checked against **real data**, it must be — through the project's
   eval harness where it has one.
 - When real data corrects a synthetic number, **record both and the delta**. A
-  precision that drops from 0.97 synthetic to 0.70 real is one of the most useful
+  precision that drops from 0.95 synthetic to 0.60 real is one of the most useful
   findings a plan can carry; overwriting the first number destroys it.
 - A synthetic result that has never met real data is `measured` in the narrow sense and
   belongs in the coverage gaps regardless.
@@ -112,7 +112,7 @@ should.
 In `RESEARCH.md`, on the finding:
 
 ```md
-> `probe 14` · **measured** · `a1b2c3d` · 2026-08-04 · **LIVE** · blind-checked `holds`
+> `probe 14` · **measured** · `a1b2c3d` · 2026-03-10 · **LIVE** · blind-checked `holds`
 ```
 
 In the coverage gaps: the `inconclusive` count and what each one needed. A plan that

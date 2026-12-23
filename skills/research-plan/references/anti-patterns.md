@@ -57,7 +57,7 @@ approximation.
 
 ## 4. The suite that scores its own blindness
 
-**Example.** An eval suite scores **0.99** on a search feature that never returns anything
+**Example.** An eval suite scores **0.98** on a search feature that never returns anything
 past the first page. The one scorer that would catch this skips the source the failure
 occurs on.
 
@@ -115,7 +115,7 @@ line describes the document, not the evidence.
 
 **Rule.** A measurement is evidence **about a commit** — record the SHA. A production
 number that no commit governs gets a **re-measure trigger** instead
-(`sweep 2026-03-10 — re-run at ticketing`). See
+(`sweep 2026-03-10 — re-measure by 2026-06-10`). See
 [finding-lifecycle.md](./finding-lifecycle.md) § Provenance and staleness.
 
 ---

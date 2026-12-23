@@ -58,6 +58,7 @@ const fakeCli = (cli) => [
   "  summary: { baselineCovered: true, lensCovered: true, statement: 'fixture worker covered its brief' },",
   '  findings: [], openQuestions: [], coverageGaps: [],',
   '}',
+  "if (env.FIXTURE_MOVES_HEAD) require('node:child_process').execFileSync('git', ['commit', '-q', '--allow-empty', '-m', 'moved'], { cwd: env.FIXTURE_MOVES_HEAD })",
   'if (env.FIXTURE_CAPTURE) {',
   "  writeFileSync(join(env.FIXTURE_CAPTURE, report.workerId + '.json'), JSON.stringify({ args, brief }))",
   '}',
@@ -104,7 +105,7 @@ function withFakeRunner(fn) {
       const sent = JSON.parse(readFileSync(join(capture, name), 'utf8'))
       return [sent.brief.match(/^cli: (.+)$/m)[1], sent]
     }))
-    fn({ plan, run, launched })
+    fn({ root, plan, git, run, launched })
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
@@ -133,6 +134,47 @@ test('dry-run verifies setup and cleanup without publishing evidence', () => {
     const output = run(['--dry-run'])
     if (output) throw new Error(`dry-run published a path: ${output}`)
     if (existsSync(join(plan, '.research-runs'))) throw new Error('dry-run left an audit-trail directory')
+  })
+})
+
+test('a dirty plan whose diff ends in a blank context line materializes', () => {
+  withFakeRunner(({ plan, git, run }) => {
+    const text = '# P\n\nintro\n\nend\n\nmore\n\nlast\n'
+    writeFileSync(join(plan, 'README.md'), text)
+    git('commit', '-qam', 'longer')
+    writeFileSync(join(plan, 'README.md'), text.replace('intro', 'edited'))
+    run(['--dry-run'])
+  })
+})
+
+test('a dirty binary file in the plan materializes', () => {
+  withFakeRunner(({ plan, git, run }) => {
+    writeFileSync(join(plan, 'shot.bin'), Buffer.from([0, 1, 2, 3, 0, 255]))
+    git('add', '-A'); git('commit', '-qm', 'binary')
+    writeFileSync(join(plan, 'shot.bin'), Buffer.from([0, 9, 9, 9, 0, 254, 7]))
+    run(['--dry-run'])
+  })
+})
+
+test('a run whose head moved publishes a stale manifest that offers no evidence', () => {
+  withFakeRunner(({ root, plan, run }) => {
+    const { status, stderr } = refusal(() => run([], { FIXTURE_MOVES_HEAD: root }))
+    if (status !== 1) throw new Error(`exit ${status}`)
+    const base = join(plan, '.research-runs')
+    const [sha] = readdirSync(base)
+    const [id] = readdirSync(join(base, sha)).filter((name) => !name.startsWith('.'))
+    if (!id) throw new Error(`nothing published: ${stderr}`)
+    const manifest = JSON.parse(readFileSync(join(base, sha, id, 'run.json'), 'utf8'))
+    if (manifest.status !== 'stale' || manifest.workerOutputs !== null) throw new Error(JSON.stringify(manifest.status))
+  })
+})
+
+test('the default topology is the one ensemble.md describes', () => {
+  withFakeRunner(({ run, launched }) => {
+    run(['--selection', 'all'])
+    const doc = reference('ensemble.md').match(/\*\*(\d+)\s+workers\*\*/)?.[1]
+    const count = Object.keys(launched()).length
+    if (String(count) !== doc) throw new Error(`runner launched ${count}, the doc says ${doc}`)
   })
 })
 

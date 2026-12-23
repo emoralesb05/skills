@@ -71,7 +71,9 @@ function slugs(md) {
   const body = unfenced(md)
   for (const line of body.split('\n')) {
     const m = line.match(/^#{1,6}\s+(.+?)\s*$/)
-    if (m) out.add(m[1].toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-'))
+    // One hyphen per space: dropping the dash from `Why — now` leaves two, and GitHub's
+    // anchor is `#why--now`.
+    if (m) out.add(m[1].toLowerCase().replace(/\s+/g, ' ').replace(/[^\p{L}\p{M}\p{N}_\s-]/gu, '').trim().replace(/\s/g, '-'))
   }
   for (const m of body.matchAll(/<a\s+(?:id|name)=["']([^"']+)["']/gi)) out.add(m[1].toLowerCase())
   for (const m of body.matchAll(/\{#([\w-]+)\}/g)) out.add(m[1].toLowerCase())
@@ -141,8 +143,9 @@ function vouches(m, file) {
   return true
 }
 
-function knownSnapshotIds() {
-  const out = new Set()
+/** Published snapshot ids, each with the plan files that differed from its base commit. */
+function knownSnapshots() {
+  const out = new Map()
   const runs = join(planDir, '.research-runs')
   if (!existsSync(runs)) return out
   const walk = (d) => {
@@ -153,7 +156,7 @@ function knownSnapshotIds() {
         let m
         try { m = JSON.parse(readFileSync(full, 'utf8')) } catch { continue }
         if (!vouches(m, full)) continue
-        out.add(m.snapshotId)
+        out.set(m.snapshotId, m.changedFiles ?? {})
       }
     }
   }
@@ -165,9 +168,15 @@ function knownSnapshotIds() {
 function probeTouches(file) {
   if (!file || !existsSync(file) || statSync(file).isDirectory()) return null
   const head = readFileSync(file, 'utf8').slice(0, 4000)
-  const m = head.match(/^[\s*/#-]*Touches:\s*(.+)$/mi)
-  if (!m) return null
-  const paths = m[1].split(',').map((x) => x.trim().replace(/[.;]$/, '')).filter(Boolean)
+  const lines = head.split('\n')
+  const at = lines.findIndex((l) => /^[\s*/#-]*Touches:/i.test(l))
+  if (at === -1) return null
+  let declared = lines[at].replace(/^[\s*/#-]*Touches:/i, '').trim()
+  // A list wraps after a comma. Its next line carries on without the comment marker.
+  for (let i = at + 1; declared.endsWith(',') && i < lines.length; i++) {
+    declared += lines[i].replace(/^\s*(?:\*|\/\/|#|--)?\s*/, '').trimEnd()
+  }
+  const paths = declared.split(',').map((x) => x.trim().replace(/[.;]$/, '')).filter(Boolean)
   return paths.length ? paths : null
 }
 
@@ -186,6 +195,7 @@ function findProbeFile(ref) {
 
 const ID = /\b([A-Z]{1,3}\d+)\b/g
 const TAG = /(measured|decided|asserted|build-gated)/gi
+const lastTag = (text) => [...text.matchAll(TAG)].at(-1)?.[1].toLowerCase() ?? null
 const PROBE = /(?:`|\[|\b)probes?[\s/-]*\d+|probes\/[\w.-]+/i
 
 /**
@@ -193,7 +203,9 @@ const PROBE = /(?:`|\[|\b)probes?[\s/-]*\d+|probes\/[\w.-]+/i
  *   ## F1 — claim · **measured**              (tag on the heading)
  *   ### G1 — claim [probe 01]                 (probe on the heading, no tag)
  *   ### F1 — claim  +  `> probe 01 · **measured** · `sha` · date · **LIVE**`
- * Compound tags (`**measured → decided**`) resolve to the LAST tag named.
+ * Compound tags (`**measured → decided**`) resolve to the LAST tag named. The first line
+ * with a bold tag settles it, so prose in the same blockquote ("we decided to wait") can't
+ * retag the finding. Without a bold tag anywhere, the first line naming one does.
  */
 function parseFindings(md) {
   if (!md) return []
@@ -203,9 +215,12 @@ function parseFindings(md) {
     const h = lines[i].match(/^#{2,4}\s+([A-Z]{1,3}\d+)\s*[—\-–:]\s*(.+?)\s*$/)
     if (!h) continue
     const meta = { id: h[1], claim: h[2], tag: null, sha: null, status: null, probe: null, trigger: null, snapshotId: null, refs: [] }
+    let boldSeen = false
     const scan = (l) => {
-      const tags = [...l.matchAll(TAG)]
-      if (tags.length) meta.tag = tags[tags.length - 1][1].toLowerCase()
+      const bold = [...l.matchAll(/\*\*([^*]+)\*\*/g)].map((b) => b[1]).join(' ')
+      const boldTag = lastTag(bold)
+      if (boldTag && !boldSeen) { meta.tag = boldTag; boldSeen = true }
+      else if (!meta.tag) meta.tag = lastTag(l)
       // Provenance is a snapshot identity: `<sha>` when the workspace was clean,
       // `<sha>+<diffHash12>` when a dirty state was materialized. Git resolves the base
       // SHA; the full id is what the finding is stamped with.
@@ -216,7 +231,7 @@ function parseFindings(md) {
       const pr = l.match(PROBE)
       if (pr && !meta.probe) meta.probe = pr[0]
       // Production numbers no commit governs carry a trigger instead of a SHA:
-      //   `production sweep 2026-08-04 — re-measure by 2026-11-01`
+      //   `production sweep 2026-03-10 — re-measure by 2026-06-10`
       const tr = l.match(/re-?measure\s+(?:by|before|at)\s+(\d{4}-\d{2}-\d{2})/i)
       if (tr && !meta.trigger) meta.trigger = { date: tr[1], raw: tr[0] }
       for (const r of l.matchAll(ID)) if (r[1] !== meta.id) meta.refs.push(r[1])
@@ -285,10 +300,11 @@ const blindMsg = `BLIND: parsed 0 findings from RESEARCH.md but README cites ${c
   const headerWords = header.join(' ').split(/\s+/).filter(Boolean).length
   const bad = []
   if (lines.length > 150) bad.push(`${lines.length} lines (cap ~150)`)
-  if (fences > 0) bad.push(`${fences / 2 | 0} fenced block(s) (cap 0)`)
+  // A flat plan has no lower layer to move code into.
+  if (isDir && fences > 0) bad.push(`${fences / 2 | 0} fenced block(s) (cap 0)`)
   if (headerWords > 120) bad.push(`${headerWords}-word status header (cap 120)`)
   box('readme-caps', 'README within human-layer caps', bad.length === 0,
-    bad.length ? bad.join('; ') : `${lines.length} lines, 0 fences, ${headerWords}-word header`)
+    bad.length ? bad.join('; ') : `${lines.length} lines, ${isDir ? '0 fences, ' : ''}${headerWords}-word header`)
 }
 
 // --------------------------------------------------------------- probe-backed
@@ -344,7 +360,7 @@ const blindMsg = `BLIND: parsed 0 findings from RESEARCH.md but README cites ${c
   const stamped = live.filter((f) => f.tag === 'measured' && f.sha && f.status !== 'STALE')
 
   const drifted = [], undetermined = [], badPaths = [], unverifiableSnap = []
-  const knownSnaps = knownSnapshotIds()
+  const knownSnaps = knownSnapshots()
   for (const f of stamped) {
     // A dirty-workspace stamp is only provenance if some published run recorded it.
     if (f.snapshotId?.includes('+') && !knownSnaps.has(f.snapshotId)) {
@@ -373,8 +389,13 @@ const blindMsg = `BLIND: parsed 0 findings from RESEARCH.md but README cites ${c
     const rel = relative(repoRoot, planDir)
     const probeRel = rel.startsWith('..') ? null : join(rel, relative(planDir, probeFile))
     const paths = [...touches, ...(probeRel ? [probeRel] : [])]
-    const changed = gitRoot(['diff', '--name-only', `${f.sha}..HEAD`, '--', ...paths])
-    if (changed) drifted.push({ f, first: changed.split('\n')[0] })
+    // A dirty stamp's base commit predates the measured files, so committing them shows up
+    // as a change. One that is byte-for-byte what the snapshot recorded has not drifted.
+    const measuredAs = knownSnaps.get(f.snapshotId) ?? {}
+    const changed = (gitRoot(['diff', '--name-only', '--no-renames', '-z', `${f.sha}..HEAD`, '--', ...paths]) ?? '')
+      .split('\0').filter(Boolean)
+      .filter((p) => !(p in measuredAs) || measuredAs[p] !== gitRoot(['rev-parse', '-q', '--verify', `HEAD:${p}`]))
+    if (changed.length) drifted.push({ f, first: changed[0] })
   }
 
   const expired = live.filter((f) => f.trigger?.date && f.trigger.date < todayISO)
@@ -445,7 +466,10 @@ const blindMsg = `BLIND: parsed 0 findings from RESEARCH.md but README cites ${c
     const from = dirname(file)
     const where = relative(planDir, file) || basename(file)
     const body = unfenced(readFileSync(file, 'utf8'))
-    for (const m of body.matchAll(/\]\(([.#][^)\s]*)\)/g)) {
+    const links = body.replace(/`[^`\n]*`/g, '``')
+    for (const m of links.matchAll(/\]\(([^)\s]+)(?:\s+["'][^)]*)?\)/g)) {
+      // External URLs and site-absolute paths can't be resolved from here.
+      if (/^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(m[1])) continue
       const [path, frag] = [m[1].split('#')[0], m[1].split('#')[1]]
       // Pure in-page anchor: the heading must exist in THIS file.
       if (!path) {
@@ -494,9 +518,16 @@ const blindMsg = `BLIND: parsed 0 findings from RESEARCH.md but README cites ${c
     .filter((f) => f && (f.tag === 'measured' || f.status === 'REVERSED'))
     .map((f) => f.id)
   const logSection = RESEARCH?.split(/^##\s+/m).find((s) => /^verification log/i.test(s)) ?? ''
+  const logLines = logSection.split('\n')
+  // The row whose Finding cell names the id, not one that mentions it in a note, and the
+  // last such row, because a re-check is appended below the check it replaces.
+  const logRow = (id) => logLines.findLast((l) => {
+    const subject = l.trim().startsWith('|') ? l.split('|')[1] : l.split(/\b(?:holds|refuted|inconclusive)\b/i)[0]
+    return new RegExp(`\\b${id}\\b`).test(subject)
+  })
   const unlogged = [], bad = []
   for (const id of cited) {
-    const line = logSection.split('\n').find((l) => new RegExp(`\\b${id}\\b`).test(l))
+    const line = logRow(id)
     if (!line) { unlogged.push(id); continue }
     const verdict = line.match(/\b(holds|refuted|inconclusive)\b/i)?.[1]?.toLowerCase()
     if (!verdict) bad.push(`${id} (no verdict)`)

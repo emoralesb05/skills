@@ -88,7 +88,7 @@
           },
           "claimKey": {
             "type": "string",
-            "description": "Lowercase kebab slug naming what is asserted about what, e.g. explain-row-estimate-underestimates-expression-predicates. First-pass clustering key: exact matches group before semantic merging."
+            "description": "Lowercase kebab slug naming what is asserted about what, e.g. planner-misjudges-computed-filter-size. First-pass clustering key: exact matches group before semantic merging."
           },
           "claim": {
             "type": "string",

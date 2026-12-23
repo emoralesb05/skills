@@ -99,7 +99,7 @@ function writeCase(pluginDir, skillDir, skillName, evalCase, checks) {
 
   const inputs = (evalCase.files ?? []).map((path) => {
     mkdirSync(join(caseDir, 'input'), { recursive: true })
-    copyFileSync(join(skillDir, path), join(caseDir, 'input', basename(path)))
+    cpSync(join(skillDir, path), join(caseDir, 'input', basename(path)), { recursive: true })
     return `- \`evals/${evalCase.name}/input/${basename(path)}\``
   })
   const inputNote = inputs.length ? `\n\nInput files, under the ${skillName} skill's base directory:\n${inputs.join('\n')}` : ''
@@ -255,6 +255,12 @@ function main() {
   const workspace = options.workspace ?? mkdtempSync(join(tmpdir(), `${options.skill}-workspace-`))
   const shown = CONFIGS.filter((config) => !options.only || options.only === config)
 
+  // Checked before the first paid run, or a new skill pays for one arm and gets no report.
+  if (shown.includes('old_skill')) {
+    try { execFileSync('git', ['cat-file', '-e', `${options.old}:${relative(repoRoot, skillDir).split(sep).join('/')}/SKILL.md`], { cwd: repoRoot, stdio: 'ignore' }) }
+    catch { fail(`${options.old} has no ${options.skill} to compare against (pass --old <git-ref> or --only with_skill)`) }
+  }
+
   const root = mkdtempSync(join(tmpdir(), `${options.skill}-eval-`))
   const graded = []
   let cost = 0
@@ -277,6 +283,7 @@ function main() {
   printReport(evals, graded, shown)
   console.log(`\nEstimated cost of this invocation: $${cost.toFixed(2)}`)
   console.log(`Workspace: ${workspace}`)
+  if (!graded.some(measured)) fail('no run was measured, so there is no result')
 }
 
 try {

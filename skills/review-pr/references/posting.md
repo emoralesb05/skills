@@ -8,7 +8,12 @@ Post only when asked. A review can't be quietly taken back, because GitHub email
 2. If the head moved, stop. Review the new commits first.
 3. If someone already raised a point, don't open a second thread. Reply to theirs only when you
    have new evidence.
-4. Remove secrets, personal data, local paths and internal links from quoted output.
+4. Remove secrets, personal data, local paths and internal links from the whole text, not only
+   from quoted output.
+5. Compare who can read the pull request with who can read each standard you cite. If the
+   standard is more private, leave its name, section, link and wording out of findings and the
+   `Standards` line. State the rule in your own words, and write "an internal standard". Tell
+   the user which one it was, outside GitHub.
 
 ## What goes where
 

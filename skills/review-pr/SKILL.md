@@ -18,9 +18,9 @@ understand → plan → read → verify → sort → report
 
 ```
 /review-pr                 # the current branch's pull request
-/review-pr 244             # review locally, nothing reaches GitHub
-/review-pr 244 deep        # set the depth yourself
-/review-pr 244 post        # review, then post it
+/review-pr 123             # review locally, nothing reaches GitHub
+/review-pr 123 deep        # set the depth yourself
+/review-pr 123 post        # review, then post it
 ```
 
 - Without a number, use the pull request of the current branch. If there is none, ask.

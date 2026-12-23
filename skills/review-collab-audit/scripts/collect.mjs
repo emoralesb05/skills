@@ -130,9 +130,10 @@ try {
   console.error(`search failed: ${error.message}`)
   process.exit(1)
 }
-const bots = found.filter((pr) => pr.user?.type === 'Bot')
-const rollups = found.filter((pr) => pr.user?.type !== 'Bot' && excluded.test(pr.title))
-const cohort = found.filter((pr) => pr.user?.type !== 'Bot' && !excluded.test(pr.title))
+const bots = found.filter((pr) => user(pr.user).bot)
+const people = found.filter((pr) => !user(pr.user).bot)
+const rollups = people.filter((pr) => excluded.test(pr.title))
+const cohort = people.filter((pr) => !excluded.test(pr.title))
 
 const failures = []
 const queue = cohort.filter((pr) => !done.has(pr.number)).map((pr) => pr.number)

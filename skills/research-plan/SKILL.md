@@ -42,6 +42,12 @@ directory, follow that for the specifics (the plans dir, its spine docs, its eva
 harness, its **reference exemplar** — read the exemplar before authoring a substantial
 plan).
 
+The project's format wins over this skill's. When it conflicts with a gate box, such as a
+template that requires code in the README, follow the project, count that box as **waived**,
+and name the box and the rule in the plan and the report. Only a written project rule can
+waive a box, and only for format: probe backing, stamps, currency and blind checks are never
+waived.
+
 ## Step 0: Parse and load
 
 An optional target (infer from the request; ask if ambiguous), optional `audit`,
@@ -65,8 +71,10 @@ anything else with a clear message rather than guessing.
 
 ## Step 1: Ground yourself
 
-Detect the plans directory (`.docs/plans/`, `docs/plans/`, or `plans/`; default
-`docs/plans/`). Read the project's specialization doc if present, its reference
+Find where plans live and what shape they take. The project's standards come first: if they
+send design docs to `docs/rfcs/` with their own template, write there and in that template.
+Otherwise use the existing `.docs/plans/`, `docs/plans/` or `plans/`, and default to
+`docs/plans/`. Read the project's specialization doc if present, its reference
 exemplar, **and the project's principles** — the architecture and convention docs of the
 repository and its organization are the *constitution* every plan must respect, alongside
 what the repo actually does in practice. Find them, and settle conflicts between them, with
@@ -161,7 +169,7 @@ Back to Step 2. Record in `Last updated` what each pass closed and what it re-ve
 
 Stop, and report, on the **first** of:
 
-- **Every measured box passes and every graded box holds** → stamp `✅ Ready to ticket`.
+- **Every measured box passes or is waived by a project format rule, and every graded box holds** → stamp `✅ Ready to ticket`.
 - **The combined queue (mechanical + graded box ids) didn't shrink across two passes** →
   the loop is spinning. Stop and say why. Never judge this on the script's count alone.
 - **The next box needs an input you don't have** — a product decision, a credential, a
