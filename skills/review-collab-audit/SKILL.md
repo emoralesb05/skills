@@ -43,10 +43,10 @@ in the window.
 
 ### 1. Collect
 
-First find what the team says its review process is, such as response targets, required reviewers, size limits or a definition of done, following [references/project-standards.md](references/project-standards.md). Judge the numbers against those targets where they exist. A rule nobody follows is a finding about the rule.
+First find what the team says its review process is, such as response targets, required reviewers, size limits or a definition of done. Look in `AGENTS.md`, `CONTRIBUTING.md`, `REVIEW.md` and the organization docs they point to. Judge the numbers against those targets where they exist. A rule nobody follows is a finding about the rule.
 
 Run from a scratch directory, not the audited repository. The raw data has usernames and
-comment text, so it stays there and is never committed.
+comment text, so it stays there and is never committed. `<skill>` is the folder this file is in.
 
 ```bash
 node <skill>/scripts/collect.mjs --repo <owner/name> --window <from>..<to>

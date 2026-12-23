@@ -8,7 +8,7 @@ user-invocable: false
 
 Conventional commit format for all commits in a project. Based on the [Conventional Commits specification](https://www.conventionalcommits.org/).
 
-**The project's own convention wins.** Before using these defaults, check for a commitlint or release-tool configuration, a rule in the contributing guide or organization standards ([references/project-standards.md](references/project-standards.md)), and the style of `git log --oneline -20`. Use this skill for what they leave open.
+**The project's own convention wins.** Before using these defaults, check for a commitlint or release-tool configuration, a rule in `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md` or the organization docs they point to, and the style of `git log --oneline -20`. Use this skill for what they leave open.
 
 ## Format
 

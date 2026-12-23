@@ -8,7 +8,7 @@
 //
 // Zero dependencies. Read-only: never writes to the plan.
 //
-// Run: node skills/research-plan/assets/gate.mjs <plan-dir-or-file>
+// Run: node <skill>/assets/gate.mjs <plan-dir-or-file>
 
 import { readFileSync, existsSync, readdirSync, statSync, realpathSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'

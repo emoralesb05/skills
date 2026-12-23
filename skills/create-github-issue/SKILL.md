@@ -20,7 +20,9 @@ Extract from the current conversation:
 
 ### 2. Determine issue type
 
-**The project's own format wins.** Look for issue templates in `.github/ISSUE_TEMPLATE/` or the organization's `.github` repository, and for issue rules in the project's standards ([references/project-standards.md](references/project-standards.md)). If there are any, use their types, titles, fields and labels in the steps below. Otherwise use these defaults.
+**The project's own format wins.** Look for issue templates in `.github/ISSUE_TEMPLATE/` or the organization's `.github` repository, and for issue rules in `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md` or the organization docs they point to. If there are any, use their types, titles, fields and labels in the steps below. Otherwise use these defaults.
+
+If a rule comes from a document that fewer people can read than the issue, don't name, link or quote it there. Tell the user which one it was instead.
 
 | Type | Use when |
 |------|----------|

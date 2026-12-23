@@ -57,8 +57,12 @@ and fetch every page of any list: `pulls/<n>`, `pulls/<n>/files`, `pulls/<n>/rev
 
 - Record the head commit. The review is about that commit and says so.
 - Read the description, linked issues, and all existing reviews and comments.
-- **Find the standards this repository and its organization review against**, following
-  [references/project-standards.md](references/project-standards.md). Read them
+- **Find the standards this repository and its organization review against.** Start at
+  `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md` and `REVIEW.md`, and follow what they point to,
+  including organization docs kept in another repository or a wiki. If they point nowhere, look
+  in `docs/`, `architecture/` and `adr/`. The rule closest to the
+  code wins, unless an organization rule is marked mandatory. If you can't open one that
+  matters, say so instead of guessing what it says. Read the repository's own
   at the base commit (`git show <base>:<path>`), so the change can't alter its own rules. They
   decide what is required here: architecture, security, testing, which checks to run, what
   blocks a merge. This skill's references fill in what they leave open.

@@ -37,7 +37,7 @@ git diff origin/<target>...<source-ref> --stat
 
 For large releases, rely on the commit log and file stats rather than reading the full diff.
 
-Then look for the project's own format: `CHANGELOG.md`, earlier GitHub releases, `.github/release.yml`, and release rules in its standards ([references/project-standards.md](references/project-standards.md)). If there is one, use its headings, order and voice in the steps below. Otherwise use these defaults.
+Then look for the project's own format: `CHANGELOG.md`, earlier GitHub releases, `.github/release.yml`, and release rules in `AGENTS.md`, `CLAUDE.md` or the docs they point to. If there is one, use its headings, order and voice in the steps below. Otherwise use these defaults.
 
 ### 2. Analyze and group changes
 

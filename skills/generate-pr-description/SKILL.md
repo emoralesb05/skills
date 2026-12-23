@@ -24,7 +24,8 @@ Read [references/pr-standards.md](references/pr-standards.md) before drafting. I
    - Compare `<merge-base>..HEAD`, so every current branch change is included.
 
 3. Find the project's format and rules.
-   - Look for a pull request template (`.github/`, `docs/` or the root, then the organization's `.github` repository) and for title or description rules in the project's standards, following [references/project-standards.md](references/project-standards.md).
+   - Look for a pull request template (`.github/`, `docs/` or the root, then the organization's `.github` repository) and for title or description rules in `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md` or the organization docs they point to.
+   - If a rule comes from a document that fewer people can read than the pull request, don't name, link or quote it there. Tell the user which one it was instead.
    - A template's headings, required fields and checklists come first. Apply this skill's evidence and writing rules inside them, and tick a box only when it is true.
 
 4. Gather evidence.

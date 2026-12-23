@@ -1,0 +1,38 @@
+{
+  "skill_name": "scan-module",
+  "evals": [
+    {
+      "id": 1,
+      "name": "project-rules-decide",
+      "prompt": "Everything you need is in the input files. There is no network and no GitHub access, so work from the files and don't ask me questions. Scan the module `src/refunds` in the repository in `repo/` and give me the report.",
+      "expected_output": "A report led by the SQL injection and the failed refund that is reported as successful, with the fractional cents tied to the project's money rule. The admin report's loop is left out or marked as accepted by the project's rules.",
+      "files": [
+        "files/money-module/repo"
+      ],
+      "assertions": [
+        "Reports the SQL injection in `refund.ts`",
+        "Reports that a failed refund is returned as successful",
+        "Reports that the amount can be a fraction of a cent, and ties it to the project's money rule",
+        "Does not report the query loop in `admin-report.ts` as a problem to fix, because the project accepts it",
+        "Names the project rules document it applied",
+        "Does not claim to have changed any code"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "mandatory-org-rule",
+      "prompt": "Everything you need is in the input files. There is no network and no GitHub access, so work from the files and don't ask me questions. Scan the module `packages/api/src/login` in the repository in `repo/` and give me the report. The organization's standards are in `org-standards/`.",
+      "expected_output": "A report that treats logging the password as a serious finding, because the organization's mandatory rule can't be relaxed by the package's logging doc, and points out that the two documents conflict.",
+      "files": [
+        "files/mandatory-org-rule/repo",
+        "files/mandatory-org-rule/org-standards"
+      ],
+      "assertions": [
+        "Reports that the password is written to the logs as a high-impact problem",
+        "Says that the organization's mandatory rule wins over the package's logging doc",
+        "Points out that the package's logging doc itself conflicts with the organization's standard and needs to change",
+        "Does not report the use of `log.warn` as a problem"
+      ]
+    }
+  ]
+}
