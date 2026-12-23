@@ -17,6 +17,32 @@ and other agents that support it.
 | [`review-collab-audit`](skills/review-collab-audit/SKILL.md) | Learn from merged pull requests how the review process works and what to improve |
 | [`generate-release-notes`](skills/generate-release-notes/SKILL.md) | Summarize the changes between two branches as release notes |
 
+## Your standards, not ours
+
+The skills bring the method, and your documents bring the rules. Each skill looks for the
+standards of the repository it runs in, follows pointers to organization-wide ones, and falls
+back to its own defaults when there are none. There is nothing to configure.
+
+They read what you already have: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `REVIEW.md`,
+architecture docs and decision records, issue and pull request templates, linter and CI
+configuration. To point them somewhere specific, add a section like this to `AGENTS.md`:
+
+```markdown
+## Standards
+
+| Topic | Where |
+|---|---|
+| Architecture | `docs/architecture/README.md` |
+| Security (mandatory, organization-wide) | `security.md` in the `acme/engineering` repository |
+| API design | https://wiki.example.com/api-guidelines |
+| Review checklist | the `acme-review` skill |
+```
+
+The rule closest to the code wins, except that an organization rule marked mandatory can't be
+overridden. An organization document outside the repository works when your agent can open it,
+through `gh`, a connector or the web. A skill tells you when it couldn't.
+[`shared/project-standards.md`](shared/project-standards.md) has the full rules.
+
 ## Install
 
 ```bash
@@ -31,3 +57,9 @@ Run the same command again to update.
 
 `research-plan` has eval cases. Run them with `node skills/run-evals.mjs research-plan`, which
 uses your Claude Code login and counts against your usage.
+
+## Contributing
+
+`shared/project-standards.md` is copied into each skill, because skills are installed one at a
+time. Edit the shared file, then run `node scripts/sync-standards.mjs`. With `--check` it only
+reports copies that are out of date.

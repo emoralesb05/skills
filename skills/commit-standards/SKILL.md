@@ -8,6 +8,8 @@ user-invocable: false
 
 Conventional commit format for all commits in a project. Based on the [Conventional Commits specification](https://www.conventionalcommits.org/).
 
+**The project's own convention wins.** Before using these defaults, check for a commitlint or release-tool configuration, a rule in the contributing guide or organization standards ([references/project-standards.md](references/project-standards.md)), and the style of `git log --oneline -20`. Use this skill for what they leave open.
+
 ## Format
 
 ```
@@ -34,7 +36,7 @@ type(scope): description
 
 ## Scope
 
-**Scope is always required.** It indicates the area of the codebase affected. Infer scopes from the current project — check `git log --oneline -20` for recent conventions, or derive from the directory/domain the change touches.
+**Include a scope**, unless the project doesn't use them. It indicates the area of the codebase affected. Infer scopes from the current project — check `git log --oneline -20` for recent conventions, or derive from the directory/domain the change touches.
 
 Common scope categories:
 - **Feature areas**: the product domain (e.g., `dashboard`, `reports`, `auth`)
@@ -65,7 +67,7 @@ perf(queries): implement query result caching
 fixed bug                          (not specific, wrong tense)
 Added new feature to dashboard     (not imperative, capitalized)
 Update files.                      (has period, not specific)
-feat: stuff                        (missing scope, not descriptive)
+feat: stuff                        (no scope, not descriptive)
 WIP                                (not meaningful)
 ```
 

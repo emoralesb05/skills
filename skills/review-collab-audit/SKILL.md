@@ -43,6 +43,8 @@ in the window.
 
 ### 1. Collect
 
+First find what the team says its review process is, such as response targets, required reviewers, size limits or a definition of done, following [references/project-standards.md](references/project-standards.md). Judge the numbers against those targets where they exist. A rule nobody follows is a finding about the rule.
+
 Run from a scratch directory, not the audited repository. The raw data has usernames and
 comment text, so it stays there and is never committed.
 
@@ -114,8 +116,8 @@ save it, with `metrics.json` beside it, as `docs/audits/review-process/<from>_<t
 <Two or three sentences: how the process is working and the main thing to change.>
 
 ## How reviews work today
-| Measure | This run | Last run |
-|---|---|---|
+| Measure | This run | Last run | Team's target |
+|---|---|---|---|
 
 ## What reviewers keep raising
 | Theme | How often | Could be caught earlier by |

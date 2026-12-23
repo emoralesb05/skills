@@ -23,37 +23,41 @@ Read [references/pr-standards.md](references/pr-standards.md) before drafting. I
    - Record full hashes with `git rev-parse HEAD` and `git merge-base <base-ref> HEAD`.
    - Compare `<merge-base>..HEAD`, so every current branch change is included.
 
-3. Gather evidence.
+3. Find the project's format and rules.
+   - Look for a pull request template (`.github/`, `docs/` or the root, then the organization's `.github` repository) and for title or description rules in the project's standards, following [references/project-standards.md](references/project-standards.md).
+   - A template's headings, required fields and checklists come first. Apply this skill's evidence and writing rules inside them, and tick a box only when it is true.
+
+4. Gather evidence.
    - Read the full diff, including renames, tests, migrations, configuration, dependency, generated, and documentation changes.
    - Inspect relevant surrounding code when the diff alone does not establish behavior or constraints.
    - In refresh mode, read the existing title and body before writing.
    - Use commit subjects and bodies only as historical clues. Resolve conflicts in favor of the current code and complete diff.
    - Gather check results only when their status and commit SHA can be established.
 
-4. Reconcile or draft.
+5. Reconcile or draft.
    - In draft mode, build the smallest description that orients a reviewer.
    - In refresh mode, preserve still-valid human-authored rationale, assumptions, consequential decisions, issue links, and operational knowledge. Rewrite or remove stale claims about capability, implementation, scope, migrations, risk, rollout, compatibility, and verification.
    - Replace review-diary chronology with the final problem, desired outcome, and operating model.
    - Include assumptions and alternatives only when supported by code, documentation, issues, commits, or the existing description. Never invent them.
 
-5. Compress for reviewer attention.
-   - Treat 2,500–4,000 visible characters and at most four main sections as the normal range, not a quota or hard cap.
+6. Compress for reviewer attention.
+   - Treat 2,500–4,000 visible characters and at most four main sections as the normal range, not a quota or hard cap. A template's required sections don't count against it.
    - Analyze every risk dimension, but publish only material findings. Keep the few review points and verification results that change a reviewer's decisions.
    - Remove repetition, implementation detail already obvious from the diff, and context better left behind a link. Preserve extra length only when compression would hide consequential migration, security, compatibility, or rollout information.
    - Keep breaking changes and migrations explicitly labeled when present. Do not bury them in general risk prose to satisfy the length or section target.
 
-6. Assess freshness in refresh mode.
+7. Assess freshness in refresh mode.
    - Parse the hidden marker described in the reference.
    - Compare its `head` and `merge-base` values with the full current hashes.
    - Report branch staleness, base staleness, both, or current. A legacy or malformed marker means **freshness unknown**.
    - End every proposed body with a marker containing the current full hashes.
 
-7. Propose the result.
+8. Propose the result.
    - Keep or propose a title in `type(scope): description` form, using the project's `commit-standards` skill when available.
    - Present the mode, base, full-diff range, freshness result, proposed title, and complete proposed body.
    - Separate completed verification from checks still required. Never claim a check ran without evidence tied to the described revision.
 
-8. Wait for confirmation.
+9. Wait for confirmation.
    - Drafting and refreshing produce proposals first.
    - Never create a PR or edit its title/body until the user explicitly confirms the exact proposal.
    - After requested revisions, show the updated proposal and ask for confirmation again.

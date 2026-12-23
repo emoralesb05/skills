@@ -3,6 +3,8 @@
 A small change reviewed heavily buries its one real point. A small change to permissions
 reviewed lightly misses it. Set the depth from the change, never from who wrote it.
 
+If the project's standards name their own risky areas, treat those as Deep too.
+
 ## Set the level
 
 Ask three questions. The highest answer wins.

@@ -2,6 +2,10 @@
 
 The bar for a finding: what blocks a merge, what is worth a sentence, and what to leave out.
 
+These are defaults. Where the project's or organization's standards set their own severities,
+blocking rules or exclusions, use those. No standard turns off verification, or the reporting of
+exposed data, leaked secrets or data loss.
+
 ## How to judge
 
 1. **By the harm, not the label.** Ask who is hurt, how often, how badly, and whether a revert
@@ -31,8 +35,8 @@ The merged change would do one of these on a path someone can reach:
   without breaking them.
 - **The main flow**: what the pull request is for doesn't work on the normal path.
 - **Load**: work or cost that grows with users or data and has no limit.
-- **Project rules**: break something the project's docs state as an absolute (*must*, *never*).
-  Quote the line and link it.
+- **Project and organization rules**: break something their standards state as an absolute
+  (*must*, *never*) on lines this change adds. Cite the document and section.
 - **Untested boundary**: a new permission check or data filter with no test that fails when the
   check is removed.
 - **Broken checks**: a test or CI job the change breaks, makes flaky, or stops from running.

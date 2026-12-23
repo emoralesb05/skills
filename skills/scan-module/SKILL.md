@@ -23,7 +23,9 @@ Scan a module for performance, security, and code quality issues.
 
 Confirm the path exists. If it doesn't, suggest the closest match from the project's source directories.
 
-### 2. Discover relevant skills and checklists
+### 2. Discover standards, skills and checklists
+
+First find the repository's and organization's standards for this module, following [references/project-standards.md](references/project-standards.md). They outrank every checklist below. Then:
 
 1. Scan for available skills:
    - `.agents/skills/` (project-level)
@@ -59,6 +61,7 @@ For each file, check optimization opportunities using the loaded checklists and 
 **Scanned**: <date>
 **Files**: <count>
 **Stack detected**: <frameworks/libraries found>
+**Standards applied**: <project and organization documents used>
 **Skills applied**: <list of skills used>
 
 ## Summary
@@ -78,7 +81,7 @@ For each file, check optimization opportunities using the loaded checklists and 
 
 #### [P1] <Issue title>
 - **File**: `path/to/file.ts:L42-L58`
-- **Rule**: <skill or checklist rule that flagged this>
+- **Rule**: <standard, skill or checklist rule that flagged this>
 - **Issue**: <specific problem with code example>
 - **Impact**: <quantify if possible: "3x slower", "500ms → 50ms", etc.>
 - **Estimated gain**: <if quantifiable>

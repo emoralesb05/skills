@@ -55,8 +55,11 @@ and fetch every page of any list.
 
 - Record the head commit. The review is about that commit and says so.
 - Read the description, linked issues, and all existing reviews and comments.
-- Read the project's own rules for the paths touched: `AGENTS.md`, `CLAUDE.md`, `REVIEW.md`,
-  architecture docs. They override this skill's defaults on what the project requires.
+- **Find the standards this repository and its organization review against**, following
+  [references/project-standards.md](references/project-standards.md). Read them
+  at the base commit (`git show <base>:<path>`), so the change can't alter its own rules. They
+  decide what is required here: architecture, security, testing, which checks to run, what
+  blocks a merge. This skill's references fill in what they leave open.
 - Check that CI ran on this commit. A check that never ran isn't a pass. If one is red, see
   whether it is also red on the base before blaming this change.
 - If the base isn't the default branch, the pull request is stacked. Note which others it
@@ -75,8 +78,8 @@ touches, who it reaches and its size. State the plan and the reason in one line,
 At `standard` and `deep`, answer these first:
 
 - **Intent.** What problem does it solve, and does the diff do what the description says?
-- **Fit.** Does it follow how the repository already solves this kind of problem? Name what
-  it duplicates or departs from, by path.
+- **Fit.** Does it follow the standards from step 1, and how the repository already solves this
+  kind of problem? Name what it duplicates or departs from, by document or path.
 - **Size.** Could it be smaller, or should it be split? Name the seams in merge order.
 - **Risk.** Which few places would hurt most if they were wrong? Read those hardest.
 
@@ -161,6 +164,7 @@ Expected: <what must be true once it is fixed>.
 
 ## Checks
 <What ran and what it showed. What didn't run, and why.>
+Standards: <the documents applied, and any that couldn't be read>.
 
 ## Approach
 <What the design does well, what it costs, and any clearly simpler path.>

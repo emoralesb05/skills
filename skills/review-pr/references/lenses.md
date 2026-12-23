@@ -1,7 +1,8 @@
 # Baseline and lenses
 
 The baseline applies to every review. A lens is a closer look at one kind of failure. The plan
-in [review-depth.md](review-depth.md) says how many to use. A lens never hides anything: report
+in [review-depth.md](review-depth.md) says how many to use. A project's own review checklist or
+review skill for an area replaces the lens it covers. A lens never hides anything: report
 other problems you meet on the way.
 
 ## Baseline
@@ -13,7 +14,8 @@ other problems you meet on the way.
   it is removed. A mock that ignores its filters tests nothing.
 - **Compatibility.** Existing clients, stored data and running jobs keep working during and
   after the deploy.
-- **Fit.** Follows the project's documented rules and existing patterns.
+- **Fit.** Follows the project's and organization's standards, and existing patterns. Go through
+  the rules that apply to the touched paths one by one.
 - **Simplicity.** Options nobody asked for, layers with one caller, code out of proportion to
   what it does.
 

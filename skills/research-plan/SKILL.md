@@ -67,9 +67,10 @@ anything else with a clear message rather than guessing.
 
 Detect the plans directory (`.docs/plans/`, `docs/plans/`, or `plans/`; default
 `docs/plans/`). Read the project's specialization doc if present, its reference
-exemplar, **and the project's principles** — its architecture/convention docs
-(`CLAUDE.md`, an `architecture/` folder) are the *constitution* every plan must respect,
-alongside what the repo actually does in practice.
+exemplar, **and the project's principles** — the architecture and convention docs of the
+repository and its organization are the *constitution* every plan must respect, alongside
+what the repo actually does in practice. Find them, and settle conflicts between them, with
+[references/project-standards.md](references/project-standards.md).
 
 Record the **plan snapshot identity**:
 
