@@ -1,0 +1,115 @@
+#!/usr/bin/env node
+// Behavioural tests for gate.mjs. Each case asserts which BOXES pass and fail on a
+// purpose-built mini-plan with real commit history.
+//
+// The schema fixtures next door test the ensemble contract. These test the checker,
+// which is where every bug so far has actually lived: a parser that silently matched
+// nothing, a migration that laundered dead links, a staleness rule that failed on
+// unrelated churn. None of those were reachable from a JSON fixture.
+//
+// Run: node skills/research-plan/assets/fixtures/plans/gate-cases.mjs
+
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { build } from './build.mjs'
+
+const here = dirname(fileURLToPath(import.meta.url))
+const GATE = join(here, '..', '..', 'gate.mjs')
+
+// Expected: box id -> true (must pass) | false (must fail). Unlisted boxes are ignored.
+const CASES = [
+  { plan: 'clean', why: 'probe untouched; only unrelated commits landed since',
+    expect: { staleness: true, 'probe-backed': true, 'sha-stamped': true, registration: true, 'verification-log': true } },
+  { plan: 'drifted', why: 'a declared touched path changed after the measurement',
+    expect: { staleness: false } },
+  { plan: 'undetermined', why: 'probe declares no Touches, so currency cannot be established',
+    expect: { staleness: false }, kind: { staleness: 'adoption' } },
+  { plan: 'expired', why: 'production re-measure trigger is in the past',
+    expect: { staleness: false, 'sha-stamped': true } },
+  { plan: 'archived', why: 'a REVERSED record whose probe drifted is history, not live evidence',
+    expect: { staleness: true, supersession: true } },
+  { plan: 'anchors', why: 'a fragment naming no heading and no explicit anchor is dead',
+    expect: { registration: false } },
+  { plan: 'dirlink', why: 'directory sibling link resolves to its README; snapshot id <sha>+<diff> parses',
+    expect: { registration: true, 'sha-stamped': true, staleness: true } },
+  { plan: 'badpath', why: 'a misspelled Touches path resolves nowhere, which looks exactly like no drift',
+    expect: { staleness: false }, kind: { staleness: 'defect' } },
+  { plan: 'unvouched', why: 'a <sha>+<diff> stamp no run manifest records is not provenance',
+    expect: { staleness: false } },
+  // `behind` is asserted because this case's whole point is the behind === 0 branch.
+  // Stamped one commit too early it still failed, for the wrong reason, and proved nothing.
+  { plan: 'fresh', why: 'measured at the current snapshot with no Touches - the check must not be skipped',
+    expect: { staleness: false }, behind: 0 },
+  { plan: 'clean', why: 'premise check: clean is measured behind HEAD', behind: 2, expect: {} },
+  { plan: 'stubvouch', why: 'a {runId, snapshotId} stub is not a manifest and vouches for nothing',
+    expect: { staleness: false } },
+  { plan: 'solovouch', why: 'a solo audit publishes a snapshot record, so a dirty stamp verifies without ensemble',
+    expect: { staleness: true } },
+  { plan: 'noevidence', why: 'a manifest advertising worker output whose file is absent is an assertion, not a trail',
+    expect: { staleness: false } },
+  { plan: 'verdicts', why: 'a cited finding that was refuted does not clear the box; decided is out of scope',
+    expect: { 'verification-log': false } },
+]
+
+const root = build(mkdtempSync(join(tmpdir(), 'gate-cases-')))
+let failures = 0
+
+/** How many commits the plan's stamped finding is behind HEAD. */
+function behindHead(planDir) {
+  const research = execFileSync('cat', [join(planDir, 'RESEARCH.md')], { encoding: 'utf8' })
+  const sha = research.match(/`([0-9a-f]{7,40})(\+[0-9a-f]{12})?`/)?.[1]
+  if (!sha) return null
+  return Number(execFileSync('git', ['rev-list', '--count', `${sha}..HEAD`],
+    { cwd: planDir, encoding: 'utf8' }).trim())
+}
+
+for (const { plan, why, expect, behind, kind } of CASES) {
+  let out
+  try {
+    out = execFileSync('node', [GATE, join(root, 'plans', plan)], { encoding: 'utf8' })
+  } catch (e) {
+    out = e.stdout ?? '' // non-zero exit is normal: a failing box
+  }
+  // The summary names failing boxes across two categories:
+  //   "  ✗ defects:  N — id, id"   "  ○ adoption: N — id, id"
+  // A box that fails either way is a failing box for these assertions; cases that care
+  // about the distinction assert on `kind` below.
+  const idsFrom = (marker) => {
+    const line = out.split('\n').find((l) => l.includes(marker)) ?? ''
+    return (line.split('—')[1] ?? '').split(',').map((s) => s.trim()).filter(Boolean)
+  }
+  const defectIds = idsFrom('defects:')
+  const adoptionIds = idsFrom('adoption:')
+  const failing = new Set([...defectIds, ...adoptionIds])
+
+  const wrong = []
+  if (behind !== undefined) {
+    const actual = behindHead(join(root, 'plans', plan))
+    if (actual !== behind) wrong.push(`premise: expected behind=${behind}, got ${actual} — the fixture no longer tests what it claims`)
+  }
+  for (const [box, shouldPass] of Object.entries(expect)) {
+    const passed = !failing.has(box)
+    if (passed !== shouldPass) wrong.push(`${box}: expected ${shouldPass ? 'pass' : 'FAIL'}, got ${passed ? 'pass' : 'FAIL'}`)
+  }
+  if (kind) {
+    for (const [box, want] of Object.entries(kind)) {
+      const got = defectIds.includes(box) ? 'defect' : adoptionIds.includes(box) ? 'adoption' : 'pass'
+      if (got !== want) wrong.push(`${box}: expected kind "${want}", got "${got}"`)
+    }
+  }
+  if (wrong.length) {
+    failures++
+    console.error(`  FAIL ${plan.padEnd(14)} ${why}`)
+    wrong.forEach((w) => console.error(`         ${w}`))
+    console.error(`         failing boxes: ${[...failing].join(', ') || '(none)'}`)
+  } else {
+    console.log(`  ok   ${plan.padEnd(14)} ${why}`)
+  }
+}
+
+rmSync(root, { recursive: true, force: true })
+console.log(failures ? `\n${failures} case(s) failed` : '\nall gate cases behaved as expected')
+process.exit(failures ? 1 : 0)

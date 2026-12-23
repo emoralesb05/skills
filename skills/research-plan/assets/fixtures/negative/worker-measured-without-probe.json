@@ -1,0 +1,30 @@
+{
+  "workerId": "w2",
+  "cli": "codex",
+  "persona": "adversarial",
+  "lens": "evidence",
+  "headSha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+  "executionMode": "executing",
+  "summary": {
+    "baselineCovered": true,
+    "lensCovered": true,
+    "statement": "Baseline and evidence lens covered."
+  },
+  "findings": [
+    {
+      "localId": "W1",
+      "claimKey": "reduce-is-order-independent",
+      "claim": "The reduce is order-independent across parts.",
+      "tag": "measured",
+      "affects": "Decision 6",
+      "evidence": "Reasoned through the aggregation - XOR is commutative so ordering cannot matter.",
+      "probe": null,
+      "wouldRefute": "A part ordering producing a different hash.",
+      "existingFindingId": null,
+      "disposition": "new"
+    }
+  ],
+  "openQuestions": [],
+  "coverageGaps": [],
+  "snapshotId": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+}

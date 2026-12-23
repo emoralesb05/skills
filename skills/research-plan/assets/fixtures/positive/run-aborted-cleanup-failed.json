@@ -1,0 +1,110 @@
+{
+  "runId": "20260826T234500Z-1b8c02",
+  "status": "aborted",
+  "plan": "docs/plans/order-search-v2",
+  "headSha": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+  "workspaceHeadSha": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+  "ensemble": {
+    "selection": "all",
+    "claudePersonas": [
+      "empiricist"
+    ],
+    "codexPersonas": [
+      "adversarial"
+    ],
+    "claudeReplicas": 1,
+    "codexReplicas": 1,
+    "claudeModel": "claude-sonnet-5",
+    "codexModel": "gpt-5.6-sol",
+    "effort": "high"
+  },
+  "dependencies": {
+    "mode": "none",
+    "note": "Docs-only checkout: no package.json, no source tree. Neither worker could run the plan's probes."
+  },
+  "workers": [
+    {
+      "workerId": "w1",
+      "cli": "claude",
+      "persona": "empiricist",
+      "lens": "evidence",
+      "model": "claude-sonnet-5",
+      "effort": "high",
+      "status": "crashed",
+      "executionMode": "static",
+      "attempts": [
+        {
+          "status": "crashed",
+          "reason": "auth: claude auth status reported loggedIn:false",
+          "durationMs": 293000,
+          "exitCode": 1,
+          "outputPath": "w1/attempt-1/output.json",
+          "logPath": "w1/attempt-1/stderr.log"
+        }
+      ]
+    },
+    {
+      "workerId": "w2",
+      "cli": "codex",
+      "persona": "adversarial",
+      "lens": "mechanism",
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "status": "crashed",
+      "executionMode": "static",
+      "attempts": [
+        {
+          "status": "crashed",
+          "reason": "auth: claude auth status reported loggedIn:false",
+          "durationMs": 360000,
+          "exitCode": 1,
+          "outputPath": "w2/attempt-1/output.json",
+          "logPath": "w2/attempt-1/stderr.log"
+        }
+      ]
+    }
+  ],
+  "lensCoverage": [
+    {
+      "lens": "evidence",
+      "coverage": "none"
+    },
+    {
+      "lens": "mechanism",
+      "coverage": "none"
+    },
+    {
+      "lens": "constraint",
+      "coverage": "none"
+    },
+    {
+      "lens": "delivery",
+      "coverage": "none"
+    },
+    {
+      "lens": "prior-art",
+      "coverage": "none"
+    }
+  ],
+  "coverageGaps": [
+    "Every worker failed; no coverage. Run aborted without inventing findings."
+  ],
+  "failures": [
+    {
+      "workerId": "w1",
+      "status": "crashed",
+      "reason": "auth failure before brief was read"
+    },
+    {
+      "workerId": "w2",
+      "status": "crashed",
+      "reason": "auth failure before brief was read"
+    }
+  ],
+  "workerOutputs": null,
+  "cleanupSucceeded": false,
+  "cleanupError": "git worktree remove failed: resource busy",
+  "workspaceDiffHash": null,
+  "snapshotMode": "clean",
+  "snapshotId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7"
+}

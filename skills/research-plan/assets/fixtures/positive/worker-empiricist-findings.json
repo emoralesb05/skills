@@ -1,0 +1,53 @@
+{
+  "workerId": "w1",
+  "cli": "claude",
+  "persona": "empiricist",
+  "lens": "constraint",
+  "headSha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+  "executionMode": "executing",
+  "summary": {
+    "baselineCovered": true,
+    "lensCovered": true,
+    "statement": "Covered all seven baseline items and gave the constraint lens a dedicated pass across the upload size distribution. Did not reach the storage provider limit - no credential."
+  },
+  "findings": [
+    {
+      "localId": "W1",
+      "claimKey": "upload-size-does-not-bind-the-100mb-trigger",
+      "claim": "No existing upload approaches the 100 MB threshold the plan is designed around.",
+      "tag": "measured",
+      "affects": "Decision 3 and the PR 1 sizing argument",
+      "evidence": "Swept all 1,000 uploads: largest 6 MB, median 40 kB, zero above 100 MB.",
+      "probe": "probes/01-upload-size-distribution.ts",
+      "wouldRefute": "A single upload above 100 MB, or a growth rate reaching it within the plan's horizon.",
+      "existingFindingId": null,
+      "disposition": "new"
+    },
+    {
+      "localId": "W2",
+      "claimKey": "explain-estimate-underestimates-expression-predicates",
+      "claim": "The planner row estimate is unusable as a volume bound on expression predicates.",
+      "tag": "measured",
+      "affects": "Decision 7 - the counted volume bound",
+      "evidence": "A filter on a computed value estimated 20 rows and returned 20,000 - 1,000x low.",
+      "probe": "probes/04-explain-estimate-accuracy.ts",
+      "wouldRefute": "Estimates within one order of magnitude across computed, function, and LIKE predicates.",
+      "existingFindingId": "F46",
+      "disposition": "confirms"
+    }
+  ],
+  "openQuestions": [
+    {
+      "question": "Does the storage provider impose its own limit below the request timeout?",
+      "needs": "A credential for the storage provider",
+      "blocks": "Whether PR 2's budget needs a per-provider constant"
+    }
+  ],
+  "coverageGaps": [
+    {
+      "area": "storage provider limits",
+      "reason": "needs infra - no credential available in the worktree"
+    }
+  ],
+  "snapshotId": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+}

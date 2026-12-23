@@ -1,0 +1,218 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "research-plan ensemble worker report",
+  "description": "Output contract for one ensemble research worker. Codex-strict: every object sets additionalProperties:false and lists every property key in required.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "workerId",
+    "cli",
+    "persona",
+    "lens",
+    "headSha",
+    "snapshotId",
+    "executionMode",
+    "summary",
+    "findings",
+    "openQuestions",
+    "coverageGaps"
+  ],
+  "properties": {
+    "workerId": {
+      "type": "string",
+      "description": "Assigned worker id, e.g. w1. Must match the topology tuple; this is output, not trusted routing metadata."
+    },
+    "cli": {
+      "type": "string",
+      "enum": [
+        "claude",
+        "codex"
+      ]
+    },
+    "persona": {
+      "type": "string",
+      "enum": [
+        "empiricist",
+        "adversarial",
+        "advocate"
+      ]
+    },
+    "lens": {
+      "type": "string",
+      "enum": [
+        "constraint",
+        "evidence",
+        "mechanism",
+        "delivery",
+        "prior-art"
+      ]
+    },
+    "headSha": {
+      "type": "string",
+      "description": "The pinned SHA this worker actually read. Compared against the run's recorded head and workspaceHeadSha; a mismatch rejects the worker."
+    },
+    "snapshotId": {
+      "type": "string",
+      "description": "The snapshot this worker audited: headSha when the workspace was clean, `<headSha>+<diffHash12>` when a dirty state was materialized. Findings derived here are stamped with this, not with the bare SHA."
+    },
+    "executionMode": {
+      "type": "string",
+      "enum": [
+        "executing",
+        "static"
+      ],
+      "description": "Whether THE PLAN'S probes and evals could actually be run from this workspace. executing = they ran. static = they could not (missing dependencies, no source tree, no credentials) and this worker could only read. This is NOT about whether the worker ran any command at all - a worker may run shell commands to establish facts about the repo and still be static with respect to the plan's own probes. A static worker is recorded degraded, never ok."
+    },
+    "findings": {
+      "type": "array",
+      "description": "Candidate findings. These are inputs to correlation, not plan content.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "localId",
+          "claimKey",
+          "claim",
+          "tag",
+          "affects",
+          "evidence",
+          "probe",
+          "wouldRefute",
+          "existingFindingId",
+          "disposition"
+        ],
+        "properties": {
+          "localId": {
+            "type": "string",
+            "description": "Worker-local id for traceability, e.g. W1. Internal only - the correlator assigns the plan's canonical finding id. Never emit a plan-style id (F12) here."
+          },
+          "claimKey": {
+            "type": "string",
+            "description": "Lowercase kebab slug naming what is asserted about what, e.g. explain-row-estimate-underestimates-expression-predicates. First-pass clustering key: exact matches group before semantic merging."
+          },
+          "claim": {
+            "type": "string",
+            "description": "One falsifiable sentence."
+          },
+          "tag": {
+            "type": "string",
+            "enum": [
+              "measured",
+              "decided",
+              "asserted",
+              "build-gated"
+            ],
+            "description": "Epistemic weight. measured requires a probe that ran and produced a result. Agreement between workers never promotes this."
+          },
+          "affects": {
+            "type": "string",
+            "description": "Which plan decision, PR, or section this bears on."
+          },
+          "evidence": {
+            "type": "string",
+            "description": "What was run or read, and what it showed. Numbers where there are numbers."
+          },
+          "probe": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The probe id or the exact command that produced this evidence - something that RAN. null for decided/asserted claims. Reading a file is not a probe: an observation made by reading is `decided`, not `measured`, however careful. The correlator re-tags from evidence regardless (correlation rule 3)."
+          },
+          "wouldRefute": {
+            "type": "string",
+            "description": "The observation that would disprove this claim. A claim with no refuting observation is not falsifiable and will be downgraded."
+          },
+          "existingFindingId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The plan finding this bears on (e.g. F12), or null if genuinely new. Never invent a new id here; the correlator assigns those."
+          },
+          "disposition": {
+            "type": "string",
+            "enum": [
+              "confirms",
+              "contradicts",
+              "refines",
+              "new"
+            ],
+            "description": "Relation to the existing finding named in existingFindingId. 'new' when that field is null."
+          }
+        }
+      }
+    },
+    "openQuestions": {
+      "type": "array",
+      "description": "Questions this worker could not settle, and what input each would need.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "question",
+          "needs",
+          "blocks"
+        ],
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "needs": {
+            "type": "string",
+            "description": "The specific missing input: a credential, a populated connection, a product decision, the build itself."
+          },
+          "blocks": {
+            "type": "string",
+            "description": "Which plan decision stays unresolved without it."
+          }
+        }
+      }
+    },
+    "coverageGaps": {
+      "type": "array",
+      "description": "What this worker's lens did NOT reach. Required even when empty - an empty array is a claim of full lens coverage.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "area",
+          "reason"
+        ],
+        "properties": {
+          "area": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why it was unreachable: out of lens, needs infra, build-gated, ran out of deadline."
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baselineCovered",
+        "lensCovered",
+        "statement"
+      ],
+      "description": "Coverage confirmation. An empty findings array means 'nothing on this surface' ONLY when this says the baseline and lens were actually covered. Empty findings from a worker that did not cover its brief is a failure, not a clean result.",
+      "properties": {
+        "baselineCovered": {
+          "type": "boolean",
+          "description": "Every item in the shared baseline was examined."
+        },
+        "lensCovered": {
+          "type": "boolean",
+          "description": "The assigned primary lens received a dedicated pass."
+        },
+        "statement": {
+          "type": "string",
+          "description": "One or two sentences: what was covered and what was not reached."
+        }
+      }
+    }
+  }
+}

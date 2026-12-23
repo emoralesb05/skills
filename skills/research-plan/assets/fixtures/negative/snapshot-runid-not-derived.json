@@ -1,0 +1,12 @@
+{
+  "kind": "snapshot-record",
+  "schemaVersion": "1",
+  "runId": "solo-handwritten",
+  "mode": "solo",
+  "plan": "plans/p",
+  "headSha": "0e90155",
+  "workspaceHeadSha": "0e90155",
+  "workspaceDiffHash": "9d22040464cfaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "snapshotMode": "materialized",
+  "snapshotId": "0e90155+9d22040464cf"
+}

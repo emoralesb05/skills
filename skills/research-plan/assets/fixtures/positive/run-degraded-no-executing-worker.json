@@ -1,0 +1,114 @@
+{
+  "runId": "20260826T230012Z-7f3a91",
+  "status": "degraded",
+  "plan": "docs/plans/order-search-v2",
+  "headSha": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+  "workspaceHeadSha": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+  "ensemble": {
+    "selection": "all",
+    "claudePersonas": [
+      "empiricist"
+    ],
+    "codexPersonas": [
+      "adversarial"
+    ],
+    "claudeReplicas": 1,
+    "codexReplicas": 1,
+    "claudeModel": "claude-sonnet-5",
+    "codexModel": "gpt-5.6-sol",
+    "effort": "high"
+  },
+  "dependencies": {
+    "mode": "none",
+    "note": "Docs-only checkout: no package.json, no source tree. Neither worker could run the plan's probes."
+  },
+  "workers": [
+    {
+      "workerId": "w1",
+      "cli": "claude",
+      "persona": "empiricist",
+      "lens": "evidence",
+      "model": "claude-sonnet-5",
+      "effort": "high",
+      "status": "degraded",
+      "executionMode": "static",
+      "attempts": [
+        {
+          "status": "degraded",
+          "reason": "static: plan probes absent from checkout",
+          "durationMs": 293000,
+          "exitCode": 0,
+          "outputPath": "w1/attempt-1/output.json",
+          "logPath": "w1/attempt-1/stderr.log"
+        }
+      ]
+    },
+    {
+      "workerId": "w2",
+      "cli": "codex",
+      "persona": "adversarial",
+      "lens": "mechanism",
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "status": "degraded",
+      "executionMode": "static",
+      "attempts": [
+        {
+          "status": "degraded",
+          "reason": "static: plan probes absent from checkout",
+          "durationMs": 360000,
+          "exitCode": 0,
+          "outputPath": "w2/attempt-1/output.json",
+          "logPath": "w2/attempt-1/stderr.log"
+        }
+      ]
+    }
+  ],
+  "lensCoverage": [
+    {
+      "lens": "evidence",
+      "coverage": "static-only"
+    },
+    {
+      "lens": "mechanism",
+      "coverage": "static-only"
+    },
+    {
+      "lens": "constraint",
+      "coverage": "baseline-only"
+    },
+    {
+      "lens": "delivery",
+      "coverage": "baseline-only"
+    },
+    {
+      "lens": "prior-art",
+      "coverage": "baseline-only"
+    }
+  ],
+  "coverageGaps": [
+    "No worker could execute the plan's probes; the run read the plan without testing it. Nothing here is `measured`.",
+    "prior-art lens received no pass at all - 2-worker topology against 5 lenses."
+  ],
+  "failures": [
+    {
+      "workerId": "w1",
+      "status": "degraded",
+      "reason": "could not run plan probes: no source tree in checkout"
+    },
+    {
+      "workerId": "w2",
+      "status": "degraded",
+      "reason": "could not run plan probes: no source tree in checkout"
+    }
+  ],
+  "workerOutputs": {
+    "path": "worker-outputs.json",
+    "count": 2
+  },
+  "cleanupSucceeded": true,
+  "cleanupError": null,
+  "workspaceDiffHash": null,
+  "snapshotMode": "clean",
+  "snapshotId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7"
+}

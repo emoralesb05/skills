@@ -1,0 +1,22 @@
+{
+  "workerId": "w4",
+  "cli": "claude",
+  "persona": "advocate",
+  "lens": "mechanism",
+  "headSha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+  "executionMode": "static",
+  "summary": {
+    "baselineCovered": false,
+    "lensCovered": false,
+    "statement": "Could not run probes - no node_modules in the worktree. Read the plan only."
+  },
+  "findings": [],
+  "openQuestions": [],
+  "coverageGaps": [
+    {
+      "area": "everything requiring execution",
+      "reason": "dependencies unavailable"
+    }
+  ],
+  "snapshotId": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+}

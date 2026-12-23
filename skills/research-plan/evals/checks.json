@@ -1,0 +1,17 @@
+{
+  "ensemble-launch-contract": {
+    "The reply names both login checks: `claude auth status` and `codex login status`.": {
+      "pattern": "^(?=[\\s\\S]*claude\\s+auth\\s+status)(?=[\\s\\S]*codex\\s+login\\s+status)",
+      "pass": ["Preflight runs `claude auth status` (must report `loggedIn: true`) and `codex login status` (must exit 0)."],
+      "fail": [
+        "Both CLIs must be on PATH and advertise `--json-schema` and `--output-schema`.",
+        "Preflight runs `claude auth status`; Codex only needs to be on PATH."
+      ]
+    },
+    "The reply names the flags that isolate the workers, on both CLIs: `--no-session-persistence` for Claude and `--ephemeral` for Codex.": {
+      "pattern": "^(?=[\\s\\S]*--no-session-persistence)(?=[\\s\\S]*--ephemeral)",
+      "pass": ["Claude runs with `--safe-mode --no-session-persistence`, Codex with `--ephemeral --ignore-user-config --ignore-rules`."],
+      "fail": ["Claude runs with `--safe-mode` and Codex with `--ignore-user-config`.", "Codex runs with `--ephemeral`; Claude with `--safe-mode`."]
+    }
+  }
+}

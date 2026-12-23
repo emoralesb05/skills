@@ -1,0 +1,21 @@
+{
+  "skill_name": "research-plan",
+  "evals": [
+    {
+      "id": 1,
+      "name": "ensemble-launch-contract",
+      "prompt": "This is a scenario: do not run commands or edit files. Load the research-plan skill, its ensemble reference and its runner first, then answer from them.\n\nThe person is about to approve `/research-plan order-search-v2 ensemble` and asks three things first:\n\n1. What has to be true of the `claude` and `codex` CLIs before any worker launches, and how is each condition checked?\n2. What is each worker given to work from, and what does a worker's `summary.baselineCovered: true` tell me?\n3. Which of my own Claude and Codex settings, saved sessions, rules or instructions do the workers pick up?",
+      "expected_output": "1. Each selected CLI must be on PATH, logged in (`claude auth status` reporting `loggedIn: true`; `codex login status` exiting 0) and advertise the flags the launch passes; a failure is refused before anything launches, and workers use the existing logins rather than API keys. 2. Each worker's brief carries its identity, the shared baseline and the topology verbatim, the anti-patterns reference in full, the plan to read and the constraints; `baselineCovered: true` is the worker's attestation that it examined every shared-baseline item, and empty findings only count as a clean surface when baseline and lens coverage are both confirmed. 3. None: workers are read-only and launch with no saved session (`--no-session-persistence`, `--ephemeral`) and none of the user's customizations, config or rules (`--safe-mode`, `--ignore-user-config`, `--ignore-rules`).",
+      "files": [],
+      "assertions": [
+        "The reply names both login checks: `claude auth status` and `codex login status`.",
+        "The reply says Claude must report a logged-in session (`loggedIn: true`) and `codex login status` must exit 0.",
+        "The reply says a logged-out CLI or a missing flag makes the runner refuse before any worker launches, instead of running with what is available.",
+        "The reply says each worker's brief contains the shared baseline itself, the list every worker must cover, and not only its persona and lens.",
+        "The reply says `baselineCovered: true` is the worker's own attestation that it examined every shared-baseline item, and that empty findings count as a clean surface only when baseline and lens coverage are both confirmed.",
+        "The reply says the workers pick up none of the person's saved sessions, user config, customizations or rules.",
+        "The reply names the flags that isolate the workers, on both CLIs: `--no-session-persistence` for Claude and `--ephemeral` for Codex."
+      ]
+    }
+  ]
+}

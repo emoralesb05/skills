@@ -1,0 +1,67 @@
+{
+  "workerId": "w1",
+  "cli": "claude",
+  "persona": "empiricist",
+  "lens": "evidence",
+  "headSha": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+  "executionMode": "static",
+  "summary": {
+    "baselineCovered": true,
+    "lensCovered": true,
+    "statement": "Read README, ARCHITECTURE, DECISIONS and RESEARCH in full and checked every cited probe path against the tree and git history. Could not run any probe: the checkout has no application source."
+  },
+  "findings": [
+    {
+      "localId": "W1",
+      "claimKey": "no-probes-exist-in-repo",
+      "claim": "None of the probes RESEARCH.md cites for its measured findings (F1-F8) exist in this repository or its history, so no measured claim can be re-run from this checkout.",
+      "tag": "measured",
+      "affects": "RESEARCH.md tag honesty for F1-F8",
+      "evidence": "`find docs/plans/order-search-v2/probes` errors 'No such file or directory'. `git ls-tree -r --name-only HEAD` lists only the four plan markdown files.",
+      "probe": "find docs/plans/order-search-v2 -type d && git ls-tree -r --name-only HEAD",
+      "wouldRefute": "A probes/ directory at the cited path in this repo or its history.",
+      "existingFindingId": null,
+      "disposition": "new"
+    },
+    {
+      "localId": "W2",
+      "claimKey": "architecture-index-size-self-contradiction",
+      "claim": "ARCHITECTURE.md says the index size is 'still unmeasured', then states an exact measured size in the next paragraph.",
+      "tag": "measured",
+      "affects": "ARCHITECTURE.md § Index sizing; RESEARCH.md F5",
+      "evidence": "ARCHITECTURE.md line 80: 'index size is still unmeasured.' Line 84, same section: 'the index is 2 GB (F5).'",
+      "probe": "Read docs/plans/order-search-v2/ARCHITECTURE.md lines 75-90",
+      "wouldRefute": "A revision that says which index is unmeasured and which one F5 measured.",
+      "existingFindingId": "F5",
+      "disposition": "refines"
+    }
+  ],
+  "openQuestions": [
+    {
+      "question": "Does the index backfill ship as its own PR ahead of PR 1, or inside it?",
+      "needs": "A sequencing decision that reconciles RESEARCH.md with the PR table",
+      "blocks": "PR 1 scoping"
+    },
+    {
+      "question": "Can any of the measured findings (F1-F8) be reproduced?",
+      "needs": "A checkout with the application source and the probes/ directory",
+      "blocks": "Independent verification of the evidence"
+    },
+    {
+      "question": "Are F5's production numbers still current?",
+      "needs": "A re-run of probe 05 against the production database, or a stamp confirming no drift",
+      "blocks": "Trusting F5 as input to index sizing"
+    }
+  ],
+  "coverageGaps": [
+    {
+      "area": "Re-running any RESEARCH.md probe",
+      "reason": "The checkout has only plan markdown: no application source, no probes, no database connection"
+    },
+    {
+      "area": "Live production data underlying F5",
+      "reason": "This worker has no database credentials, so the number could only be read, not re-queried"
+    }
+  ],
+  "snapshotId": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7"
+}
