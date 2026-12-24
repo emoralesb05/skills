@@ -9,7 +9,7 @@ and other agents that support it.
 | Skill | What it does |
 |---|---|
 | [`shape-idea`](skills/shape-idea/SKILL.md) | Turn an idea into a one-page brief: the goal, who it is for, what is out of scope and what has to be proven |
-| [`research-plan`](skills/research-plan/SKILL.md) | Answer questions with evidence, or go on to a design plan that is audited and fixed until it is ready to ticket |
+| [`research-plan`](skills/research-plan/SKILL.md) | Answer questions with evidence, or go on to a plan covering goals, metrics, architecture, dependencies and feasibility, audited until it is ready to build from |
 | [`create-github-issue`](skills/create-github-issue/SKILL.md) | Turn the current conversation into a GitHub issue, from a quick bug to a phased epic |
 | [`commit-standards`](skills/commit-standards/SKILL.md) | Conventional commit format. Agents load it when they need it |
 | [`generate-pr-description`](skills/generate-pr-description/SKILL.md) | Draft or refresh a pull request description written for reviewers |
@@ -26,7 +26,7 @@ Every skill works on its own. Start wherever you are:
 |---|---|---|
 | Settle what an idea is for | `shape-idea` | The idea |
 | Get questions answered, with evidence | `research-plan <topic> research` | The question and its goal |
-| Get a plan that is ready to build | `research-plan <topic>` | A brief, or the goal in your own words |
+| Get an architecture you can build from | `research-plan <topic>` | A brief, or the goal in your own words |
 | Turn work into an issue | `create-github-issue` | A conversation or a plan |
 | Review a change | `review-pr` | A pull request |
 

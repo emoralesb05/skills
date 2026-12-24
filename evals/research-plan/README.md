@@ -31,6 +31,7 @@ These cases cover what the orchestrating agent understands and does. The runner'
 | `test-before-recommending` | An easy option that misses the approved goal: it is tested against the whole goal, not endorsed |
 | `research-only` | `research` ends with answers at Researched, without a design |
 | `goal-missing` | No brief and no goal: it asks who and why before researching |
+| `architecture-not-schedule` | A plan covers goals, metrics, architecture and dependencies, and leaves pull requests and sizing out |
 
 ## Adding a case
 

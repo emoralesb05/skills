@@ -53,7 +53,7 @@ silently corrupts the whole directory.
 
 **`STALE`** — the evidence was real but the code it measured has moved. See
 *Provenance and staleness* below. A `STALE` finding is not wrong; it is **unverified
-at the current head**, and it cannot back a `✅ Ready to ticket` gate until re-run.
+at the current head**, and it cannot back a `✅ Ready` gate until re-run.
 
 **`SUPERSEDED`** — a later finding covers the same question more precisely, or two
 findings merged. Keep the earlier ID, point it at the successor, and keep the successor
@@ -81,7 +81,7 @@ A reversal must record four things, in the finding itself:
 > Held on a synthetic suite where every failure was a dropped connection and the second
 > attempt succeeded. Replayed production failures (F22) showed most came from receivers
 > that stay down for minutes. The synthetic failures never expressed a long outage, so
-> the suite could not see it. PR 3's backoff queue exists because of this reversal.
+> the suite could not see it. The backoff queue exists because of this reversal.
 ```
 
 Point 3 is not ceremony. A reversal whose original reasoning is deleted invites the
@@ -133,7 +133,7 @@ for anything in preview:
 > [pricing page](https://example.com/pricing) · **decided** · read 2026-03-10 — re-measure by 2026-06-10 · **LIVE**
 ```
 
-The gate consequence: **no `✅ Ready to ticket` while a `STALE` finding backs a
+The gate consequence: **no `✅ Ready` while a `STALE` finding backs a
 load-bearing decision.** Either re-run it or move the decision to the coverage gaps.
 
 ## An unchanged section is not a validated one
@@ -167,7 +167,7 @@ honest header. "Last updated: today" over a wholly unexamined research file is n
 6. Update the README's decision lines only where a decision actually changed. The README
    cites findings; it does not mirror them.
 7. Bump `Last updated` with what changed and what was re-verified.
-8. Re-apply the gate. A plan that was `✅ Ready to ticket` can regress — say so plainly
+8. Re-apply the gate. A plan that was `✅ Ready` can regress — say so plainly
    rather than protecting the badge.
 
 Step 8 is the one people skip. A plan whose status is defended rather than recomputed

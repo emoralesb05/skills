@@ -140,5 +140,5 @@ get the change approved like the first version. Don't rewrite the plan to match 
 
 ## What this skill does not do
 
-- Compare designs in depth, run experiments or estimate effort.
+- Compare designs in depth, run experiments, or plan pull requests, sizes or dates.
 - Create issues, write code, or commit anything unless asked.

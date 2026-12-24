@@ -1,6 +1,6 @@
 ---
 name: research-plan
-description: Author or advance a research-backed plan (a design doc that resolves its decisions with evidence) in the project's plans directory, following the embedded plan-authoring standard. Runs a write → audit → fix loop, where the audit is checked against ground truth (a script, a re-run probe, the code itself) rather than self-assessed, and repeats until the plan is ready to ticket or blocked on an input. `research` stops at the findings, without a design; `audit` stops after the audit; `ensemble` fans the audit out across parallel Claude and Codex workers.
+description: Author or advance a research-backed plan: a design doc covering goals, metrics, architecture, dependencies and feasibility, with its decisions settled by evidence. It leaves pull requests, sizing and dates to implementation planning. Runs a write → audit → fix loop, where the audit is checked against ground truth (a script, a re-run probe, the code itself) rather than self-assessed, and repeats until the plan is ready to build from or blocked on an input. `research` stops at the findings, without a design; `audit` stops after the audit; `ensemble` fans the audit out across parallel Claude and Codex workers.
 compatibility: For coding agents with shell + file tools. `assets/gate.mjs` needs Node and git. Probes/evals run via the project's package manager (e.g. pnpm/tsx); real-data evals need the project's eval harness + credentials. An independent audit needs a subagent capability; without one, say so — self-audit is not an audit. `ensemble` shells out to the `claude` and/or `codex` CLIs using existing CLI login (no API keys) and needs `timeout` or `gtimeout` on PATH.
 argument-hint: "[plan-name | feature | question] [research | audit] [ensemble[=all|claude|codex]]"
 metadata:
@@ -10,7 +10,7 @@ metadata:
 
 # /research-plan
 
-Advance a plan to the **"Ready to ticket"** bar through a loop:
+Advance a plan to the **"Ready"** bar through a loop:
 
 ```
 write  →  audit  →  fix  →  audit  →  …
@@ -20,12 +20,19 @@ The audit is the whole design. A plan graded by the agent that wrote it always p
 so every audit is checked against **ground truth** (Step 2), and run **independently**
 of the writing wherever the runtime allows it.
 
+**A plan says what is true and what we'll build, never how the work is divided.** It covers the
+whole goal: goals and metrics, the architecture, what it depends on, and whether it can work. Pull
+requests, order of work, sizes, estimates, dates and staffing belong to implementation planning,
+which starts from the approved plan and can change without reopening it. If the person asks for
+those too, finish the plan first, then do them separately. A project's own template can still
+require such a section.
+
 Three switches:
 
 | | |
 |---|---|
 | default | Run the loop. Writes files. |
-| **`research`** | Answer the questions and stop at `🔬 Researched`. No design, no PR sequence. |
+| **`research`** | Answer the questions and stop at `🔬 Researched`. No design. |
 | **`audit`** | Run one audit, report, stop. Writes nothing to the authored plan documents. On a dirty tree it still publishes a snapshot record under `.research-runs/` — that is what makes the audit's own provenance checkable, and it must be disclosed. |
 | **`ensemble`** | Fan the audit out across parallel Claude and Codex workers. |
 
@@ -116,8 +123,8 @@ bare SHA names a tree that was never measured.
 
 **New plan** (target doesn't exist, or holds only a brief) → scaffold per the standard's "Two shapes" from
 `assets/templates.md`, only the files the work needs. Open at `Placeholder` if
-user/product questions remain, else `📋 Plan` / `🔬 Researched`. Never `✅ Ready to
-ticket` — an unaudited plan has not earned it. Then enter the loop.
+user/product questions remain, else `📋 Plan` / `🔬 Researched`. Never `✅ Ready`:
+an unaudited plan has not earned it. Then enter the loop.
 
 ## Step 2: Audit
 
@@ -173,8 +180,14 @@ that are both likely to be wrong and cheap to test. Don't recommend an option, t
 the plan, while a claim it depends on could be tested here and hasn't been. When a claim can't be
 tested here, say so in the same sentence as the recommendation.
 
-**Judge options against the whole goal**, not against what is easiest to build. A smaller version
-can be the first PR. Label it as a step, and say what it leaves undone.
+**Judge options against the whole goal**, not against what is easiest to build. Design for all of
+it. Where to start is an implementation question. If the goal can't be met in full, say which part
+can't and what blocks it.
+
+**Settle feasibility and dependencies as findings.** For each thing the design relies on, such as a
+service, a permission, a data source, another team or a part of this same design, find out whether
+it exists, does what is needed and is allowed here. One that nobody has checked is a coverage gap,
+not an assumption to bury in the text.
 
 **Give each round of probes an end.** Before it starts, write down the questions it must answer and
 which decision each one can change. When they are answered, stop, record the results and go back
@@ -198,7 +211,7 @@ Back to Step 2. Record in `Last updated` what each pass closed and what it re-ve
 
 Stop, and report, on the **first** of:
 
-- **Every measured box passes or is waived by a project format rule, and every graded box holds** → stamp `✅ Ready to ticket`.
+- **Every measured box passes or is waived by a project format rule, and every graded box holds** → stamp `✅ Ready`.
 - **The combined queue (mechanical + graded box ids) didn't shrink across two passes** →
   the loop is spinning. Stop and say why. Never judge this on the script's count alone.
 - **Every box left needs an input you don't have** — a product decision, a credential, a
@@ -218,7 +231,7 @@ targeted. Re-run it before a Ready stamp on an expensive plan.
 
 ## What Ready means, and what it doesn't
 
-The bar: **an engineer who didn't write the plan can ship the first PR without
+The bar: **an engineer who didn't write the plan can plan and build the work without
 re-deciding or re-researching.** The rubric in
 [`plan-authoring.md`](./references/plan-authoring.md) is that sentence decomposed.
 
@@ -234,7 +247,7 @@ So Ready is stamped **at a plan snapshot**, not permanently. Status is recompute
 plan that was Ready regresses when a finding goes stale or gets reversed. Say so plainly
 rather than protecting the badge.
 
-**The only true ground truth arrives later.** When PR 1 ships, did the engineer reopen a
+**The only true ground truth arrives later.** When the first part ships, did the engineer reopen a
 decision, re-run a measurement, or hit a blind spot the coverage gaps missed? Each maps
 to a box that was wrongly green. Record it in the plan's `## Outcome` section per
 `assets/templates.md` — that is what tells you which boxes predict and which are
@@ -243,7 +256,14 @@ ceremony.
 ## After Ready
 
 The person approves the plan, usually by merging its pull request. Stop there and ask for it. From
-then on the plan is what the work is checked against:
+then on the plan is what the work is checked against.
+
+Splitting the work comes next, as its own step: which issues and pull requests, in what order. Take
+the order from the plan's dependencies, and have each piece name the criteria (`AC1`) it covers.
+Keep that in issues or a separate document, not in the plan. The `create-github-issue` skill can
+write the issues if it is installed.
+
+While the work is built:
 
 - The first change that builds it sets the status to `🏗️ Building` and adds
   `Approved at: <sha>`, the commit on the base branch where the approved plan landed. The gate then

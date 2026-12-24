@@ -254,7 +254,7 @@ export function build(root) {
   const branchSha = git('rev-parse', 'HEAD').trim()
   git('checkout', '-q', base)
   for (const name of Object.keys(touches)) {
-    approved(name, name === 'buildunready' ? '📋 Plan — not Ready to ticket yet' : '✅ Ready to ticket')
+    approved(name, name === 'buildunready' ? '📋 Plan — not Ready yet' : name === 'buildsquash' ? '✅ Ready to ticket' : '✅ Ready') // the squash case keeps the older wording
     w(`${P}/${name}/RESEARCH.md`, research('F1', '').replaceAll('SNAP', '`' + (name === 'buildsquash' ? branchSha : measuredAt) + '`'))
   }
   const dirtyId = execFileSync('node', [SNAPSHOT, join(root, P, 'builddirty'), '--publish'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()

@@ -167,7 +167,7 @@ const approval = (() => {
   const file = relative(repoRoot, isDir ? join(planPath, 'README.md') : planPath)
   const then = gitRoot(['show', `${full}:${file}`])
   if (then === null) return { error: `this plan did not exist at approved commit ${sha}` }
-  if (!/^>.*Status:\W*(?:Ready to ticket|Accepted|Approved|Building|Shipped)\b/imu.test(then)) return { error: `this plan was not Ready at approved commit ${sha}` }
+  if (!/^>.*Status:\W*(?:Ready\b(?! for)|Accepted|Approved|Building|Shipped)\b/imu.test(then)) return { error: `this plan was not Ready at approved commit ${sha}` }
   return { sha: full }
 })()
 
@@ -628,7 +628,9 @@ const GRADED = [
   ['forks-resolved', 'Every design fork resolved with evidence'],
   ['real-data', 'Real-data-checkable claims actually checked'],
   ['gaps-honest', 'Coverage gaps are honest and complete'],
-  ['gate-measurable', 'Acceptance gate is genuinely measurable'],
+  ['gate-measurable', 'Goals are genuinely measurable'],
+  ['feasibility', 'Dependencies mapped and feasibility shown'],
+  ['no-schedule', 'No pull requests, order of work, sizes or dates'],
 ]
 
 const defects = boxes.filter((b) => b.kind === 'defect')

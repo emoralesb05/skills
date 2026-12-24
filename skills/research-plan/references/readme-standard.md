@@ -4,7 +4,7 @@ A plan directory has **two layers**, and they have different readers.
 
 | Layer | File(s) | Reader | Job |
 |---|---|---|---|
-| **Human** | `README.md` | a person deciding whether to fund, staff, sequence, or start this | orient in one sitting |
+| **Human** | `README.md` | a person deciding whether this is the right thing to build, and whether it can work | orient in one sitting |
 | **Agent** | `ARCHITECTURE.md`, `RESEARCH.md`, `DECISIONS.md`, `probes/` | an agent or an engineer already committed to the work | resolve any detail without re-deriving it |
 
 The README is the front door, not the archive. Everything it holds back is one link
@@ -31,16 +31,16 @@ as a README sentence. Write the second; link the first.
 > **Owner:** <name or TBD>
 > **Drafted:** <date> · **Last updated:** <date> (<what changed, one clause>)
 > **Scope:** <one line — what this owns, and what it explicitly doesn't>
-> **Effort:** <PR count + sizing>
 > **Start here:** <2–4 files, names only — a plan that can't say where to begin isn't ready>
 > **Detail:** [ARCHITECTURE](./ARCHITECTURE.md) · [RESEARCH](./RESEARCH.md) · [DECISIONS](./DECISIONS.md) · [probes](./probes/README.md)
 > **Related:** <sibling plans>
 > **Approved at:** `<sha>` (only once building starts)
 
-## What this is and why now
+## What this is and why
+## Goals and how we measure them
+## How it fits together
 ## What we decided
-## What ships, in order
-## How we'll know it worked
+## What it depends on
 ## What we don't know yet
 ## Where the detail lives
 ```
@@ -50,22 +50,25 @@ exists to hold detail the subject test just moved out.
 
 ### Section rules
 
-**What this is and why now** — plain language, ≤300 words. The problem a person
+**What this is and why** — plain language, ≤300 words. The problem a person
 outside the plan would recognize. Name at most three drivers. One number each,
 where a number is the whole argument ("4 in 10 searches
 return nothing") — the measurement's provenance goes in `RESEARCH.md`.
+
+**Goals and how we measure them** — the acceptance criteria as a table: ID (`AC1`), what must be
+true, how it is measured, and where it stands today.
+
+**How it fits together** — the whole architecture in plain language: the main parts, what each is
+responsible for, and how work or data moves between them. A diagram image helps. Interfaces, schema
+and paths are `ARCHITECTURE.md`'s.
 
 **What we decided** — one line per fork: the decision, a ✅, and a link to the
 finding that settled it. Not the evidence, not the counter-argument, not the probe
 output. A reader who wants the reasoning follows the link.
 
-**What ships, in order** — a table: PR, size, what it delivers, the criteria it covers, why it's justified.
-No internals, no call-site counts, no schema. If a PR needs a paragraph, the
-paragraph is `ARCHITECTURE.md`'s.
-
-**How we'll know it worked** — the acceptance criteria as a table: ID (`AC1`), what must be
-true, and how it is checked. Same rubric bar as always; it just lives here in the reader's
-language.
+**What it depends on** — a table: what the design needs, which part needs it, whether it is
+confirmed, and what happens if it isn't true. Include parts of this design that need each other.
+This is where feasibility shows. It isn't a work order: no pull requests, sizes or dates.
 
 **What we don't know yet** — the coverage gaps, in prose a person can act on: what's
 unvalidated, what input we lack, what's build-gated. This section is load-bearing —
@@ -81,7 +84,7 @@ honesty about blind spots is the reason anyone trusts the rest.
 | Status blockquote | ≤120 words | it is a header, not an abstract |
 | `Status:` sentence | ≤40 words | it appears verbatim in the index table |
 | Fenced code blocks | **0** | code is mechanism; mechanism is `ARCHITECTURE.md` |
-| Tables | ≤4 | decisions, PR sequence, acceptance criteria, and at most one evidence summary |
+| Tables | ≤4 | goals, decisions, dependencies, and at most one evidence summary |
 
 **`assets/gate.mjs` enforces these**, so treat them as limits rather than suggestions:
 150 lines, zero fenced blocks, a 120-word status header. The judgment they stand in for
@@ -132,7 +135,7 @@ Do it as a **move, never a rewrite** — the content is expensive and mostly cor
 4. Compress the status header to the cap; the displaced narrative becomes
    `DECISIONS.md` entries with dates.
 5. Verify the plan still reads as complete from the README alone at the altitude of
-   "should we do this, and what happens first" — if a decision now looks unmotivated,
+   "should we do this, and can it work" — if a decision now looks unmotivated,
    its one-line replacement is too thin, not the split.
 
 Rewriting loses findings. A migration that drops a measured result to hit a line cap

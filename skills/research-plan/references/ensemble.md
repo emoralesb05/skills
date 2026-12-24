@@ -14,7 +14,7 @@ see each other's reasoning fail differently, and where they disagree the plan is
 
 - A **first full sweep** of a substantial plan — the broadest discovery, cheapest to
   parallelize.
-- Before stamping `✅ Ready to ticket` on anything expensive.
+- Before stamping `✅ Ready` on anything expensive.
 - After a **reversal** — a plan that has been wrong once about a load-bearing claim.
 - When the plan's decisions rest mostly on `decided` and `asserted` tags rather than
   measurements.
@@ -105,7 +105,7 @@ and neither is ever derived from who wrote the plan.
 - **Charge:** only plan-invalidating findings — something that makes the plan wrong to
   execute, or a decision it can't defend. Also: what is the plan **under-claiming**?
   What evidence does it already hold that it isn't using?
-- **Bar:** report only what would change a decision, a tag, or a PR ordering. Omit nits;
+- **Bar:** report only what would change a decision, a tag, or whether a goal can be met. Omit nits;
   the other workers cover those.
 - **Empty output is a signal, not a failure.** With no plan-invalidating finding on your
   surface, return an empty `findings` array and a `summary` confirming you covered the
@@ -123,7 +123,7 @@ record.
 | `constraint` | Is the problem real at the stated size? | Measure the current distribution before accepting any threshold, trigger, or ceiling the plan names. Compare what the plan assumes against what production shows. |
 | `evidence` | Do claims map to probes, and are the tags honest? | Every `measured` claim traced to a runnable probe; every probe's pass criterion checked for being a positive observation; staleness recomputed; what no scorer or fixture can see. |
 | `mechanism` | Does the design work, and does it fit the constitution? | The write and read paths end to end; the invariants that must hold; every architecture doc covering a touched area; where the design contradicts one. |
-| `delivery` | Can this actually ship in this order? | PR sequence and blast radius; migration, rollout, and backfill ordering; what merges inert vs what changes behavior; whether the acceptance gate is measurable. |
+| `delivery` | Can this be built and run here, and what does it depend on? | Every outside service, permission, data source and decision the design needs, and whether each is confirmed; which parts need each other; whether existing data and users can move to it safely; whether each goal is measurable and reachable within the constraints. |
 | `prior-art` | Is this already solved, here or in the industry? | How the repo solves the same shape today (sibling modules, helpers, conventions); relevant standards, specs, and mature libraries, with their documented failure modes; what adopting one would cost against building. Cite sources — an unsourced "everyone does X" is `asserted`. |
 
 **The lens is a coverage obligation, not a filter.** Workers report every candidate
