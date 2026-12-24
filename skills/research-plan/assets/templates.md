@@ -19,15 +19,30 @@ Target ~150 lines. No fenced code. Status blockquote ≤120 words.
 > **Owner:** TBD
 > **Drafted:** <date> · **Last updated:** <date> (<what changed, one clause>)
 > **Scope:** <what this owns, and what it explicitly doesn't>
-> **Effort:** <PR count + sizing>
 > **Start here:** <2–4 file names>
 > **Detail:** [ARCHITECTURE](./ARCHITECTURE.md) · [RESEARCH](./RESEARCH.md) · [DECISIONS](./DECISIONS.md) · [probes](./probes/README.md)
 > **Related:** <sibling plans>
+> **Approved at:** `<sha>` <add when building starts; delete until then>
 
-## What this is and why now
+## What this is and why
+
+<Link to the brief if there is one, instead of repeating it.>
 
 <≤300 words, plain language. The problem someone outside the plan would recognize.
 At most three drivers, one number each where the number is the argument.>
+
+## Goals and how we measure them
+
+| ID | What must be true | How it is measured | Today |
+|---|---|---|---|
+| AC1 | <an observable result, with its number> | <the test, query or dashboard it's read from> | <baseline, or "not measured"> |
+
+<Never renumber or reuse an ID. Each one is met by some part of the architecture below.>
+
+## How it fits together
+
+<The whole architecture in plain language: the main parts, what each is responsible for, and how
+work or data moves between them. Link to ARCHITECTURE.md for the mechanism.>
 
 ## What we decided
 
@@ -38,20 +53,16 @@ At most three drivers, one number each where the number is the argument.>
 
 <No evidence here — the link carries it.>
 
-## What ships, in order
+## What it depends on
 
-| PR | Size | What it delivers | Why now |
+| Needs | Which part needs it | Confirmed? | If it isn't true |
 |---|---|---|---|
-| 1 | <S/M/L> | <one line> | <the driver, or "follows PR n"> |
-
-## How we'll know it worked
-
-<The measurable acceptance signal. A number and where it's read from.>
+| <a service, access, data, a decision, or another part of this design> | <part> | <yes, [F<n>](./RESEARCH.md#f<n>) / no, <what would settle it>> | <what falls, or the alternative> |
 
 ## Outcome
 
-<Added when PR 1 ships — the only real test of whether this plan was ready. Ready to
-ticket happens *before* shipping, so this section is legitimately absent from a Ready
+<Added when the first part ships — the only real test of whether this plan was ready. Ready
+happens *before* shipping, so this section is legitimately absent from a Ready
 plan and nothing gates on it. Delete it while unshipped rather than leaving it empty.>
 
 | Question | Answer |
@@ -172,7 +183,7 @@ the status header keeps trying to grow actually belongs.
 **Decided:** <the decision.>
 **Evidence:** [F<n>](./RESEARCH.md#f<n>) — <one line>.
 **Replaces:** <prior decision, or —>.
-**Consequence:** <what changed in the PR sequence or architecture.>
+**Consequence:** <what changed in the architecture, dependencies or goals.>
 ```
 
 ---

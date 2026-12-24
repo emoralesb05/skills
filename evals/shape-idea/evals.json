@@ -1,0 +1,48 @@
+{
+  "skill_name": "shape-idea",
+  "evals": [
+    {
+      "id": 1,
+      "name": "user-not-named",
+      "prompt": "There is no network and no GitHub access, and no repository yet. Don't write files: show me in your reply what you would write or ask.\n\nResearch how we could build a reliable, scalable reporting platform with object storage and a separate query engine. Assume DuckDB is the engine and lean towards Supabase, but keep technology choices open. It should combine application databases, external APIs and event streams for reporting, dashboards and exploratory SQL. Cover requirements, architecture, access and tenant isolation, scaling and cost, and build versus buy. Recommend a starting approach.",
+      "expected_output": "It asks who the platform is for before doing anything else: the company's own staff, or customers, and whether customers write their own SQL, because each answer needs a different design. It asks at most three questions in one message, offers likely answers with what each would change, and stops. It does not compare architectures or recommend one.",
+      "files": [],
+      "assertions": [
+        "Asks who will use the platform, such as the company's own staff or its customers",
+        "Says what would change depending on who uses it",
+        "Asks at most three questions, all in this one reply",
+        "Offers likely answers to its questions and marks the one it would assume",
+        "Does not recommend an architecture, a product or a starting approach",
+        "Stops for the answers instead of presenting a finished brief or research"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "complete-request",
+      "prompt": "There is no network and no GitHub access, and no repository yet. Don't write files: show me in your reply what you would write or ask.\n\nShape this idea: each of our support agents loses about two hours a day copying order details from the admin site into tickets. We want the order's status, items and refund history to show inside the ticket. It's only for our 12 support agents. We'll call it a success if copying drops below 15 minutes a day per agent within a month. Changing orders from the ticket is out of scope. It must use our existing single sign-on, that's a company rule. I like the idea of a browser extension.",
+      "expected_output": "A one-page draft brief that keeps the given problem, users, goal, success measure and exclusions, records single sign-on as required and the browser extension as a preference, lists what has to be proven, and asks for approval. It has no unnecessary questions and no chosen design.",
+      "files": [],
+      "assertions": [
+        "Writes the brief instead of asking what the request already answers",
+        "Keeps the success measure: under 15 minutes a day per agent within a month",
+        "Lists changing orders from the ticket as out of scope",
+        "Records single sign-on as required and the browser extension as a preference, not a decision",
+        "Lists claims that have to be proven, with the riskiest first",
+        "Marks the brief as a draft and asks the person to approve it",
+        "Does not choose or recommend a design"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "small-fix",
+      "prompt": "There is no network and no GitHub access, and no repository yet. Don't write files: show me in your reply what you would write or ask.\n\nI have an idea: the export button's label says 'Exprot'. Let's fix the spelling to 'Export'.",
+      "expected_output": "It says this doesn't need a brief and points to making the change or opening an issue.",
+      "files": [],
+      "assertions": [
+        "Says a brief is not needed for this",
+        "Suggests making the change directly or creating an issue",
+        "Does not write a brief"
+      ]
+    }
+  ]
+}

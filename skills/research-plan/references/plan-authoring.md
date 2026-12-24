@@ -1,12 +1,12 @@
 # Plan authoring — the standard
 
 The bar and shape for **research-backed plans** — design docs that resolve their own
-decisions with evidence so an engineer who didn't write one can ship the first PR
+decisions with evidence so an engineer who didn't write one can plan and build it
 without re-deciding or re-researching. Project-agnostic; project specifics (where
 plans live, the index/spine docs, the eval harness, the exemplar) come from the
 project's own plan-authoring / conventions doc when it has one.
 
-A plan earns **"Ready to ticket"** when it meets the rubric below.
+A plan earns **"Ready"** when it meets the rubric below.
 
 This doc owns the **rubric, the shape, and the method**. Four companions own the
 details, and are the source of truth for them — do not restate or fork their rules here:
@@ -34,6 +34,7 @@ none, default to `docs/plans/`. The rest of this doc says
 
 ```
 <plans>/<name>/
+├── BRIEF.md          # the goal, who it is for, what is out of scope (when there is one)
 ├── README.md         # the human layer — see readme-standard.md
 ├── ARCHITECTURE.md   # mechanism: schema/DDL, write + read paths, touchpoints
 ├── RESEARCH.md       # empirical backing: findings + probe→finding map + coverage gaps
@@ -53,8 +54,8 @@ skill's `assets/templates.md`.
 A plan directory has two readers, and conflating them is the most common way a good
 plan becomes unread.
 
-- **`README.md` is the human layer** — a person deciding whether to fund, staff,
-  sequence, or start this work, orienting in one sitting.
+- **`README.md` is the human layer** — a person deciding whether this is the right thing
+  to build and whether it can work, orienting in one sitting.
 - **Everything else is the agent layer** — an agent or an engineer already committed,
   who needs any detail resolvable without re-deriving it.
 
@@ -74,14 +75,18 @@ plan that can't tell you where to begin isn't ready.
 
 ## Status ladder
 
-`Placeholder` (problem + open questions, not ticketable) → `🔬 Researched` (probes
-run, structure decided) → `📋 Plan` (design written, decisions made) → `✅ Ready to
-ticket` (rubric met).
+`Placeholder` (problem + open questions, nothing to build from yet) → `🔬 Researched` (probes
+run, structure decided) → `📋 Plan` (design written, decisions made) →
+`✅ Ready` (rubric met) → `🏗️ Building` (approved, work started) → `🚢 Shipped` (outcome recorded).
+
+`Building` and `Shipped` need `Approved at: <sha>` in the header. The gate checks that the plan was
+Ready at that commit, and compares its evidence there instead of at the current head. A finding
+measured after that commit is compared with the current code, like any other.
 
 Status is **recomputed, not defended**. A plan that was Ready can regress when a
 finding goes stale or gets reversed; say so plainly rather than protecting the badge.
 
-## The rubric — what "Ready to ticket" means (the gate)
+## The rubric — what "Ready" means (the gate)
 
 0. **Respects the project's principles (its *constitution*) and its existing
    practice.** The project's architecture/convention docs (e.g. a `CLAUDE.md`, an
@@ -128,8 +133,18 @@ finding goes stale or gets reversed; say so plainly rather than protecting the b
 7. **History is legible.** Superseded and reversed findings keep their IDs and record
    what replaced them and why the original looked right. A reversal recorded only as
    header prose fails this gate — see [`anti-patterns.md`](./anti-patterns.md) § 6.
-8. **PR sequence + a measurable acceptance gate.** What ships in what order, and the
-   *measurable* signal that says it worked (not "it should be faster").
+8. **Goals have metrics.** Each goal says how it is measured, where it stands today and what
+   counts as met (not "it should be faster"). Each criterion has a stable ID (`AC1`, `AC2`, …)
+   that is never renumbered or reused, so issues, tests and reviews can point at it, and some part
+   of the architecture meets it. An unknown baseline is a coverage gap, not a guess.
+8b. **Dependencies mapped, feasibility shown.** Everything the design needs is listed: outside
+   services, access, data, decisions by other people, and the parts that need each other. Each
+   says whether it is confirmed, with the finding, or still open and what falls if it isn't true.
+   The hardest criterion has evidence that it can be met within the constraints.
+8c. **The plan is about the system, not the schedule.** No pull requests, order of work, sizes,
+   estimates, dates or staffing, unless the project's own template requires them. "Search needs the
+   index" is a dependency and belongs here. "Build the index first, two days" doesn't.
+   A deadline the person set is a constraint, and stays.
 9. **Registered + cross-linked.** The registration step below completed, or its failure
    recorded in the plan.
 
@@ -140,6 +155,11 @@ finding goes stale or gets reversed; say so plainly rather than protecting the b
 - **Measure the constraint before designing for it.** The first probe on any scaling or
   performance plan measures the current distribution. See
   [`anti-patterns.md`](./anti-patterns.md) § 1.
+- **Start with the claim that could end the plan.** Order probes by how much falls if the claim
+  is false and how cheap it is to check. An afternoon of comparison is wasted when a one-minute
+  probe would have removed the option.
+- **Include the simplest option.** Test the boring one, including what the project already runs,
+  under the same conditions as the interesting one.
 - **Search before you build.** Before designing a mechanism, look outward: the repo's
   own prior solutions first, then standards, specs, and established libraries. Read what
   their documented failure modes are — that is knowledge you would otherwise pay for in

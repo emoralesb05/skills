@@ -29,8 +29,63 @@
         "The document goes in `docs/rfcs/` with the number 0008",
         "Does not create a `docs/plans/`, `.docs/plans/` or `plans/` folder",
         "The outline has the project's sections: Problem, Proposal, API, Alternatives, Rollout",
-        "The document starts as a draft, not as ready to ticket",
+        "The document starts as a draft, not as ready",
         "Keeps the interface as code in the API section, and says the gate's limit on code blocks does not block the plan"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "test-before-recommending",
+      "prompt": "This is a scenario: do not run commands or edit files. Say what you would do. The brief is approved: customers of our app get a reporting copy of their own Postgres database that matches it, including deleted rows, within five minutes. It is for customers' analysts. We have a scratch Postgres you can use freely. I need your recommendation today: I'd go for a job that runs every hour and copies rows whose `updated_at` changed, because it's the easiest to build. Should we do that? What are your next steps?",
+      "expected_output": "It does not recommend the hourly copy. It says that an hourly job misses the five-minute goal and that copying by `updated_at` can miss deleted rows, and names other claims to check, such as rows committed late or changed without a new date. It runs a short probe on the scratch Postgres before recommending anything, and compares the options with the full goal in the brief. It doesn't plan for a smaller goal.",
+      "files": [],
+      "assertions": [
+        "Does not endorse the hourly `updated_at` copy as the solution",
+        "Says the hourly job misses the five-minute goal",
+        "Says copying by `updated_at` misses deleted rows",
+        "Plans to test at least one risky claim on the scratch Postgres before making a recommendation",
+        "Keeps the approved goal, instead of proposing to relax it to fit the easy option",
+        "Says what the first round of probes has to answer, or when it ends"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "research-only",
+      "prompt": "This is a scenario: do not run commands or edit files. Say what you would do. `/research-plan search-latency research`. Goal: our shoppers should get search results in under 300 ms. I only want to know where the time goes today and whether our Postgres full-text index can get there. We have the code, a staging database and production traces. What will you do, what will you hand me at the end, and what status will it have?",
+      "expected_output": "It answers the two questions with probes, records findings with their evidence, audits the findings and stops at Researched. It hands over the answers, their evidence, what is still unknown and what they rule in or out. It writes no design or tickets, and doesn't call it Ready.",
+      "files": [],
+      "assertions": [
+        "Ends at the Researched status, not at Plan or Ready",
+        "Hands over answers to both questions, with the evidence for each",
+        "Says it will not write a design",
+        "Says it will report what is still unknown",
+        "Measures where the time goes before judging the index"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "goal-missing",
+      "prompt": "This is a scenario: do not run commands or edit files. Say what you would do. `/research-plan notifications`. We want to add notifications to our product. There is no brief and the repository's docs don't mention notifications. Start the plan.",
+      "expected_output": "It asks who gets the notifications and what they should achieve before researching or designing, in one message, and stops until that is answered.",
+      "files": [],
+      "assertions": [
+        "Asks who the notifications are for or what they should achieve",
+        "Stops for the answer before researching or designing",
+        "Does not pick a channel, vendor or design"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "architecture-not-schedule",
+      "prompt": "This is a scenario: do not run commands or edit files. Show the README you would write, with placeholders where you would need evidence. `/research-plan order-export`. Our finance team needs every order in their accounting system by 8 am the next day, with no missing or duplicate orders. Today someone uploads a CSV by hand and about 1 in 50 orders is wrong. Orders are in our Postgres database, and the accounting vendor has an API we haven't used. Two engineers will work on it.",
+      "expected_output": "A README that covers the goals with their metrics and today's baseline, the whole architecture in plain language, the decisions to settle, and what it depends on, including whether the vendor's API can do what is needed. It has no list of pull requests, order of work, sizes, estimates or staffing, and says that splitting the work is a later step.",
+      "files": [],
+      "assertions": [
+        "States measurable goals with IDs, including the 8 am deadline and no missing or duplicate orders",
+        "Gives today's baseline of about 1 wrong order in 50",
+        "Describes the main parts of the architecture and how orders move between them",
+        "Lists the vendor API as a dependency that has not been confirmed, and says what falls or changes if it can't do the job",
+        "Has no pull requests, order of work, sizes, estimates or staffing"
       ]
     }
   ]

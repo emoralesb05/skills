@@ -195,7 +195,7 @@ The rubric is a bet that these boxes predict whether a plan is usable. Nothing i
 loop tests that bet — the loop can only tell you the plan satisfies the rubric.
 
 The real signal arrives at ship time. Record it in the plan's `## Outcome` section: when
-PR 1 landed, did the engineer reopen a decision, re-run a measurement, or hit a blind
+the first part landed, did the engineer reopen a decision, re-run a measurement, or hit a blind
 spot the coverage gaps missed? Each of those is a box that was green and shouldn't have
 been.
 

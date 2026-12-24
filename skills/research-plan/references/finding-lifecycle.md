@@ -41,6 +41,9 @@ still applies*. They move independently: a `measured` finding can be `STALE`, an
 - New findings take the next number, always — including a finding that replaces one.
 - Do not introduce a second ID taxonomy mid-plan.
 
+Acceptance criteria follow the same rules with their own prefix, `AC1`, `AC2`, …, and live in one
+table in the README. They are not findings, so don't write them as headings.
+
 The README and `DECISIONS.md` cite these IDs. Renumbering is the one edit that
 silently corrupts the whole directory.
 
@@ -50,7 +53,7 @@ silently corrupts the whole directory.
 
 **`STALE`** — the evidence was real but the code it measured has moved. See
 *Provenance and staleness* below. A `STALE` finding is not wrong; it is **unverified
-at the current head**, and it cannot back a `✅ Ready to ticket` gate until re-run.
+at the current head**, and it cannot back a `✅ Ready` gate until re-run.
 
 **`SUPERSEDED`** — a later finding covers the same question more precisely, or two
 findings merged. Keep the earlier ID, point it at the successor, and keep the successor
@@ -78,7 +81,7 @@ A reversal must record four things, in the finding itself:
 > Held on a synthetic suite where every failure was a dropped connection and the second
 > attempt succeeded. Replayed production failures (F22) showed most came from receivers
 > that stay down for minutes. The synthetic failures never expressed a long outage, so
-> the suite could not see it. PR 3's backoff queue exists because of this reversal.
+> the suite could not see it. The backoff queue exists because of this reversal.
 ```
 
 Point 3 is not ceremony. A reversal whose original reasoning is deleted invites the
@@ -122,7 +125,15 @@ SHA, in a form a checker can read:
 un-SHA'd, and fails it once the date passes. A trigger with no date is prose, and nothing
 can enforce it.
 
-The gate consequence: **no `✅ Ready to ticket` while a `STALE` finding backs a
+The same goes for facts about the outside world: prices, limits, preview or beta status, a
+vendor's roadmap. Link the primary source, tag it `decided`, and give it a re-measure date, sooner
+for anything in preview:
+
+```
+> [pricing page](https://example.com/pricing) · **decided** · read 2026-03-10 — re-measure by 2026-06-10 · **LIVE**
+```
+
+The gate consequence: **no `✅ Ready` while a `STALE` finding backs a
 load-bearing decision.** Either re-run it or move the decision to the coverage gaps.
 
 ## An unchanged section is not a validated one
@@ -156,7 +167,7 @@ honest header. "Last updated: today" over a wholly unexamined research file is n
 6. Update the README's decision lines only where a decision actually changed. The README
    cites findings; it does not mirror them.
 7. Bump `Last updated` with what changed and what was re-verified.
-8. Re-apply the gate. A plan that was `✅ Ready to ticket` can regress — say so plainly
+8. Re-apply the gate. A plan that was `✅ Ready` can regress — say so plainly
    rather than protecting the badge.
 
 Step 8 is the one people skip. A plan whose status is defended rather than recomputed
