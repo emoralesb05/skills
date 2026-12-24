@@ -8,7 +8,8 @@ and other agents that support it.
 
 | Skill | What it does |
 |---|---|
-| [`research-plan`](skills/research-plan/SKILL.md) | Write a design plan whose decisions are backed by evidence, then audit and fix it until it is ready to ticket |
+| [`shape-idea`](skills/shape-idea/SKILL.md) | Turn an idea into a one-page brief: the goal, who it is for, what is out of scope and what has to be proven |
+| [`research-plan`](skills/research-plan/SKILL.md) | Answer questions with evidence, or go on to a design plan that is audited and fixed until it is ready to ticket |
 | [`create-github-issue`](skills/create-github-issue/SKILL.md) | Turn the current conversation into a GitHub issue, from a quick bug to a phased epic |
 | [`commit-standards`](skills/commit-standards/SKILL.md) | Conventional commit format. Agents load it when they need it |
 | [`generate-pr-description`](skills/generate-pr-description/SKILL.md) | Draft or refresh a pull request description written for reviewers |
@@ -16,6 +17,21 @@ and other agents that support it.
 | [`review-pr`](skills/review-pr/SKILL.md) | Review a pull request at a depth that fits it, with verified findings and separate decisions for people |
 | [`review-collab-audit`](skills/review-collab-audit/SKILL.md) | Learn from merged pull requests how the review process works and what to improve |
 | [`generate-release-notes`](skills/generate-release-notes/SKILL.md) | Summarize the changes between two branches as release notes |
+
+## Use one, or several together
+
+Every skill works on its own. Start wherever you are:
+
+| You want to | Use | You need |
+|---|---|---|
+| Settle what an idea is for | `shape-idea` | The idea |
+| Get questions answered, with evidence | `research-plan <topic> research` | The question and its goal |
+| Get a plan that is ready to build | `research-plan <topic>` | A brief, or the goal in your own words |
+| Turn work into an issue | `create-github-issue` | A conversation or a plan |
+| Review a change | `review-pr` | A pull request |
+
+They also combine: `research-plan` starts from the brief that `shape-idea` writes. If there is no
+brief, it takes the goal from your request, and asks only when that is unclear.
 
 ## Your standards, not ours
 

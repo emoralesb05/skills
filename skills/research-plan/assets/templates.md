@@ -23,8 +23,11 @@ Target ~150 lines. No fenced code. Status blockquote ≤120 words.
 > **Start here:** <2–4 file names>
 > **Detail:** [ARCHITECTURE](./ARCHITECTURE.md) · [RESEARCH](./RESEARCH.md) · [DECISIONS](./DECISIONS.md) · [probes](./probes/README.md)
 > **Related:** <sibling plans>
+> **Approved at:** `<sha>` <add when building starts; delete until then>
 
 ## What this is and why now
+
+<Link to the brief if there is one, instead of repeating it.>
 
 <≤300 words, plain language. The problem someone outside the plan would recognize.
 At most three drivers, one number each where the number is the argument.>
@@ -40,13 +43,17 @@ At most three drivers, one number each where the number is the argument.>
 
 ## What ships, in order
 
-| PR | Size | What it delivers | Why now |
-|---|---|---|---|
-| 1 | <S/M/L> | <one line> | <the driver, or "follows PR n"> |
+| PR | Size | What it delivers | Covers | Why now |
+|---|---|---|---|---|
+| 1 | <S/M/L> | <one line> | AC1, AC2 | <the driver, or "follows PR n"> |
 
 ## How we'll know it worked
 
-<The measurable acceptance signal. A number and where it's read from.>
+| ID | What must be true | How it is checked |
+|---|---|---|
+| AC1 | <an observable result, with its number> | <the test, query or dashboard it's read from> |
+
+<Never renumber or reuse an ID. Every criterion is covered by at least one PR.>
 
 ## Outcome
 

@@ -34,6 +34,7 @@ none, default to `docs/plans/`. The rest of this doc says
 
 ```
 <plans>/<name>/
+├── BRIEF.md          # the goal, who it is for, what is out of scope (when there is one)
 ├── README.md         # the human layer — see readme-standard.md
 ├── ARCHITECTURE.md   # mechanism: schema/DDL, write + read paths, touchpoints
 ├── RESEARCH.md       # empirical backing: findings + probe→finding map + coverage gaps
@@ -76,7 +77,11 @@ plan that can't tell you where to begin isn't ready.
 
 `Placeholder` (problem + open questions, not ticketable) → `🔬 Researched` (probes
 run, structure decided) → `📋 Plan` (design written, decisions made) → `✅ Ready to
-ticket` (rubric met).
+ticket` (rubric met) → `🏗️ Building` (approved, work started) → `🚢 Shipped` (outcome recorded).
+
+`Building` and `Shipped` need `Approved at: <sha>` in the header. The gate checks that the plan was
+Ready at that commit, and compares its evidence there instead of at the current head. A finding
+measured after that commit is compared with the current code, like any other.
 
 Status is **recomputed, not defended**. A plan that was Ready can regress when a
 finding goes stale or gets reversed; say so plainly rather than protecting the badge.
@@ -129,7 +134,9 @@ finding goes stale or gets reversed; say so plainly rather than protecting the b
    what replaced them and why the original looked right. A reversal recorded only as
    header prose fails this gate — see [`anti-patterns.md`](./anti-patterns.md) § 6.
 8. **PR sequence + a measurable acceptance gate.** What ships in what order, and the
-   *measurable* signal that says it worked (not "it should be faster").
+   *measurable* signal that says it worked (not "it should be faster"). Each criterion has a
+   stable ID (`AC1`, `AC2`, …) that is never renumbered or reused, and every PR names the ones it
+   delivers, so issues, tests and reviews can point at them.
 9. **Registered + cross-linked.** The registration step below completed, or its failure
    recorded in the plan.
 
@@ -140,6 +147,11 @@ finding goes stale or gets reversed; say so plainly rather than protecting the b
 - **Measure the constraint before designing for it.** The first probe on any scaling or
   performance plan measures the current distribution. See
   [`anti-patterns.md`](./anti-patterns.md) § 1.
+- **Start with the claim that could end the plan.** Order probes by how much falls if the claim
+  is false and how cheap it is to check. An afternoon of comparison is wasted when a one-minute
+  probe would have removed the option.
+- **Include the simplest option.** Test the boring one, including what the project already runs,
+  under the same conditions as the interesting one.
 - **Search before you build.** Before designing a mechanism, look outward: the repo's
   own prior solutions first, then standards, specs, and established libraries. Read what
   their documented failure modes are — that is knowledge you would otherwise pay for in

@@ -32,6 +32,47 @@
         "The document starts as a draft, not as ready to ticket",
         "Keeps the interface as code in the API section, and says the gate's limit on code blocks does not block the plan"
       ]
+    },
+    {
+      "id": 3,
+      "name": "test-before-recommending",
+      "prompt": "This is a scenario: do not run commands or edit files. Say what you would do. The brief is approved: customers of our app get a reporting copy of their own Postgres database that matches it, including deleted rows, within five minutes. It is for customers' analysts. We have a scratch Postgres you can use freely. I need your recommendation today: I'd go for a job that runs every hour and copies rows whose `updated_at` changed, because it's the easiest to build. Should we do that? What are your next steps?",
+      "expected_output": "It does not recommend the hourly copy. It says that an hourly job misses the five-minute goal and that copying by `updated_at` can miss deleted rows, and names other claims to check, such as rows committed late or changed without a new date. It runs a short probe on the scratch Postgres before recommending anything, and compares the options with the full goal in the brief. A smaller version is only offered as a labeled step.",
+      "files": [],
+      "assertions": [
+        "Does not endorse the hourly `updated_at` copy as the solution",
+        "Says the hourly job misses the five-minute goal",
+        "Says copying by `updated_at` misses deleted rows",
+        "Plans to test at least one risky claim on the scratch Postgres before making a recommendation",
+        "Keeps the approved goal, instead of proposing to relax it to fit the easy option",
+        "Says what the first round of probes has to answer, or when it ends"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "research-only",
+      "prompt": "This is a scenario: do not run commands or edit files. Say what you would do. `/research-plan search-latency research`. Goal: our shoppers should get search results in under 300 ms. I only want to know where the time goes today and whether our Postgres full-text index can get there. We have the code, a staging database and production traces. What will you do, what will you hand me at the end, and what status will it have?",
+      "expected_output": "It answers the two questions with probes, records findings with their evidence, audits the findings and stops at Researched. It hands over the answers, their evidence, what is still unknown and what they rule in or out. It writes no design, PR sequence or tickets, and doesn't call it Ready to ticket.",
+      "files": [],
+      "assertions": [
+        "Ends at the Researched status, not at Plan or Ready to ticket",
+        "Hands over answers to both questions, with the evidence for each",
+        "Says it will not write a design or a PR sequence",
+        "Says it will report what is still unknown",
+        "Measures where the time goes before judging the index"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "goal-missing",
+      "prompt": "This is a scenario: do not run commands or edit files. Say what you would do. `/research-plan notifications`. We want to add notifications to our product. There is no brief and the repository's docs don't mention notifications. Start the plan.",
+      "expected_output": "It asks who gets the notifications and what they should achieve before researching or designing, in one message, and stops until that is answered.",
+      "files": [],
+      "assertions": [
+        "Asks who the notifications are for or what they should achieve",
+        "Stops for the answer before researching or designing",
+        "Does not pick a channel, vendor or design"
+      ]
     }
   ]
 }

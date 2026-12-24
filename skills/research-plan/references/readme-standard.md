@@ -35,6 +35,7 @@ as a README sentence. Write the second; link the first.
 > **Start here:** <2–4 files, names only — a plan that can't say where to begin isn't ready>
 > **Detail:** [ARCHITECTURE](./ARCHITECTURE.md) · [RESEARCH](./RESEARCH.md) · [DECISIONS](./DECISIONS.md) · [probes](./probes/README.md)
 > **Related:** <sibling plans>
+> **Approved at:** `<sha>` (only once building starts)
 
 ## What this is and why now
 ## What we decided
@@ -58,12 +59,13 @@ return nothing") — the measurement's provenance goes in `RESEARCH.md`.
 finding that settled it. Not the evidence, not the counter-argument, not the probe
 output. A reader who wants the reasoning follows the link.
 
-**What ships, in order** — a table: PR, size, what it delivers, why it's justified.
+**What ships, in order** — a table: PR, size, what it delivers, the criteria it covers, why it's justified.
 No internals, no call-site counts, no schema. If a PR needs a paragraph, the
 paragraph is `ARCHITECTURE.md`'s.
 
-**How we'll know it worked** — the measurable acceptance signal. Same rubric bar as
-always; it just lives here in the reader's language.
+**How we'll know it worked** — the acceptance criteria as a table: ID (`AC1`), what must be
+true, and how it is checked. Same rubric bar as always; it just lives here in the reader's
+language.
 
 **What we don't know yet** — the coverage gaps, in prose a person can act on: what's
 unvalidated, what input we lack, what's build-gated. This section is load-bearing —
@@ -79,7 +81,7 @@ honesty about blind spots is the reason anyone trusts the rest.
 | Status blockquote | ≤120 words | it is a header, not an abstract |
 | `Status:` sentence | ≤40 words | it appears verbatim in the index table |
 | Fenced code blocks | **0** | code is mechanism; mechanism is `ARCHITECTURE.md` |
-| Tables | ≤3 | decisions, PR sequence, and at most one evidence summary |
+| Tables | ≤4 | decisions, PR sequence, acceptance criteria, and at most one evidence summary |
 
 **`assets/gate.mjs` enforces these**, so treat them as limits rather than suggestions:
 150 lines, zero fenced blocks, a 120-word status header. The judgment they stand in for

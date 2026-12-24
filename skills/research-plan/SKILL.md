@@ -1,10 +1,10 @@
 ---
 name: research-plan
-description: Author or advance a research-backed plan (a design doc that resolves its decisions with evidence) in the project's plans directory, following the embedded plan-authoring standard. Runs a write → audit → fix loop, where the audit is checked against ground truth (a script, a re-run probe, the code itself) rather than self-assessed, and repeats until the plan is ready to ticket or blocked on an input. `audit` stops after the audit; `ensemble` fans the audit out across parallel Claude and Codex workers.
+description: Author or advance a research-backed plan (a design doc that resolves its decisions with evidence) in the project's plans directory, following the embedded plan-authoring standard. Runs a write → audit → fix loop, where the audit is checked against ground truth (a script, a re-run probe, the code itself) rather than self-assessed, and repeats until the plan is ready to ticket or blocked on an input. `research` stops at the findings, without a design; `audit` stops after the audit; `ensemble` fans the audit out across parallel Claude and Codex workers.
 compatibility: For coding agents with shell + file tools. `assets/gate.mjs` needs Node and git. Probes/evals run via the project's package manager (e.g. pnpm/tsx); real-data evals need the project's eval harness + credentials. An independent audit needs a subagent capability; without one, say so — self-audit is not an audit. `ensemble` shells out to the `claude` and/or `codex` CLIs using existing CLI login (no API keys) and needs `timeout` or `gtimeout` on PATH.
-argument-hint: "[plan-name | feature] [audit] [ensemble[=all|claude|codex]]"
+argument-hint: "[plan-name | feature | question] [research | audit] [ensemble[=all|claude|codex]]"
 metadata:
-  version: "2.0"
+  version: "2.1"
   category: "planning"
 ---
 
@@ -20,16 +20,18 @@ The audit is the whole design. A plan graded by the agent that wrote it always p
 so every audit is checked against **ground truth** (Step 2), and run **independently**
 of the writing wherever the runtime allows it.
 
-Two switches:
+Three switches:
 
 | | |
 |---|---|
 | default | Run the loop. Writes files. |
+| **`research`** | Answer the questions and stop at `🔬 Researched`. No design, no PR sequence. |
 | **`audit`** | Run one audit, report, stop. Writes nothing to the authored plan documents. On a dirty tree it still publishes a snapshot record under `.research-runs/` — that is what makes the audit's own provenance checkable, and it must be disclosed. |
 | **`ensemble`** | Fan the audit out across parallel Claude and Codex workers. |
 
 ```
 /research-plan order-search-v2
+/research-plan order-search-v2 research
 /research-plan order-search-v2 audit
 /research-plan order-search-v2 ensemble
 /research-plan order-search-v2 ensemble audit
@@ -51,7 +53,7 @@ waived.
 ## Step 0: Parse and load
 
 An optional target (infer from the request; ask if ambiguous), optional `audit`,
-optional `ensemble` / `ensemble=all|claude|codex` (bare `ensemble` means `all`). Reject
+optional `research` (not with `audit`), optional `ensemble` / `ensemble=all|claude|codex` (bare `ensemble` means `all`). Reject
 anything else with a clear message rather than guessing.
 
 | Reference | Read when |
@@ -82,6 +84,17 @@ what the repo actually does in practice. Start at `AGENTS.md`, `CLAUDE.md` and
 nowhere, look in `docs/`, `architecture/` and `adr/`.
 The rule closest to the code wins, unless an organization rule is marked mandatory.
 
+**Know the goal before you research.** Look for a brief: a link you were given, a `BRIEF.md` in
+the plan's folder, or an issue. It fixes the goal, who it is for and what is out of scope. Link
+to it from the README and don't repeat it. A draft brief isn't approved, so ask for that first.
+
+Without a brief, take those three from the request. If the goal or who it is for is missing, or
+could be read two ways that lead to different designs, ask in one message and stop until it is
+answered. A technology the person named is a preference unless they said it is required.
+
+If the evidence later says the goal is wrong or can't be met, stop and take that to the person.
+Never quietly plan for a smaller goal.
+
 Record the **plan snapshot identity**. `<skill>` is the folder this file is in, wherever it was
 installed:
 
@@ -101,7 +114,7 @@ record lands in `<plans>/.research-runs/`, beside the file rather than inside it
 stamped with that, not with a bare SHA: mid-loop the plan is usually uncommitted, and a
 bare SHA names a tree that was never measured.
 
-**New plan** (target doesn't exist) → scaffold per the standard's "Two shapes" from
+**New plan** (target doesn't exist, or holds only a brief) → scaffold per the standard's "Two shapes" from
 `assets/templates.md`, only the files the work needs. Open at `Placeholder` if
 user/product questions remain, else `📋 Plan` / `🔬 Researched`. Never `✅ Ready to
 ticket` — an unaudited plan has not earned it. Then enter the loop.
@@ -155,6 +168,19 @@ doing the most valuable work available.
 
 ## Step 3: Fix — research, write, register
 
+**Test before you recommend.** List the claims the design falls without, and start with the ones
+that are both likely to be wrong and cheap to test. Don't recommend an option, to the person or in
+the plan, while a claim it depends on could be tested here and hasn't been. When a claim can't be
+tested here, say so in the same sentence as the recommendation.
+
+**Judge options against the whole goal**, not against what is easiest to build. A smaller version
+can be the first PR. Label it as a step, and say what it leaves undone.
+
+**Give each round of probes an end.** Before it starts, write down the questions it must answer and
+which decision each one can change. When they are answered, stop, record the results and go back
+to the audit. A question that comes up on the way waits for the next round. A probe tests a claim;
+once it starts growing into the feature, it has gone too far.
+
 Close the **single highest-value** failing box. Don't opportunistically fix others; the
 next audit will surface them with fresh eyes.
 
@@ -175,9 +201,13 @@ Stop, and report, on the **first** of:
 - **Every measured box passes or is waived by a project format rule, and every graded box holds** → stamp `✅ Ready to ticket`.
 - **The combined queue (mechanical + graded box ids) didn't shrink across two passes** →
   the loop is spinning. Stop and say why. Never judge this on the script's count alone.
-- **The next box needs an input you don't have** — a product decision, a credential, a
-  populated connection, the build itself. Stop and **ask for that specific input**. This
-  is a success: the loop found the real blocker.
+- **Every box left needs an input you don't have** — a product decision, a credential, a
+  populated connection, a blocked host, the build itself. When one box is blocked, record what
+  would unblock it in the coverage gaps and carry on with the others. When only blocked ones are
+  left, stop and **ask for those inputs**. This is a success: the loop found the real blocker.
+- **`research` is set and every question is answered or blocked** → set `🔬 Researched`. Report each
+  answer with its evidence, what is still unknown, and what the answers rule in or out. Audit the
+  findings first: the design boxes don't apply.
 - **Roughly five passes** otherwise → report the remaining boxes and the pass history.
 
 Never loop past a box needing a user decision by picking a plausible answer. Never close
@@ -209,6 +239,19 @@ decision, re-run a measurement, or hit a blind spot the coverage gaps missed? Ea
 to a box that was wrongly green. Record it in the plan's `## Outcome` section per
 `assets/templates.md` — that is what tells you which boxes predict and which are
 ceremony.
+
+## After Ready
+
+The person approves the plan, usually by merging its pull request. Stop there and ask for it. From
+then on the plan is what the work is checked against:
+
+- The first change that builds it sets the status to `🏗️ Building` and adds
+  `Approved at: <sha>`, the commit on the base branch where the approved plan landed. The gate then
+  checks evidence as of that commit, because building is expected to change the code that was measured.
+- Building or reviewing can show that a decision was wrong. Change the plan first and get that
+  approved like the original. Never edit it to match code that is already written. A new approval
+  moves `Approved at:` forward.
+- When everything has shipped, set `🚢 Shipped` and fill in `## Outcome`.
 
 ## Notes
 - Don't commit/stage unless explicitly asked.

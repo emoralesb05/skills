@@ -143,6 +143,34 @@ function vouches(m, file) {
   return true
 }
 
+/**
+ * The commit a plan was approved at, from `Approved at: \`<sha>\`` in its header. Building the
+ * plan changes the code its probes measured, so evidence is judged as of approval. It counts
+ * only when that commit is in this branch's history and already held this plan at Ready:
+ * otherwise writing any SHA there would switch the staleness check off.
+ */
+const approval = (() => {
+  const header = []
+  for (const l of README.split('\n')) {
+    if (l.startsWith('>')) header.push(l)
+    else if (header.length) break
+  }
+  const text = header.join('\n')
+  const started = /Status:\W*(?:Building|Shipped)\b/iu.test(text)
+  const line = text.match(/Approved at:\W*([^\n]*)/i)
+  if (!line) return started ? { error: 'status says building or shipped, but there is no `Approved at:` commit' } : null
+  const sha = text.match(/Approved at:[*\s`]*([0-9a-f]{7,64})\b/i)?.[1]
+  if (!sha) return { error: '`Approved at:` names no commit' }
+  const full = git(['rev-parse', '--verify', '--quiet', `${sha}^{commit}`])
+  if (!full) return { error: `approved commit ${sha} is not in this repo` }
+  if (git(['merge-base', '--is-ancestor', full, 'HEAD']) === null) return { error: `approved commit ${sha} is not in this branch's history` }
+  const file = relative(repoRoot, isDir ? join(planPath, 'README.md') : planPath)
+  const then = gitRoot(['show', `${full}:${file}`])
+  if (then === null) return { error: `this plan did not exist at approved commit ${sha}` }
+  if (!/^>.*Status:\W*(?:Ready to ticket|Accepted|Approved|Building|Shipped)\b/imu.test(then)) return { error: `this plan was not Ready at approved commit ${sha}` }
+  return { sha: full }
+})()
+
 /** Published snapshot ids, each with the plan files that differed from its base commit. */
 function knownSnapshots() {
   const out = new Map()
@@ -366,6 +394,9 @@ const blindMsg = `BLIND: parsed 0 findings from RESEARCH.md but README cites ${c
 
   const drifted = [], undetermined = [], badPaths = [], unverifiableSnap = []
   const knownSnaps = knownSnapshots()
+  const approvedStamps = new Map(!approval?.sha ? [] : parseFindings(
+    gitRoot(['show', `${approval.sha}:${relative(repoRoot, isDir ? join(planPath, 'RESEARCH.md') : planPath)}`]))
+    .map((f) => [f.id, f.snapshotId]))
   for (const f of stamped) {
     // A dirty-workspace stamp is only provenance if some published run recorded it.
     if (f.snapshotId?.includes('+') && !knownSnaps.has(f.snapshotId)) {
@@ -399,6 +430,19 @@ const blindMsg = `BLIND: parsed 0 findings from RESEARCH.md but README cites ${c
     const measuredAs = f.snapshotId?.includes('+') ? knownSnaps.get(f.snapshotId) : {}
     const under = (p) => paths.some((t) => p === t || p.startsWith(`${t.replace(/\/$/, '')}/`))
     const onDisk = (p) => (existsSync(join(repoRoot, p)) ? gitRoot(['hash-object', '--', p]) : null)
+    // Evidence the approved plan already carried is judged at the approved commit. Anything
+    // stamped since is new, and is judged against the code as it is now. The stamp decides,
+    // not ancestry: after a squash merge the measured commit is not in the base's history.
+    const at = approval?.sha
+    if (at && approvedStamps.get(f.id) === f.snapshotId) {
+      const then = (p) => gitRoot(['rev-parse', '--verify', '--quiet', `${at}:${p}`])
+      const moved = list(['diff', '--name-only', '--no-renames', '-z', f.sha, at, '--', ...paths])
+      const changed = measuredAs
+        ? [...new Set([...moved, ...Object.keys(measuredAs).filter(under)])].filter((p) => !(p in measuredAs) || measuredAs[p] !== then(p))
+        : moved
+      if (changed.length) drifted.push({ f, first: changed[0] })
+      continue
+    }
     const changed = measuredAs
       ? [...new Set([
           ...list(['diff', '--name-only', '--no-renames', '-z', f.sha, '--', ...paths]),
@@ -414,6 +458,7 @@ const blindMsg = `BLIND: parsed 0 findings from RESEARCH.md but README cites ${c
 
   // Everything is reported; only live load-bearing evidence blocks Ready.
   const blocking = [
+    ...(approval?.error ? [approval.error] : []),
     ...citedStale.map((f) => `${f.id} marked STALE but cited`),
     ...drifted.filter((d) => loadBearing(d.f)).map((d) => `${d.f.id} (${d.first} changed)`),
     // Structural defects block whether or not the finding is cited: they are about
@@ -445,7 +490,7 @@ const blindMsg = `BLIND: parsed 0 findings from RESEARCH.md but README cites ${c
   } else
   box('staleness', 'Evidence is current', blocking.length === 0,
     blocking.length ? `${blocking.length} load-bearing: ${ids(blocking)}${note}`
-      : stamped.length ? `no declared touched path changed since its finding's snapshot${note}`
+      : stamped.length ? `no declared touched path changed since its finding's snapshot${approval?.sha ? `, as of approval at ${approval.sha.slice(0, 7)}` : ''}${note}`
       : `nothing stamped to check${note}`)
 }
 

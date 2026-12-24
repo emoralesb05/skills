@@ -61,7 +61,7 @@ export function build(root) {
   }
   const P = 'plans'
 
-  w(`${P}/INDEX.md`, `# Plans\n\n- [clean](./clean/README.md)\n- [drifted](./drifted/README.md)\n- [undetermined](./undetermined/README.md)\n- [expired](./expired/README.md)\n- [archived](./archived/README.md)\n- [anchors](./anchors/README.md)\n- [dirlink](./dirlink/README.md)\n- [verdicts](./verdicts/README.md)\n- [badpath](./badpath/README.md)\n- [unvouched](./unvouched/README.md)\n- [fresh](./fresh/README.md)\n- [stubvouch](./stubvouch/README.md)\n- [solovouch](./solovouch/README.md)\n- [noevidence](./noevidence/README.md)\n- [sibling](./sibling/README.md)\n- rechecked, mentioned, retagged, dashes, dashdead, barelink, wrapped, committed, editedprobe, flat, uncommitted, inprogress, terms, unparsed\n`)
+  w(`${P}/INDEX.md`, `# Plans\n\n- [clean](./clean/README.md)\n- [drifted](./drifted/README.md)\n- [undetermined](./undetermined/README.md)\n- [expired](./expired/README.md)\n- [archived](./archived/README.md)\n- [anchors](./anchors/README.md)\n- [dirlink](./dirlink/README.md)\n- [verdicts](./verdicts/README.md)\n- [badpath](./badpath/README.md)\n- [unvouched](./unvouched/README.md)\n- [fresh](./fresh/README.md)\n- [stubvouch](./stubvouch/README.md)\n- [solovouch](./solovouch/README.md)\n- [noevidence](./noevidence/README.md)\n- [sibling](./sibling/README.md)\n- rechecked, mentioned, retagged, dashes, dashdead, barelink, wrapped, committed, editedprobe, flat, uncommitted, inprogress, terms, unparsed, building, builddirty, buildlater, buildstale, buildunready, buildnocommit, buildelsewhere, buildsquash\n`)
   w(`${P}/sibling/README.md`, `# Sibling\n\n> **Status:** 📋 Plan\n> **Related:** [dirlink](../dirlink)\n`)
 
   const research = (id, extra, probe = 'probe 01') =>
@@ -236,6 +236,40 @@ export function build(root) {
   w('src/drifts.ts', 'export const drifts = 2\n')
   w('unrelated.txt', 'churn\n')
   git('add', '-A'); git('commit', '-qm', 'edit drifts + unrelated churn')
+
+  // Approved plans. Four commits: measure, approve, build, and one more change to the code.
+  // Building edits the code the probes measured, which must not undo the approval.
+  const approved = (name, status, extra = '') =>
+    w(`${P}/${name}/README.md`, readme(name, 'Decided per [F1](./RESEARCH.md#f1).').replace('📋 Plan', status).replace('> **Owner:** TBD', `> **Owner:** TBD${extra}`))
+  const commit = (message) => { git('add', '-A'); git('commit', '-qm', message); return git('rev-parse', 'HEAD').trim() }
+  const touches = { building: 'src/app.ts', builddirty: 'src/app.ts', buildlater: 'src/late.ts', buildstale: 'src/early.ts',
+    buildunready: 'src/app.ts', buildnocommit: 'src/app.ts', buildelsewhere: 'src/app.ts', buildsquash: 'src/app.ts' }
+  for (const f of ['app', 'late', 'early']) w(`src/${f}.ts`, 'export const v = 1\n')
+  for (const [name, path] of Object.entries(touches)) w(`${P}/${name}/probes/01-a.ts`, probe(path))
+  const measuredAt = commit('code and probes the approved plans measure')
+  // buildsquash was measured on a branch whose commits never reach the base branch.
+  const base = git('rev-parse', '--abbrev-ref', 'HEAD').trim()
+  git('checkout', '-q', '-b', 'side')
+  git('commit', '-q', '--allow-empty', '-m', 'measured on a branch')
+  const branchSha = git('rev-parse', 'HEAD').trim()
+  git('checkout', '-q', base)
+  for (const name of Object.keys(touches)) {
+    approved(name, name === 'buildunready' ? '📋 Plan — not Ready to ticket yet' : '✅ Ready to ticket')
+    w(`${P}/${name}/RESEARCH.md`, research('F1', '').replaceAll('SNAP', '`' + (name === 'buildsquash' ? branchSha : measuredAt) + '`'))
+  }
+  const dirtyId = execFileSync('node', [SNAPSHOT, join(root, P, 'builddirty'), '--publish'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+  w(`${P}/builddirty/RESEARCH.md`, research('F1', '').replaceAll('SNAP', '`' + dirtyId + '`'))
+  w('src/early.ts', 'export const v = 2\n') // moved before the approval, so buildstale was never current
+  const approvedAt = commit('approve the plans')
+  for (const name of Object.keys(touches)) {
+    const at = { buildnocommit: '', buildelsewhere: '\n> **Approved at:** `0123456789abcdef`' }[name] ?? `\n> **Approved at:** \`${approvedAt}\``
+    approved(name, '🏗️ Building', at)
+  }
+  w('src/app.ts', 'export const v = 2\n')
+  const builtAt = commit('build the first change')
+  w(`${P}/buildlater/RESEARCH.md`, research('F1', '').replaceAll('SNAP', '`' + builtAt + '`')) // re-measured after approval
+  w('src/late.ts', 'export const v = 2\n')
+  commit('change code measured after the approval')
 
   // committed / editedprobe: the documented flow for a new plan. Measure it uncommitted,
   // publish the snapshot, stamp, then commit. editedprobe changes its probe in between.

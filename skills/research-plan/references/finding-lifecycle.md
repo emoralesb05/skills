@@ -41,6 +41,9 @@ still applies*. They move independently: a `measured` finding can be `STALE`, an
 - New findings take the next number, always — including a finding that replaces one.
 - Do not introduce a second ID taxonomy mid-plan.
 
+Acceptance criteria follow the same rules with their own prefix, `AC1`, `AC2`, …, and live in one
+table in the README. They are not findings, so don't write them as headings.
+
 The README and `DECISIONS.md` cite these IDs. Renumbering is the one edit that
 silently corrupts the whole directory.
 
@@ -121,6 +124,14 @@ SHA, in a form a checker can read:
 `assets/gate.mjs` parses `re-measure by <YYYY-MM-DD>`, accepts the finding as legitimately
 un-SHA'd, and fails it once the date passes. A trigger with no date is prose, and nothing
 can enforce it.
+
+The same goes for facts about the outside world: prices, limits, preview or beta status, a
+vendor's roadmap. Link the primary source, tag it `decided`, and give it a re-measure date, sooner
+for anything in preview:
+
+```
+> [pricing page](https://example.com/pricing) · **decided** · read 2026-03-10 — re-measure by 2026-06-10 · **LIVE**
+```
 
 The gate consequence: **no `✅ Ready to ticket` while a `STALE` finding backs a
 load-bearing decision.** Either re-run it or move the decision to the coverage gaps.
