@@ -36,14 +36,15 @@ row that applies:
 | An open pull request has no review or test at its latest commit | Review and test it | `review-pr`, then `verify-change` |
 | An open pull request has problems the author can fix | Fix them | `implement-change` |
 | An open pull request passed both | **Ask the person to merge it** | |
-| The design has open questions or real risk, and no plan is ready | Research and design it | `research-architecture` |
+| The design has open questions or real risk, and no plan is ready | Research and design it, without splitting it into pull requests | `research-architecture` |
 | The plan is ready but not approved | **Ask the person to approve it** | |
 | The plan is approved, and the work isn't split up | Split it | `plan-implementation` |
 | A piece is ready to build | Build it | `implement-change` |
 | Every piece is merged | Test the whole plan, then close it | `verify-change`, then `update-plan` |
 
 **Small work skips most of this.** A clear bug or a change with one obvious design starts at building,
-with the issue or request as its plan.
+with the issue or request as its plan. If there is already a brief, skipping the architecture plan is
+the person's choice: say why you think it isn't needed, and ask.
 
 If two sources disagree, such as a piece marked merged whose pull request is open, say so and go by
 the pull request.
@@ -57,7 +58,7 @@ With `run`, look again after each stage and carry on, including creating issues,
 requests along the way. Stop when:
 
 - **a person has to approve** a brief, a plan, a change to either, or a merge. Nothing else you find
-  stands in for their yes
+  stands in for their yes, and neither does their being away
 - a question only they can answer blocks everything that is left
 - the same stage has failed twice for the same reason
 

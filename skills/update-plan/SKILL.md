@@ -27,7 +27,7 @@ is the plan really wrong? → what does it affect? → propose → approval → 
 
 | Case | What to do |
 |---|---|
-| **The code is wrong** | Leave the plan alone. Say what to fix |
+| **The code is wrong** | Leave the plan alone, say what to fix, and stop. Don't draft the plan change as an alternative |
 | **The plan is silent** | If the choice is easy to undo and nobody will copy it, record it under *Choices the plan left open* in the implementation plan. Otherwise continue here |
 | **The plan is wrong, or the goal changed** | Continue here |
 

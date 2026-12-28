@@ -99,7 +99,8 @@ Propose **at most three**, ordered by expected effect. Each one needs:
 
 - the evidence: the number, and two or three linked pull requests
 - the change, small enough to try within a month
-- the measure that will show whether it worked, and what result would mean dropping it
+- the measure that will show whether it worked: its number now, a target number, and what result
+  would mean dropping it. A measure with no target isn't finished
 
 Prefer automating a check over asking reviewers to remember it. If the evidence is thin,
 propose fewer, and say so.

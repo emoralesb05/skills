@@ -1,6 +1,6 @@
 ---
 name: plan-implementation
-description: Split approved work into pieces that can each be built, reviewed and merged on their own, ordered by what depends on what, with every acceptance criterion covered. Writes an implementation plan, and the GitHub issues when asked. Use when an architecture, brief or feature is settled and the question is how to build it, in what order, or as which pull requests. Not for deciding what to build or choosing the design.
+description: Split approved work into pieces that can each be built, reviewed and merged on their own, ordered by what depends on what, with every acceptance criterion covered. Writes an implementation plan, and the GitHub issues when asked. Use when asked to plan an implementation, even a small one, or when an architecture, brief or feature is settled and the question is how to build it, in what order, or as which pull requests. Not for deciding what to build or choosing the design.
 compatibility: Creating issues needs an authenticated gh CLI.
 argument-hint: "[plan folder, issue or feature] [issues]"
 ---
@@ -118,7 +118,7 @@ tell the person.
 
 ### 7. Hand over
 
-Report the pieces in order, what can go in parallel, and what is waiting on someone. The next step
+Report where the split is saved, or where you would save it, then the pieces in order, what can go in parallel, and what is waiting on someone. The next step
 is building the first piece, with the `implement-change` skill if it is installed.
 
 ## What this skill does not do

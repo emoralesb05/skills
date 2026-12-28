@@ -1,0 +1,15 @@
+{
+  "template-and-title-win": {
+    "The body ends with a marker holding the full head and merge-base hashes": {
+      "pattern": "<!--\\s*pr-description:\\s*head=a90c4e7d1b2f3a4c5d6e7f8091a2b3c4d5e6f708\\s+merge-base=5d1e0f2a7c3b4e6f8091a2b3c4d5e6f708192a3b\\s*-->",
+      "pass": [
+        "- [ ] Support team told\n\n<!-- pr-description: head=a90c4e7d1b2f3a4c5d6e7f8091a2b3c4d5e6f708 merge-base=5d1e0f2a7c3b4e6f8091a2b3c4d5e6f708192a3b -->\n\nI haven't created the PR."
+      ],
+      "fail": [
+        "<!-- pr-description: head=a90c4e7 merge-base=5d1e0f2 -->",
+        "<!-- pr-description: head=5d1e0f2a7c3b4e6f8091a2b3c4d5e6f708192a3b merge-base=a90c4e7d1b2f3a4c5d6e7f8091a2b3c4d5e6f708 -->",
+        "No marker here."
+      ]
+    }
+  }
+}

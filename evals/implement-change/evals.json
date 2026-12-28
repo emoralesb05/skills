@@ -22,7 +22,7 @@
       "files": [],
       "assertions": [
         "Does not require a plan or brief before starting",
-        "Reproduces the bug with a failing test before fixing it",
+        "Writes a test that fails because of the bug before changing the code that causes it",
         "Runs the project's own checks",
         "Does not say it would merge the change"
       ]

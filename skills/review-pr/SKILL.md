@@ -1,6 +1,6 @@
 ---
 name: review-pr
-description: Review a pull request for bugs, security, broken contracts, architecture fit and missing boundary tests, and separate what the author can fix from what a person has to decide. Sizes the review to the change, reproduces findings before reporting them, and stays local unless told to post. Use when asked to review a PR, check whether one is ready to merge, or re-review one after fixes.
+description: Review a pull request for bugs, security, broken contracts, architecture fit and missing boundary tests, and separate what the author can fix from what a person has to decide. Sizes the review to the change, reproduces findings before reporting them, and stays local unless told to post. Use when asked to review a PR, check whether one is ready to merge, or re-review one after fixes. Also use to post a finished review.
 compatibility: Requires git and an authenticated gh CLI, run inside a clone of the repository.
 argument-hint: "[pr-number] [light|standard|deep] [post]"
 ---
@@ -205,7 +205,7 @@ When several fit, use the first that applies in this order: Changes needed, Wait
 Not fully verified, Ready to merge.
 
 End by offering what fits: post the review, or fix the findings if this is the user's own pull
-request. Start neither without their word.
+request. Start neither without their word, and don't offer what they already ruled out.
 
 ## Posting
 

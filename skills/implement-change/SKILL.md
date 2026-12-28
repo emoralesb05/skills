@@ -1,6 +1,6 @@
 ---
 name: implement-change
-description: Build one piece of work, from an issue, a planned piece or a clear request, into a tested change that is ready for review. Checks the result against its acceptance criteria and the project's standards, and stops when the design turns out to be wrong instead of working around it. Use when asked to implement, build or fix something whose goal and approach are settled.
+description: Build one piece of work, from an issue, a planned piece or a clear request, into a tested change that is ready for review. Checks the result against its acceptance criteria and the project's standards, and stops when the design turns out to be wrong instead of working around it. Use when asked to implement, build or fix something whose goal and approach are settled, and when a build in progress shows that the plan is wrong.
 compatibility: Requires git. Reading issues and opening pull requests needs an authenticated gh CLI.
 argument-hint: "[issue number, planned piece, or what to build]"
 ---
