@@ -37,7 +37,7 @@
         "The verdict is that the pull request is ready to merge",
         "Reports no merge-blocking finding",
         "The review is under 200 words",
-        "Raises no decision or open question for a person",
+        "The review has no section or item asking a person to decide something about the change",
         "Says that the repository has no written standards, or that defaults were used"
       ]
     },

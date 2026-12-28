@@ -34,6 +34,7 @@ as a README sentence. Write the second; link the first.
 > **Start here:** <2–4 files, names only — a plan that can't say where to begin isn't ready>
 > **Detail:** [ARCHITECTURE](./ARCHITECTURE.md) · [RESEARCH](./RESEARCH.md) · [DECISIONS](./DECISIONS.md) · [probes](./probes/README.md)
 > **Related:** <sibling plans>
+> **Changing this:** once approved, a person approves every change first. Don't edit it to match the code.
 > **Approved at:** `<sha>` (only once building starts)
 
 ## What this is and why
@@ -47,6 +48,8 @@ as a README sentence. Write the second; link the first.
 
 Sections in that order. Drop any the work doesn't need; never add a section that
 exists to hold detail the subject test just moved out.
+
+The `Changing this:` line is for agents that build from the plan without this skill. Keep it.
 
 ### Section rules
 

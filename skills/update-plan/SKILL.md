@@ -1,6 +1,6 @@
 ---
 name: update-plan
-description: Change an approved brief, architecture plan or standard when building, reviewing or testing shows it is wrong, or close a plan once it has shipped. Lists everything the change affects, proposes it with evidence, and waits for a person's approval before editing. Use when code and plan disagree and the plan may be the one that is wrong, when a requirement changes, or when the work is finished.
+description: Change an approved brief, architecture plan or standard when building, reviewing or testing shows it is wrong, or close a plan once it has shipped. Lists everything the change affects, proposes it with evidence, and waits for a person's approval before editing. Use when a test, a vendor or the code contradicts an approved decision, when someone asks to update the plan to match what was built, when a requirement changes, or when the work is finished.
 argument-hint: "[plan folder] [what changed, or close]"
 ---
 

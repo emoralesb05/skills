@@ -22,6 +22,7 @@ Target ~150 lines. No fenced code. Status blockquote ≤120 words.
 > **Start here:** <2–4 file names>
 > **Detail:** [ARCHITECTURE](./ARCHITECTURE.md) · [RESEARCH](./RESEARCH.md) · [DECISIONS](./DECISIONS.md) · [probes](./probes/README.md)
 > **Related:** <sibling plans>
+> **Changing this:** once approved, a person approves every change first. Don't edit it to match the code.
 > **Approved at:** `<sha>` <add when building starts; delete until then>
 
 ## What this is and why
