@@ -66,6 +66,10 @@ and fetch every page of any list: `pulls/<n>`, `pulls/<n>/files`, `pulls/<n>/rev
   at the base commit (`git show <base>:<path>`), so the change can't alter its own rules. They
   decide what is required here: architecture, security, testing, which checks to run, what
   blocks a merge. This skill's references fill in what they leave open.
+- **Find the plan behind it**, if there is one: from the description, the linked issue, or
+  `docs/plans/`. Read it at the base commit too. Its architecture, decisions and the criteria this
+  change says it covers (`AC1`) are what was agreed, so the change is checked against them. No plan
+  is fine: use the issue and the description.
 - Check that CI ran on this commit. A check that never ran isn't a pass. If one is red, see
   whether it is also red on the base before blaming this change. If the repository has no CI, run
   its checks yourself. If it has none, say so. That alone doesn't change the verdict.
@@ -88,6 +92,7 @@ touches, who it reaches and its size. State the plan and the reason in one line,
 At `standard` and `deep`, answer these first:
 
 - **Intent.** What problem does it solve, and does the diff do what the description says?
+- **Plan.** If there is one, does the change build what it says? Name each departure by its ID.
 - **Fit.** Does it follow the standards from step 1, and how the repository already solves this
   kind of problem? Name what it duplicates or departs from, by document or path.
 - **Size.** Could it be smaller, or should it be split? Name the seams in merge order.
@@ -142,6 +147,11 @@ Raise one only when all of these hold:
    disagrees, that's a finding.
 3. The answers lead to different code or a different rollout.
 4. A wrong answer is hard to undo, or sets a rule the product will keep.
+
+**When the change and its plan disagree**, sort it the same way. If the code is wrong, it's a finding.
+If the plan is silent, it's a decision only when it meets the four tests above. If the plan looks
+wrong, it's a decision: say what the plan says, what the code shows, and that the plan would have to
+change first. Never accept a plan edited in the same pull request to match its code.
 
 Write it as one question, with what the change does now, two or three answers with what
 follows from each, and which way you lean. Never give it a severity, and never choose for the
@@ -225,3 +235,4 @@ tell the user what keeps recurring. The change probably needs splitting or a dif
 - Merge, or approve on its own
 - Comment on what formatters and linters already check
 - Fix code, unless the user asks after the review
+- Run the feature against its acceptance criteria. That is the `verify-change` skill's job

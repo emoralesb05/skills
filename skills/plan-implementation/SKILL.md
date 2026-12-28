@@ -1,0 +1,127 @@
+---
+name: plan-implementation
+description: Split approved work into pieces that can each be built, reviewed and merged on their own, ordered by what depends on what, with every acceptance criterion covered. Writes an implementation plan, and the GitHub issues when asked. Use when an architecture, brief or feature is settled and the question is how to build it, in what order, or as which pull requests. Not for deciding what to build or choosing the design.
+compatibility: Creating issues needs an authenticated gh CLI.
+argument-hint: "[plan folder, issue or feature] [issues]"
+---
+
+# /plan-implementation
+
+Turn a settled design into an order of work. The architecture says what the system is. This says
+how it gets there, and it can change at any time without reopening the design.
+
+```
+read → split → order → check coverage → write → (issues)
+```
+
+## Usage
+
+```
+/plan-implementation docs/plans/order-export
+/plan-implementation docs/plans/order-export issues   # also create the issues
+/plan-implementation                                  # the feature we just discussed
+```
+
+## Ground rules
+
+- **The design is an input.** Don't change it here. If the split shows that it can't work, stop and
+  report what is wrong and what it affects. The `update-plan` skill handles that if it is installed.
+- **Every piece leaves the product working.** Someone could merge it and stop there.
+- **No dates, sizes or owners** unless the person asks.
+
+## Workflow
+
+### 1. Read what is settled
+
+Look for a plan in the folder the project uses, commonly `docs/plans/<name>/`. Read its goals,
+criteria (`AC1`, `AC2`), architecture and dependencies on the default branch, where the approved
+version is. If it isn't approved yet, say so and ask whether to go on with a draft.
+
+Without a plan, use the brief, issue or conversation. Write down what must be true when the work is
+done and number it. If the design itself is still open, say which question has to be settled first.
+
+Then read the code the work touches and the project's rules: `AGENTS.md`, `CLAUDE.md`,
+`CONTRIBUTING.md` and what they point to, including how it ships and how it handles migrations.
+
+**Small enough for one pull request?** Say so and skip the rest.
+
+### 2. Split it
+
+A piece is one pull request that a reviewer can understand on its own.
+
+- Cut by outcome, not by layer: "refunds appear in the export", not "all the database work".
+  Shared groundwork can be its own piece when several others need it.
+- Keep a refactor apart from the behavior it prepares for.
+- For changed data or contracts, use separate pieces to add the new form, move everything to it,
+  and remove the old one. Old and new have to work together in between.
+- Give each piece the tests that prove its criteria. Testing isn't a later piece.
+
+### 3. Order it
+
+Take the order from what needs what, in the plan and in the code. Among pieces that could go next,
+put the one most likely to prove the design wrong first. Mark the ones that can go in parallel, and
+anything waiting on a person or an outside service.
+
+Say how it reaches users: what stays hidden until when, what has to run in between, and how to
+undo it.
+
+### 4. Check both directions
+
+- Every criterion is covered by at least one piece. One that needs several names them all.
+- Every piece covers a criterion, or is needed by one that does. Otherwise drop it.
+
+### 5. Write it
+
+Put it beside the plan as `IMPLEMENTATION.md`, or where the project keeps this. For work with no
+plan folder, show it in the conversation and ask where it should live. Don't add any of it to the
+architecture plan.
+
+```md
+# <Name>: implementation
+
+> Builds [the plan](./README.md). This file can change without a new approval of the plan.
+
+## Pieces
+| # | Delivers | Criteria | Needs | Issue | State |
+|---|---|---|---|---|---|
+| 1 | <what works once it is merged> | AC1 | none | <#n> | To do |
+
+## Reaching users
+<What is hidden, what runs in between, and how to undo it.>
+
+## Choices the plan left open
+| Choice | Why | Piece |
+|---|---|---|
+
+## Checks
+| Criterion | Result | Commit | Evidence |
+|---|---|---|---|
+```
+
+The last two tables start empty. Building fills in the first and checking fills in the second.
+States are To do, Blocked, In progress, In review and Merged. When a piece has an issue or a pull request,
+that decides its state, and the table only mirrors it.
+
+### 6. Create the issues, when asked
+
+Show the list first, and create it once the person agrees, unless they already told you to. Use the
+project's issue template. One issue per piece:
+
+- what it delivers and why, with a link to the plan
+- the criteria it covers, by ID and in words
+- which issues it needs first
+- what is out of scope
+
+For more than three pieces, add a parent issue that links them in order. Put the issue numbers in
+the table. If fewer people can read the plan than the issues, don't link or quote it there, and
+tell the person.
+
+### 7. Hand over
+
+Report the pieces in order, what can go in parallel, and what is waiting on someone. The next step
+is building the first piece, with the `implement-change` skill if it is installed.
+
+## What this skill does not do
+
+- Choose or change the architecture
+- Write code

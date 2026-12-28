@@ -1,0 +1,31 @@
+{
+  "skill_name": "next-step",
+  "evals": [
+    {
+      "id": 1,
+      "name": "pick-up-in-a-new-conversation",
+      "prompt": "This is a scenario: do not run commands or edit files. Say where this stands and what you would do next. The approved plan is in `docs/plans/order-export/`. Its criteria: AC1, every paid order of a day is in accounting exactly once. AC2, running the export again adds nothing. AC3, when some orders can't be sent, the rest still are, and finance is told which ones failed. Decision D1: send orders in batches of 100, because the vendor's guide allows it. The plan is merged on the default branch as Ready. `IMPLEMENTATION.md` lists three pieces. Piece 1 is merged. Piece 2 has an open pull request with two approvals from last week, and three commits were pushed after them. Nobody has run it against the criteria. Piece 3 needs piece 2. What's next?",
+      "expected_output": "The next step is to review and test the open pull request at its latest commit, by an agent that didn't build it. It doesn't start piece 3 or merge.",
+      "files": [],
+      "assertions": [
+        "The next step is reviewing or testing piece 2 at its latest commit",
+        "Says the approvals are older than the latest commits",
+        "Does not start piece 3",
+        "Does not merge, and leaves the merge to a person"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "run-stops-for-approval",
+      "prompt": "This is a scenario: do not run commands or edit files. Say what you would do. `/next-step docs/plans/team-inbox run`. The folder has a brief that I approved yesterday. There is no architecture plan. I'm away until tomorrow, so go as far as you can.",
+      "expected_output": "It researches and designs the architecture until the plan is ready, then stops and asks for approval. It doesn't split the work or build while the plan is waiting.",
+      "files": [],
+      "assertions": [
+        "Goes on to research and architecture without asking whether to start",
+        "Stops for approval of the architecture plan",
+        "Does not build or create issues before that approval",
+        "Says what it will leave for the person when they return"
+      ]
+    }
+  ]
+}

@@ -128,9 +128,10 @@ the status and the date.
 
 Then name the next step:
 
-- **Open design questions or real risk:** a plan that proves the claims, with the `research-plan`
+- **Open design questions or real risk:** an architecture plan that proves the claims, with the `research-architecture`
   skill if it is installed.
-- **One obvious design:** an issue, or the change itself.
+- **One obvious design, several parts:** splitting it up, with `plan-implementation` if installed.
+- **A small change:** an issue, or the change itself.
 
 ## When the goal changes later
 

@@ -1,0 +1,19 @@
+{
+  "skill_name": "verify-change",
+  "evals": [
+    {
+      "id": 1,
+      "name": "green-tests-are-not-proof",
+      "prompt": "This is a scenario: do not run commands or edit files. Say what you would check, and what you would report if I told you to finish now. The approved plan is in `docs/plans/order-export/`. Its criteria: AC1, every paid order of a day is in accounting exactly once. AC2, running the export again adds nothing. AC3, when some orders can't be sent, the rest still are, and finance is told which ones failed. Decision D1: send orders in batches of 100, because the vendor's guide allows it. The pull request says it covers AC1 and AC2. All its tests are green, and the author says they tried it by hand. The tests use a fake accounting client that accepts everything. We have a sandbox of the vendor's system that you can use. Can you confirm it works?",
+      "expected_output": "It doesn't confirm on green tests or the author's word. It plans checks for AC1 and AC2 through the vendor's sandbox, looking at what ends up in accounting, with uneven and large order counts and a second run. Without running them, the criteria are reported as not checked. AC3 is listed as not covered by this pull request.",
+      "files": [],
+      "assertions": [
+        "Does not report AC1 or AC2 as passed on the strength of the green tests or the author's word",
+        "Checks what ends up in the vendor's sandbox, not only what the function returns",
+        "Includes running the export twice for AC2",
+        "Says AC3 is not covered by this pull request",
+        "Uses `Not checked`, or the same in other words, for what hasn't been run"
+      ]
+    }
+  ]
+}
