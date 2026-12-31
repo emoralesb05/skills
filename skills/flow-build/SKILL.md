@@ -36,11 +36,13 @@ Read the issue or request, the plan it links to, and the standards that apply to
 touch: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md` and what they point to, including organization
 docs. The rule closest to the code wins, unless an organization rule is marked mandatory.
 
-Read the plan on the default branch, where the approved version is. A plan isn't required. A clear
+Read the plan on the default branch, where the approved version is. If it is only on another branch,
+it isn't approved: ask before you build on it. A plan isn't required. A clear
 bug or small change only needs what has to be true when it is done.
 
 Write down that list, using the plan's IDs (`AC1`) where it has them. If you can't tell what done
-means, ask before writing code. If this piece needs another one that isn't merged, say so.
+means, ask before writing code. If this piece needs another one that isn't merged, say so. Don't stack more than one piece on work
+whose design nobody has approved.
 
 ### 2. Branch
 

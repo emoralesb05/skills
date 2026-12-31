@@ -142,6 +142,8 @@ finding goes stale or gets reversed; say so plainly rather than protecting the b
    services, access, data, decisions by other people, and the parts that need each other. Each
    says whether it is confirmed, with the finding, or still open and what falls if it isn't true.
    The hardest criterion has evidence that it can be met within the constraints.
+   Where the design uses something metered or limited, it says who pays, what drives the meter, and
+   how much a normal day and a catch-up after an outage use. That matters most when a customer pays.
 8c. **The plan is about the system, not the schedule.** No pull requests, order of work, sizes,
    estimates, dates or staffing, unless the project's own template requires them. "Search needs the
    index" is a dependency and belongs here. "Build the index first, two days" doesn't.

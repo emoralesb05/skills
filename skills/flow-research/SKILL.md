@@ -101,6 +101,13 @@ Without a brief, take those three from the request. If the goal or who it is for
 could be read two ways that lead to different designs, ask in one message and stop until it is
 answered. A technology the person named is a preference unless they said it is required.
 
+**Keep it small enough to approve.** A plan is one set of decisions that a person can read and say yes
+to. If the README won't fit its cap, or new rounds mostly repair earlier ones, stop and tell the
+person. Propose splitting it, or approving the settled part and leaving the rest as open questions.
+
+**Name who approves it.** Take it from the brief. If nobody is named, ask before calling the plan ready.
+Approval is the merge to the default branch, so a plan kept on a long-lived branch is still a draft.
+
 If the evidence later says the goal is wrong or can't be met, stop and take that to the person.
 Never quietly plan for a smaller goal.
 

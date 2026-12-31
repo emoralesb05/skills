@@ -39,10 +39,14 @@ read → split → order → check coverage → write → (issues)
 
 Look for a plan in the folder the project uses, commonly `docs/plans/<name>/`. Read its goals,
 criteria (`AC1`, `AC2`), architecture and dependencies on the default branch, where the approved
-version is. If it isn't approved yet, say so and ask whether to go on with a draft.
+version is. A plan that is only on a branch isn't approved, however finished it looks. Say so, name who
+has to approve it, and ask whether to go on with a draft.
 
 Without a plan, use the brief, issue or conversation. Write down what must be true when the work is
 done and number it. If the design itself is still open, say which question has to be settled first.
+
+Look for open pull requests and other plans that change the same parts. If one disagrees with this plan,
+that is a decision for a person before the split, not a merge conflict to fix later.
 
 Then read the code the work touches and the project's rules: `AGENTS.md`, `CLAUDE.md`,
 `CONTRIBUTING.md` and what they point to, including how it ships and how it handles migrations.
@@ -55,6 +59,8 @@ A piece is one pull request that a reviewer can understand on its own.
 
 - Cut by outcome, not by layer: "refunds appear in the export", not "all the database work".
   Shared groundwork can be its own piece when several others need it.
+- When several pieces share a shape, such as five importers, build one first, take the shared part from
+  it, then do the rest. Starting them all at once means building them twice.
 - Keep a refactor apart from the behavior it prepares for.
 - For changed data or contracts, use separate pieces to add the new form, move everything to it,
   and remove the old one. Old and new have to work together in between.

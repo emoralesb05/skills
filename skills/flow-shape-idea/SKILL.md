@@ -43,7 +43,8 @@ A detailed request is already half a brief. Take from it, in the person's own wo
 
 Then read what the project already says. Start at `AGENTS.md`, `CLAUDE.md` and
 `CONTRIBUTING.md`, follow what they point to, including organization docs kept elsewhere, and
-look for an existing brief, plan or issue on the same idea. If there is one, continue it.
+look for an existing brief, plan, issue or open pull request on the same idea or the same part of the
+product. Continue it if it is the same, and name the conflict if it isn't.
 
 **Is a brief worth it?** A clear bug, a chore or a change with one obvious design doesn't need
 one. Say so, and suggest an issue instead.
@@ -91,6 +92,7 @@ Keep it to one page:
 # <Idea>: brief
 
 > **Status:** Draft | Draft: waiting on answers | Approved <date>
+> **Approved by:** <the person who can say yes, or "not named yet">
 
 ## Problem
 ## Who it is for
