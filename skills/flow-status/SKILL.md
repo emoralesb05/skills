@@ -1,12 +1,13 @@
 ---
-name: flow-next-step
-description: Find where a piece of work stands, from idea to shipped, and run the next stage of it. Reads the brief, plan, issues, pull requests and checks, so it works in a new conversation. Use when asked what's next, to continue or pick up work, or to take an idea all the way through.
-argument-hint: "[plan folder, issue or idea] [status | run]"
+name: flow-status
+description: Show where a piece of work stands, from idea to shipped, and what comes next. Reads the brief, plan, issues, pull requests and checks, so it works in a new conversation. `run` also does the next stages, until a person has to decide. Use when asked for the status of planned work, what's next, to continue or pick up work, or to take an idea all the way through.
+argument-hint: "[plan folder, issue or idea] [run]"
 ---
 
-# /flow-next-step
+# /flow-status
 
-Work out where things stand from what is written down, then do the next thing.
+Work out where things stand and what comes next, from what is written down. Do the next stages only when
+asked.
 
 ```
 idea → brief → architecture → implementation plan → build → review and test → close
@@ -15,9 +16,9 @@ idea → brief → architecture → implementation plan → build → review and
 ## Usage
 
 ```
-/flow-next-step                                 # say where it stands, then run the next stage
-/flow-next-step docs/plans/order-export status  # only say where it stands
-/flow-next-step docs/plans/order-export run     # keep going until a person has to decide
+/flow-status                                 # say where it stands and what is next
+/flow-status docs/plans/order-export         # the same, for one plan
+/flow-status docs/plans/order-export run     # do the next stages until a person has to decide
 ```
 
 If several pieces of work are open and none was named, list them and ask which.
@@ -32,7 +33,7 @@ row that applies:
 |---|---|---|
 | It isn't clear who it's for or what the goal is | Settle that | `flow-shape-idea` |
 | A brief or a proposed plan change is waiting | **Ask the person to approve it** | |
-| Something showed that the approved plan is wrong | Propose a change | `flow-update-plan` |
+| Something showed that the approved plan is wrong | Propose a change | `flow-feedback` |
 | An open pull request has no review or test at its latest commit | Review and test it | `flow-review-pr`, then `flow-test` |
 | An open pull request has problems the author can fix | Fix them | `flow-build` |
 | An open pull request passed both | **Ask the person to merge it** | |
@@ -40,7 +41,7 @@ row that applies:
 | The plan is ready but not approved | **Ask the person to approve it** | |
 | The plan is approved, and the work isn't split up | Split it | `flow-implementation-plan` |
 | A piece is ready to build | Build it | `flow-build` |
-| Every piece is merged | Test the whole plan, then close it | `flow-test`, then `flow-update-plan` |
+| Every piece is merged | Test the whole plan, then close it | `flow-test`, then `flow-feedback` |
 
 **Small work skips most of this.** A clear bug or a change with one obvious design starts at building,
 with the issue or request as its plan. If there is already a brief, skipping the architecture plan is
@@ -49,12 +50,18 @@ the person's choice: say why you think it isn't needed, and ask.
 If two sources disagree, such as a piece marked merged whose pull request is open, say so and go by
 the pull request.
 
+## Report it
+
+Say in two or three lines where it stands, what is next and why, and name the skill that does it. Then
+stop. Change nothing.
+
 ## Run it
 
-Say in two or three lines where it stands, what is next and why. Then use the skill in the table. If
-it isn't installed, do that stage yourself with the same result, and mention the skill once.
+Only with `run`, or when the person asked in words to continue or to take it all the way. Asking
+what's next is not that. If they asked to continue without saying how far, do one stage.
 
-With `run`, look again after each stage and carry on, including creating issues, branches and pull
+Use the skill in the table. If it isn't installed, do that stage yourself with the same result, and
+mention the skill once. With `run`, look again after each stage and carry on, including creating issues, branches and pull
 requests along the way. Stop when:
 
 - **a person has to approve** a brief, a plan, a change to either, or a merge. Nothing else you find

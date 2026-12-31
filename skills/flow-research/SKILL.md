@@ -271,7 +271,7 @@ While the work is built:
   `Approved at: <sha>`, the commit on the base branch where the approved plan landed. The gate then
   checks evidence as of that commit, because building is expected to change the code that was measured.
 - Building or reviewing can show that a decision was wrong. Change the plan first and get that
-  approved like the original, with the `flow-update-plan` skill if it is installed. Never edit it to match code that is already written. A new approval
+  approved like the original, with the `flow-feedback` skill if it is installed. Never edit it to match code that is already written. A new approval
   moves `Approved at:` forward.
 - When everything has shipped, set `🚢 Shipped` and fill in `## Outcome`.
 

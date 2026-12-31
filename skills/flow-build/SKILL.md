@@ -63,7 +63,7 @@ approved version reached the default branch.
 |---|---|
 | **The code is wrong** | Fix the code |
 | **The plan is silent** | Pick the simplest option that fits the architecture. Record it under *Choices the plan left open* in the implementation plan, or in the pull request |
-| **The plan is wrong** | Stop that part. Report what you found, the evidence and what it affects. The person decides, with the `flow-update-plan` skill if it is installed |
+| **The plan is wrong** | Stop that part. Report what you found, the evidence and what it affects. The person decides, with the `flow-feedback` skill if it is installed |
 
 If a silent choice is hard to undo, or others will copy it, treat it as the plan being wrong. Carry
 on with anything the open question doesn't touch.

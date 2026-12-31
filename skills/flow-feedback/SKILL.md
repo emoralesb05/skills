@@ -1,12 +1,12 @@
 ---
-name: flow-update-plan
-description: Change an approved brief, architecture plan or standard when building, reviewing or testing shows it is wrong, or close a plan once it has shipped. Lists everything the change affects, proposes it with evidence, and waits for a person's approval before editing. Use when a test, a vendor or the code contradicts an approved decision, when someone asks to update the plan to match what was built, when a requirement changes, or when the work is finished.
+name: flow-feedback
+description: Bring what was learned while building, reviewing or testing back to the approved brief, architecture plan or standard. Works out whether the code or the plan is wrong, changes the plan only when it is, and closes it once the work has shipped. Lists everything the change affects, proposes it with evidence, and waits for a person's approval before editing. Use when a test, a vendor or the code contradicts an approved decision, when someone asks to update the plan to match what was built, when a requirement changes, or when the work is finished. Not for fixing review comments on code.
 argument-hint: "[plan folder] [what changed, or close]"
 ---
 
-# /flow-update-plan
+# /flow-feedback
 
-Keep the plan true without letting it drift. An approved plan is what the work is checked against, so
+Take what the work taught you back to the plan, without letting the plan drift. An approved plan is what the work is checked against, so
 it changes only on purpose, with evidence, and with a person's yes.
 
 ```
@@ -16,9 +16,9 @@ is the plan really wrong? → what does it affect? → propose → approval → 
 ## Usage
 
 ```
-/flow-update-plan docs/plans/order-export the vendor rejects batches over 100
-/flow-update-plan docs/plans/order-export finance now needs refunds too
-/flow-update-plan docs/plans/order-export close
+/flow-feedback docs/plans/order-export the vendor rejects batches over 100
+/flow-feedback docs/plans/order-export finance now needs refunds too
+/flow-feedback docs/plans/order-export close
 ```
 
 ## Changing it

@@ -29,7 +29,7 @@ read → split → order → check coverage → write → (issues)
 ## Ground rules
 
 - **The design is an input.** Don't change it here. If the split shows that it can't work, stop and
-  report what is wrong and what it affects. The `flow-update-plan` skill handles that if it is installed.
+  report what is wrong and what it affects. The `flow-feedback` skill handles that if it is installed.
 - **Every piece leaves the product working.** Someone could merge it and stop there.
 - **No dates, sizes or owners** unless the person asks. Then add them here, as S, M or L for size.
 

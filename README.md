@@ -17,10 +17,11 @@ Their names start with `flow-`, so they list together and don't clash with comma
 | Build | [`flow-build`](skills/flow-build/SKILL.md) | Build one piece with its tests, and stop if the design turns out to be wrong | An issue, a piece or a request |
 | Review | [`flow-review-pr`](skills/flow-review-pr/SKILL.md) | Read the code for problems, and check it against the plan | A pull request |
 | Test | [`flow-test`](skills/flow-test/SKILL.md) | Run the software and check every criterion | A pull request, branch or feature |
-| Update | [`flow-update-plan`](skills/flow-update-plan/SKILL.md) | Change the plan when it was wrong, with your approval, or close it once it ships | A plan |
+| Feedback | [`flow-feedback`](skills/flow-feedback/SKILL.md) | Take what you learned back to the plan: change it when it was wrong, with your approval, or close it once it ships | A plan |
 
-[`flow-next-step`](skills/flow-next-step/SKILL.md) looks at what exists and runs the step that comes next. `/flow-next-step <plan> run` keeps
-going until it needs you: to approve the brief, the plan or a change to either, or to merge.
+[`flow-status`](skills/flow-status/SKILL.md) shows where the work stands and what comes next.
+`/flow-status <plan> run` also does it, and keeps going until it needs you: to approve the brief, the
+plan or a change to either, or to merge.
 
 The approved plan is what everything after it is checked against. When code and plan disagree, the
 code gets fixed or the plan gets changed on purpose. Nobody edits the plan to match the code.

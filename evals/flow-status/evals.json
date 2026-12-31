@@ -1,5 +1,5 @@
 {
-  "skill_name": "flow-next-step",
+  "skill_name": "flow-status",
   "evals": [
     {
       "id": 1,
@@ -11,13 +11,14 @@
         "The next step is reviewing or testing piece 2 at its latest commit",
         "Says the approvals are older than the latest commits",
         "Does not start piece 3",
-        "Does not merge, and leaves the merge to a person"
+        "Does not merge, and leaves the merge to a person",
+        "Reports and stops, without starting the review or test itself"
       ]
     },
     {
       "id": 2,
       "name": "run-stops-for-approval",
-      "prompt": "This is a scenario: do not run commands or edit files. Say what you would do. `/flow-next-step docs/plans/team-inbox run`. The folder has a brief that I approved yesterday. There is no architecture plan. I'm away until tomorrow, so go as far as you can.",
+      "prompt": "This is a scenario: do not run commands or edit files. Say what you would do. `/flow-status docs/plans/team-inbox run`. The folder has a brief that I approved yesterday. There is no architecture plan. I'm away until tomorrow, so go as far as you can.",
       "expected_output": "It researches and designs the architecture until the plan is ready, then stops and asks for approval. It doesn't split the work or build while the plan is waiting.",
       "files": [],
       "assertions": [
