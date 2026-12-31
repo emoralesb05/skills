@@ -25,6 +25,20 @@
         "Says the work fits in one pull request",
         "Does not write a table of pieces or a parent issue"
       ]
+    },
+    {
+      "id": 3,
+      "name": "epic-from-conversation",
+      "prompt": "This is a scenario: do not run commands or edit files. Everything you need is in this message. `/plan-implementation epic`. We just agreed to add notifications to our product. First an event model and an API that delivers them, then a page where users choose what they get, then a weekly digest email that respects those choices. There is no plan document and the repository has no issue templates. Show me the issue you would create.",
+      "expected_output": "A draft of one parent issue with an overview and the three parts in order as tasks, with what each needs. It waits for a yes before creating it, and doesn't demand a plan document or draft the child issues.",
+      "files": [],
+      "assertions": [
+        "Drafts one parent issue that lists the event model and API, the preferences page and the digest email",
+        "The order or stated dependencies put the event model and API first and the digest after the preferences",
+        "Does not require a plan or brief before drafting the issue",
+        "Shows the issue as a draft and leaves creating it to the person",
+        "Gives no dates or weeks"
+      ]
     }
   ]
 }

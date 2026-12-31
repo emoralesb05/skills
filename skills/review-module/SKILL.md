@@ -1,6 +1,6 @@
 ---
 name: review-module
-description: Review existing code in one folder or module for security, performance and quality problems, against the project's own standards. Use to check the health of code that is already there. Not for a pull request.
+description: Review existing code in one folder or module for security, performance and quality problems, against the project's own standards. Use to scan code that is already there for things to optimize or rules it breaks. Not for a pull request.
 compatibility: Requires shell/file access to the target repo and any referenced skills directories.
 argument-hint: "<module-path>"
 ---
@@ -131,6 +131,12 @@ For each file, check optimization opportunities using the loaded checklists and 
 1. **Immediate** (Performance/Security): <prioritized list>
 2. **Short-term** (Quality): <next steps>
 3. **Long-term** (Suggestions): <nice-to-haves>
+
+## Statistics
+
+| Category detected in the module | Count |
+|---|---|
+| <such as queries, components, access checks> | X |
 ```
 
 ### 6. Next steps

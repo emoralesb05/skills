@@ -1,6 +1,6 @@
 ---
 name: write-issue
-description: Write one GitHub issue from the conversation, for a bug, feature or improvement, in the project's own template. Shows a draft before creating it. Use when something discussed needs to be tracked. Not for splitting a feature or plan into several issues.
+description: Write one GitHub issue from the conversation, for a bug, feature or improvement, in the project's own template. Shows a draft before creating it. Use when something discussed needs to be tracked. Not for an epic or a set of dependent issues.
 compatibility: Requires authenticated gh CLI access to the target GitHub repo.
 ---
 
@@ -51,7 +51,8 @@ Not every issue needs deep structure. Match the weight to the complexity:
 Read `./assets/issue-templates.md` and select the template based on issue type and weight.
 
 **One issue only.** If the work needs several that depend on each other, say so and suggest splitting
-it first, with the `plan-implementation` skill if it is installed.
+it first, with the `plan-implementation` skill if it is installed. Without that skill, offer to write
+a parent issue and one issue per phase, each naming what it depends on and what it blocks.
 
 If the issue builds part of a plan, link the plan and name the criteria it covers (`AC1`).
 

@@ -1,6 +1,6 @@
 ---
 name: write-commit
-description: Write a commit message in the project's own convention, or as a conventional commit when it has none. Use when committing, or when a pull request title needs the same format.
+description: Write a commit message in the project's own convention, or as a conventional commit when it has none. Use when committing, when a pull request title needs the same format, or when checking commit history against the convention.
 ---
 
 # /write-commit
