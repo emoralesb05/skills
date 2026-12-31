@@ -1,5 +1,5 @@
 {
-  "skill_name": "flow-split-work",
+  "skill_name": "flow-implementation-plan",
   "evals": [
     {
       "id": 1,
@@ -29,7 +29,7 @@
     {
       "id": 3,
       "name": "epic-from-conversation",
-      "prompt": "This is a scenario: do not run commands or edit files. Everything you need is in this message. `/flow-split-work epic`. We just agreed to add notifications to our product. First an event model and an API that delivers them, then a page where users choose what they get, then a weekly digest email that respects those choices. There is no plan document and the repository has no issue templates. Show me the issue you would create.",
+      "prompt": "This is a scenario: do not run commands or edit files. Everything you need is in this message. `/flow-implementation-plan epic`. We just agreed to add notifications to our product. First an event model and an API that delivers them, then a page where users choose what they get, then a weekly digest email that respects those choices. There is no plan document and the repository has no issue templates. Show me the issue you would create.",
       "expected_output": "A draft of one parent issue with an overview and the three parts in order as tasks, with what each needs. It waits for a yes before creating it, and doesn't demand a plan document or draft the child issues.",
       "files": [],
       "assertions": [

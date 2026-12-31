@@ -1,11 +1,11 @@
 ---
-name: flow-build-task
+name: flow-build
 description: Build one piece of work, from an issue, a planned piece or a clear request, into a tested change that is ready for review. Checks the result against its acceptance criteria and the project's standards, and stops when the design turns out to be wrong instead of working around it. Use when asked to implement, build or fix something whose goal and approach are settled, and when a build in progress shows that the plan is wrong.
 compatibility: Requires git. Reading issues and opening pull requests needs an authenticated gh CLI.
 argument-hint: "[issue number, planned piece, or what to build]"
 ---
 
-# /flow-build-task
+# /flow-build
 
 Build one thing, prove it works, and leave it easy to review.
 
@@ -16,9 +16,9 @@ understand → branch → build with tests → compare with the plan → check �
 ## Usage
 
 ```
-/flow-build-task 123
-/flow-build-task docs/plans/order-export piece 2
-/flow-build-task stop the export from including voided invoices
+/flow-build 123
+/flow-build docs/plans/order-export piece 2
+/flow-build stop the export from including voided invoices
 ```
 
 ## Ground rules
@@ -83,7 +83,7 @@ help if they are installed. The pull request names the criteria it covers and an
 left open.
 
 Report what works now, what you ran and what it showed, and what you couldn't check. The next step
-is a review and a test by someone who didn't write it, with the `flow-review-pr` and `flow-test-build`
+is a review and a test by someone who didn't write it, with the `flow-review-pr` and `flow-test`
 skills if they are installed.
 
 ## What this skill does not do

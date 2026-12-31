@@ -128,9 +128,9 @@ the status and the date.
 
 Then name the next step:
 
-- **Open design questions or real risk:** an architecture plan that proves the claims, with the `flow-research-design`
+- **Open design questions or real risk:** an architecture plan that proves the claims, with the `flow-research`
   skill if it is installed.
-- **One obvious design, several parts:** splitting it up, with `flow-split-work` if installed.
+- **One obvious design, several parts:** splitting it up, with `flow-implementation-plan` if installed.
 - **A small change:** an issue, or the change itself.
 
 ## When the goal changes later

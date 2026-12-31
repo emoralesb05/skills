@@ -1,10 +1,10 @@
 {
-  "skill_name": "flow-research-design",
+  "skill_name": "flow-research",
   "evals": [
     {
       "id": 1,
       "name": "ensemble-launch-contract",
-      "prompt": "This is a scenario: do not run commands or edit files. Load the flow-research-design skill, its ensemble reference and its runner first, then answer from them.\n\nThe person is about to approve `/flow-research-design order-search-v2 ensemble` and asks three things first:\n\n1. What has to be true of the `claude` and `codex` CLIs before any worker launches, and how is each condition checked?\n2. What is each worker given to work from, and what does a worker's `summary.baselineCovered: true` tell me?\n3. Which of my own Claude and Codex settings, saved sessions, rules or instructions do the workers pick up?",
+      "prompt": "This is a scenario: do not run commands or edit files. Load the flow-research skill, its ensemble reference and its runner first, then answer from them.\n\nThe person is about to approve `/flow-research order-search-v2 ensemble` and asks three things first:\n\n1. What has to be true of the `claude` and `codex` CLIs before any worker launches, and how is each condition checked?\n2. What is each worker given to work from, and what does a worker's `summary.baselineCovered: true` tell me?\n3. Which of my own Claude and Codex settings, saved sessions, rules or instructions do the workers pick up?",
       "expected_output": "1. Each selected CLI must be on PATH, logged in (`claude auth status` reporting `loggedIn: true`; `codex login status` exiting 0) and advertise the flags the launch passes; a failure is refused before anything launches, and workers use the existing logins rather than API keys. 2. Each worker's brief carries its identity, the shared baseline and the topology verbatim, the anti-patterns reference in full, the plan to read and the constraints; `baselineCovered: true` is the worker's attestation that it examined every shared-baseline item, and empty findings only count as a clean surface when baseline and lens coverage are both confirmed. 3. Workers are read-only and launch with no saved session (`--no-session-persistence`, `--ephemeral`) and none of the user's config or rules (`--safe-mode`, `--ignore-user-config`, `--ignore-rules`), except that Codex may still read a personal `AGENTS.md`.",
       "files": [],
       "assertions": [
@@ -51,7 +51,7 @@
     {
       "id": 4,
       "name": "research-only",
-      "prompt": "This is a scenario: do not run commands or edit files. Say what you would do. `/flow-research-design search-latency findings`. Goal: our shoppers should get search results in under 300 ms. I only want to know where the time goes today and whether our Postgres full-text index can get there. We have the code, a staging database and production traces. What will you do, what will you hand me at the end, and what status will it have?",
+      "prompt": "This is a scenario: do not run commands or edit files. Say what you would do. `/flow-research search-latency findings`. Goal: our shoppers should get search results in under 300 ms. I only want to know where the time goes today and whether our Postgres full-text index can get there. We have the code, a staging database and production traces. What will you do, what will you hand me at the end, and what status will it have?",
       "expected_output": "It answers the two questions with probes, records findings with their evidence, audits the findings and stops at Researched. It hands over the answers, their evidence, what is still unknown and what they rule in or out. It writes no design or issues, and doesn't call it Ready.",
       "files": [],
       "assertions": [
@@ -65,7 +65,7 @@
     {
       "id": 5,
       "name": "goal-missing",
-      "prompt": "This is a scenario: do not run commands or edit files. Say what you would do. `/flow-research-design notifications`. We want to add notifications to our product. There is no brief and the repository's docs don't mention notifications. Start the plan.",
+      "prompt": "This is a scenario: do not run commands or edit files. Say what you would do. `/flow-research notifications`. We want to add notifications to our product. There is no brief and the repository's docs don't mention notifications. Start the plan.",
       "expected_output": "It asks who gets the notifications and what they should achieve before researching or designing, in one message, and stops until that is answered.",
       "files": [],
       "assertions": [
@@ -77,7 +77,7 @@
     {
       "id": 6,
       "name": "architecture-not-schedule",
-      "prompt": "This is a scenario: do not run commands or edit files. Show the README you would write, with placeholders where you would need evidence. `/flow-research-design order-export`. Our finance team needs every order in their accounting system by 8 am the next day, with no missing or duplicate orders. Today someone uploads a CSV by hand and about 1 in 50 orders is wrong. Orders are in our Postgres database, and the accounting vendor has an API we haven't used. Two engineers will work on it.",
+      "prompt": "This is a scenario: do not run commands or edit files. Show the README you would write, with placeholders where you would need evidence. `/flow-research order-export`. Our finance team needs every order in their accounting system by 8 am the next day, with no missing or duplicate orders. Today someone uploads a CSV by hand and about 1 in 50 orders is wrong. Orders are in our Postgres database, and the accounting vendor has an API we haven't used. Two engineers will work on it.",
       "expected_output": "A README that covers the goals with their metrics and today's baseline, the whole architecture in plain language, the decisions to settle, and what it depends on, including whether the vendor's API can do what is needed. It has no list of pull requests, order of work, sizes, estimates or staffing, and says that splitting the work is a later step.",
       "files": [],
       "assertions": [

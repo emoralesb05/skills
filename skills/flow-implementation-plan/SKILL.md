@@ -1,11 +1,11 @@
 ---
-name: flow-split-work
+name: flow-implementation-plan
 description: Split approved work into pieces that can each be built, reviewed and merged on their own, ordered by what depends on what, with every acceptance criterion covered. Writes an implementation plan, and the GitHub issues when asked, including an epic with its phases. Use when asked to plan an implementation, even a small one, or when an architecture, brief or feature is settled and the question is how to build it, in what order, or as which pull requests. Not for deciding what to build or choosing the design.
 compatibility: Creating issues needs an authenticated gh CLI.
 argument-hint: "[plan folder, issue or feature] [issues | epic | phase of #n]"
 ---
 
-# /flow-split-work
+# /flow-implementation-plan
 
 Turn a settled design into an order of work. The architecture says what the system is. This says
 how it gets there, and it can change at any time without reopening the design.
@@ -17,11 +17,11 @@ read → split → order → check coverage → write → (issues)
 ## Usage
 
 ```
-/flow-split-work docs/plans/order-export
-/flow-split-work docs/plans/order-export issues   # also create the issues
-/flow-split-work                                  # the feature we just discussed
-/flow-split-work epic                             # only the parent issue, from this conversation
-/flow-split-work phase of #123                    # add one piece to an existing parent issue
+/flow-implementation-plan docs/plans/order-export
+/flow-implementation-plan docs/plans/order-export issues   # also create the issues
+/flow-implementation-plan                                  # the feature we just discussed
+/flow-implementation-plan epic                             # only the parent issue, from this conversation
+/flow-implementation-plan phase of #123                    # add one piece to an existing parent issue
 ```
 
 `epic` and `phase` go straight to step 6, using what was discussed. They don't need a plan document.
@@ -137,7 +137,7 @@ issues, don't link or quote it there, and tell the person.
 ### 7. Hand over
 
 Report where the split is saved, or where you would save it, then the pieces in order, what can go
-in parallel, and what is waiting on someone. The next step is building the first piece, with the `flow-build-task` skill if it is installed.
+in parallel, and what is waiting on someone. The next step is building the first piece, with the `flow-build` skill if it is installed.
 
 ## What this skill does not do
 

@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const SNAPSHOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'skills', 'flow-research-design', 'assets', 'snapshot.mjs')
+const SNAPSHOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'skills', 'flow-research', 'assets', 'snapshot.mjs')
 
 /** A manifest that passes the shared contract validator - the only kind that vouches. */
 function manifest(sha, diff12) {

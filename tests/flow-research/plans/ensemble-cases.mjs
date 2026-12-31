@@ -2,7 +2,7 @@
 // Behavioural tests for the deterministic ensemble helpers. These cases cover runner
 // mechanics without invoking a model or requiring the Claude/Codex CLIs.
 //
-// Run: node tests/flow-research-design/plans/ensemble-cases.mjs
+// Run: node tests/flow-research/plans/ensemble-cases.mjs
 
 import { execFileSync } from 'node:child_process'
 import { chmodSync, existsSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
@@ -18,12 +18,12 @@ import {
   lensCoverage,
   normalizeClaudeEnvelope,
   planReadInstruction,
-} from '../../../skills/flow-research-design/assets/ensemble-helpers.mjs'
-import { validateDoc } from '../../../skills/flow-research-design/assets/contracts.mjs'
+} from '../../../skills/flow-research/assets/ensemble-helpers.mjs'
+import { validateDoc } from '../../../skills/flow-research/assets/contracts.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const RUNNER = join(here, '..', '..', '..', 'skills', 'flow-research-design', 'assets', 'ensemble.mjs')
-const reference = (name) => readFileSync(join(here, '..', '..', '..', 'skills', 'flow-research-design', 'references', name), 'utf8')
+const RUNNER = join(here, '..', '..', '..', 'skills', 'flow-research', 'assets', 'ensemble.mjs')
+const reference = (name) => readFileSync(join(here, '..', '..', '..', 'skills', 'flow-research', 'references', name), 'utf8')
 
 // Stand-ins for the two worker CLIs. Each answers the preflight (help text, login) and,
 // launched as a worker, returns a valid report for the identity in its brief. FIXTURE_*

@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "flow-research-design solo snapshot record",
+  "title": "flow-research solo snapshot record",
   "description": "Published by assets/snapshot.mjs when an audit runs against a dirty plan. It vouches for a `<sha>+<diffHash12>` finding stamp without requiring an ensemble run. Codex-strict: additionalProperties:false and every key required except changedFiles, which older records lack. Cross-field invariants are in assets/contracts.mjs.",
   "type": "object",
   "additionalProperties": false,

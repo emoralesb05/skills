@@ -235,4 +235,4 @@ tell the user what keeps recurring. The change probably needs splitting or a dif
 - Merge, or approve on its own
 - Comment on what formatters and linters already check
 - Fix code, unless the user asks after the review
-- Run the feature against its acceptance criteria. That is the `flow-test-build` skill's job
+- Run the feature against its acceptance criteria. That is the `flow-test` skill's job

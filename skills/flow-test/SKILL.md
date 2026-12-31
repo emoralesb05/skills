@@ -1,11 +1,11 @@
 ---
-name: flow-test-build
+name: flow-test
 description: Test whether working software does what was asked, by running each acceptance criterion against it and recording what happened. Works on a pull request, a branch or a finished feature, with criteria from a plan, an issue or the request. Use when asked to test, verify or accept a change, or to check a build against its plan. Not for reading the code for bugs, which is a code review.
 compatibility: Needs to be able to run the project, or reach a test environment.
 argument-hint: "[pull request, branch, plan folder or feature]"
 ---
 
-# /flow-test-build
+# /flow-test
 
 Find out whether it works by using it. A review reads the code. This runs it.
 
@@ -16,9 +16,9 @@ list the criteria → plan each check → run → judge → report
 ## Usage
 
 ```
-/flow-test-build 123                      # a pull request, against its issue and plan
-/flow-test-build docs/plans/order-export  # everything built so far, against the whole plan
-/flow-test-build the new export button    # against what you asked for
+/flow-test 123                      # a pull request, against its issue and plan
+/flow-test docs/plans/order-export  # everything built so far, against the whole plan
+/flow-test the new export button    # against what you asked for
 ```
 
 ## Ground rules

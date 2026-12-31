@@ -5,12 +5,12 @@
 //
 // Add a fixture whenever a bad document gets past the contract. That is how it stays honest.
 //
-// Run: node tests/flow-research-design/validate.mjs
+// Run: node tests/flow-research/validate.mjs
 
 import { readFileSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { validateDoc, kindOf } from '../../skills/flow-research-design/assets/contracts.mjs'
+import { validateDoc, kindOf } from '../../skills/flow-research/assets/contracts.mjs'
 import { RUN_CASES } from './run-cases.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))

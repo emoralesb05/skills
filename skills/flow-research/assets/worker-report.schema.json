@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "flow-research-design ensemble worker report",
+  "title": "flow-research ensemble worker report",
   "description": "Output contract for one ensemble research worker. Codex-strict: every object sets additionalProperties:false and lists every property key in required.",
   "type": "object",
   "additionalProperties": false,

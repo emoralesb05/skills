@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Mechanical half of the flow-research-design gate.
+// Mechanical half of the flow-research gate.
 //
 // Seven of the rubric's boxes are arithmetic, not opinion. This checks those and prints
 // the numbers. The graded boxes are listed by id but never guessed at - so a Ready stamp

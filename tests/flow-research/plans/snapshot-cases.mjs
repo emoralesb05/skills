@@ -6,7 +6,7 @@
 // from the wrong root, and a byte-shape mismatch against the documented algorithm) were
 // invisible to it for exactly that reason.
 //
-// Run: node tests/flow-research-design/plans/snapshot-cases.mjs
+// Run: node tests/flow-research/plans/snapshot-cases.mjs
 
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, chmodSync, existsSync, readdirSync, readFileSync } from 'node:fs'
@@ -15,7 +15,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const SNAP = join(here, '..', '..', '..', 'skills', 'flow-research-design', 'assets', 'snapshot.mjs')
+const SNAP = join(here, '..', '..', '..', 'skills', 'flow-research', 'assets', 'snapshot.mjs')
 
 function repo() {
   const root = mkdtempSync(join(tmpdir(), 'snap-cases-'))

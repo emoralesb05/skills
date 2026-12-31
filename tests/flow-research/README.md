@@ -2,14 +2,14 @@
 
 Representative valid documents, plus deliberately invalid ones that must be rejected.
 Filenames pick the schema: `worker-*` →
-[`worker-report.schema.json`](../../skills/flow-research-design/assets/worker-report.schema.json), `run-*` →
-[`run-manifest.schema.json`](../../skills/flow-research-design/assets/run-manifest.schema.json).
+[`worker-report.schema.json`](../../skills/flow-research/assets/worker-report.schema.json), `run-*` →
+[`run-manifest.schema.json`](../../skills/flow-research/assets/run-manifest.schema.json).
 
 ```bash
-node tests/flow-research-design/validate.mjs
-node tests/flow-research-design/plans/snapshot-cases.mjs
-node tests/flow-research-design/plans/gate-cases.mjs
-node tests/flow-research-design/plans/ensemble-cases.mjs
+node tests/flow-research/validate.mjs
+node tests/flow-research/plans/snapshot-cases.mjs
+node tests/flow-research/plans/gate-cases.mjs
+node tests/flow-research/plans/ensemble-cases.mjs
 ```
 
 Zero dependencies — `validate.mjs` implements the draft-07 subset the schema uses

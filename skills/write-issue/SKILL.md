@@ -51,7 +51,7 @@ Not every issue needs deep structure. Match the weight to the complexity:
 Read `./assets/issue-templates.md` and select the template based on issue type and weight.
 
 **One issue only.** If the work needs several that depend on each other, say so and suggest splitting
-it first, with the `flow-split-work` skill if it is installed. Without that skill, offer to write
+it first, with the `flow-implementation-plan` skill if it is installed. Without that skill, offer to write
 a parent issue and one issue per phase, each naming what it depends on and what it blocks.
 
 If the issue builds part of a plan, link the plan and name the criteria it covers (`AC1`).

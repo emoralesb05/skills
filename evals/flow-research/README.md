@@ -1,9 +1,9 @@
-# /flow-research-design evals
+# /flow-research evals
 
 Test cases for the skill in the [Agent Skills eval format](https://agentskills.io/skill-creation/evaluating-skills): `evals.json` holds each prompt, its expected output, and its assertions.
 
 ```
-evals/flow-research-design/
+evals/flow-research/
 ├── evals.json     # the test cases
 └── checks.json    # a regex, with drafts it must pass and fail, for each assertion code can check
 ```
@@ -12,15 +12,15 @@ evals/flow-research-design/
 
 ```bash
 # The working tree against the skill on origin/main, every eval, three runs each
-node evals/run.mjs flow-research-design -- -j 4
+node evals/run.mjs flow-research -- -j 4
 
 # One eval, one run, the working tree only, while iterating
-node evals/run.mjs flow-research-design --eval ensemble-launch-contract --runs 1 --only with_skill
+node evals/run.mjs flow-research --eval ensemble-launch-contract --runs 1 --only with_skill
 ```
 
 [`run.mjs`](../run.mjs) documents the options. Every run is a scenario: the agent reads the skill and says what it would do, with no shell, so no worker launches and no plan is touched. Runs use your Claude Code login and count against your usage, about $0.30 each; `-- --max-cost-usd <n>` caps an invocation.
 
-These cases cover what the orchestrating agent understands and does. The runner's own mechanics (the brief, the launch flags, the preflight) are covered without a model by the [fixture suites](../../tests/flow-research-design/README.md).
+These cases cover what the orchestrating agent understands and does. The runner's own mechanics (the brief, the launch flags, the preflight) are covered without a model by the [fixture suites](../../tests/flow-research/README.md).
 
 ## Cases
 

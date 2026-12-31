@@ -33,14 +33,14 @@ row that applies:
 | It isn't clear who it's for or what the goal is | Settle that | `flow-shape-idea` |
 | A brief or a proposed plan change is waiting | **Ask the person to approve it** | |
 | Something showed that the approved plan is wrong | Propose a change | `flow-update-plan` |
-| An open pull request has no review or test at its latest commit | Review and test it | `flow-review-pr`, then `flow-test-build` |
-| An open pull request has problems the author can fix | Fix them | `flow-build-task` |
+| An open pull request has no review or test at its latest commit | Review and test it | `flow-review-pr`, then `flow-test` |
+| An open pull request has problems the author can fix | Fix them | `flow-build` |
 | An open pull request passed both | **Ask the person to merge it** | |
-| The design has open questions or real risk, and no plan is ready | Research and design it, without splitting it into pull requests | `flow-research-design` |
+| The design has open questions or real risk, and no plan is ready | Research and design it, without splitting it into pull requests | `flow-research` |
 | The plan is ready but not approved | **Ask the person to approve it** | |
-| The plan is approved, and the work isn't split up | Split it | `flow-split-work` |
-| A piece is ready to build | Build it | `flow-build-task` |
-| Every piece is merged | Test the whole plan, then close it | `flow-test-build`, then `flow-update-plan` |
+| The plan is approved, and the work isn't split up | Split it | `flow-implementation-plan` |
+| A piece is ready to build | Build it | `flow-build` |
+| Every piece is merged | Test the whole plan, then close it | `flow-test`, then `flow-update-plan` |
 
 **Small work skips most of this.** A clear bug or a change with one obvious design starts at building,
 with the issue or request as its plan. If there is already a brief, skipping the architecture plan is

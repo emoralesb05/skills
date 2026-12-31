@@ -12,11 +12,11 @@ Their names start with `flow-`, so they list together and don't clash with comma
 | Step | Skill | What it does | What you need |
 |---|---|---|---|
 | Shape | [`flow-shape-idea`](skills/flow-shape-idea/SKILL.md) | Settle the goal, who it is for and what is out of scope, on one page | An idea |
-| Research | [`flow-research-design`](skills/flow-research-design/SKILL.md) | Find out what holds up, and design the whole system: goals, metrics, architecture, dependencies and feasibility | A brief, or the goal in your own words |
-| Plan | [`flow-split-work`](skills/flow-split-work/SKILL.md) | Split the design into pieces and order them. Pull requests start here, not earlier | An approved design, or a clear feature |
-| Build | [`flow-build-task`](skills/flow-build-task/SKILL.md) | Build one piece with its tests, and stop if the design turns out to be wrong | An issue, a piece or a request |
+| Research | [`flow-research`](skills/flow-research/SKILL.md) | Probe, prototype and validate until the answers hold up, and design the whole system: goals, metrics, architecture, dependencies and feasibility | A brief, or the goal in your own words |
+| Plan | [`flow-implementation-plan`](skills/flow-implementation-plan/SKILL.md) | Split the design into pieces and order them. Pull requests start here, not earlier | An approved design, or a clear feature |
+| Build | [`flow-build`](skills/flow-build/SKILL.md) | Build one piece with its tests, and stop if the design turns out to be wrong | An issue, a piece or a request |
 | Review | [`flow-review-pr`](skills/flow-review-pr/SKILL.md) | Read the code for problems, and check it against the plan | A pull request |
-| Test | [`flow-test-build`](skills/flow-test-build/SKILL.md) | Run the software and check every criterion | A pull request, branch or feature |
+| Test | [`flow-test`](skills/flow-test/SKILL.md) | Run the software and check every criterion | A pull request, branch or feature |
 | Update | [`flow-update-plan`](skills/flow-update-plan/SKILL.md) | Change the plan when it was wrong, with your approval, or close it once it ships | A plan |
 
 [`flow-next-step`](skills/flow-next-step/SKILL.md) looks at what exists and runs the step that comes next. `/flow-next-step <plan> run` keeps
@@ -25,8 +25,8 @@ going until it needs you: to approve the brief, the plan or a change to either, 
 The approved plan is what everything after it is checked against. When code and plan disagree, the
 code gets fixed or the plan gets changed on purpose. Nobody edits the plan to match the code.
 
-You don't have to start at the top. For research alone, use `/flow-research-design <topic> findings`.
-For a small fix, start at `flow-build-task`. Without a plan, each skill works from the issue or
+You don't have to start at the top. For research alone, use `/flow-research <topic> findings`.
+For a small fix, start at `flow-build`. Without a plan, each skill works from the issue or
 what you tell it.
 
 ## Around the process
@@ -86,5 +86,5 @@ outside its own folder. Evals and tests stay in this repository:
 
 ```bash
 node evals/run.mjs flow-review-pr --only with_skill                 # evals, on your Claude Code login
-for t in tests/flow-research-design/{validate,plans/*-cases}.mjs; do node "$t"; done   # script tests, no model
+for t in tests/flow-research/{validate,plans/*-cases}.mjs; do node "$t"; done   # script tests, no model
 ```

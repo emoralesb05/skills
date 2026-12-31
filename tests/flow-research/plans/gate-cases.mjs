@@ -7,7 +7,7 @@
 // nothing, a migration that laundered dead links, a staleness rule that failed on
 // unrelated churn. None of those were reachable from a JSON fixture.
 //
-// Run: node tests/flow-research-design/plans/gate-cases.mjs
+// Run: node tests/flow-research/plans/gate-cases.mjs
 
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, rmSync } from 'node:fs'
@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url'
 import { build } from './build.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const GATE = join(here, '..', '..', '..', 'skills', 'flow-research-design', 'assets', 'gate.mjs')
+const GATE = join(here, '..', '..', '..', 'skills', 'flow-research', 'assets', 'gate.mjs')
 
 // Expected: box id -> true (must pass) | false (must fail). Unlisted boxes are ignored.
 const CASES = [

@@ -1,6 +1,6 @@
 ---
-name: flow-research-design
-description: Research an idea or question until the answers hold up, and design the whole system around them. Produces a plan covering goals, metrics, architecture, dependencies and feasibility, with each decision settled by evidence, and audits it until it is ready to build from. Use to research whether and how something can work, before recommending an approach or answering whether a proposed one will do, or to write or advance an architecture plan, design doc or RFC. `findings` stops at the answers, without a design; `audit` only checks an existing plan; `ensemble` audits with parallel Claude and Codex workers. Not for splitting work into pull requests.
+name: flow-research
+description: Research, probe, prototype and validate an idea or question until the answers hold up, and design the whole system around them. Starts from a brief when there is one. Produces a plan covering goals, metrics, architecture, dependencies and feasibility, with each decision settled by evidence, and audits it until it is ready to build from. Use to research whether and how something can work, before recommending an approach or answering whether a proposed one will do, or to write or advance an architecture plan, design doc or RFC. `findings` stops at the answers, without a design; `audit` only checks an existing plan; `ensemble` audits with parallel Claude and Codex workers. Not for splitting work into pull requests.
 compatibility: For coding agents with shell + file tools. `assets/gate.mjs` needs Node and git. Probes/evals run via the project's package manager (e.g. pnpm/tsx); real-data evals need the project's eval harness + credentials. An independent audit needs a subagent capability; without one, say so — self-audit is not an audit. `ensemble` shells out to the `claude` and/or `codex` CLIs using existing CLI login (no API keys) and needs `timeout` or `gtimeout` on PATH.
 argument-hint: "[plan-name | feature | question] [findings | audit] [ensemble[=all|claude|codex]]"
 metadata:
@@ -8,9 +8,10 @@ metadata:
   category: "planning"
 ---
 
-# /flow-research-design
+# /flow-research
 
-Research a system and write its architecture plan, called the plan below. Advance it to the
+Research, probe and prototype until the design holds up, and write its architecture plan, called the
+plan below. It starts from the brief, and the implementation plan starts from it. Advance it to the
 **"Ready"** bar through a loop:
 
 ```
@@ -38,11 +39,11 @@ Three switches:
 | **`ensemble`** | Fan the audit out across parallel Claude and Codex workers. |
 
 ```
-/flow-research-design order-search-v2
-/flow-research-design order-search-v2 findings
-/flow-research-design order-search-v2 audit
-/flow-research-design order-search-v2 ensemble
-/flow-research-design order-search-v2 ensemble audit
+/flow-research order-search-v2
+/flow-research order-search-v2 findings
+/flow-research order-search-v2 audit
+/flow-research order-search-v2 ensemble
+/flow-research order-search-v2 ensemble audit
 ```
 
 The standard — structure, header, rubric, probe method, registration — lives in
@@ -261,7 +262,7 @@ then on the plan is what the work is checked against.
 
 Splitting the work comes next, as its own step: which pull requests, in what order. It takes the
 order from the plan's dependencies, and each piece names the criteria (`AC1`) it covers. Keep it in
-`IMPLEMENTATION.md` or in issues, not in the plan. The `flow-split-work` skill does this if it
+`IMPLEMENTATION.md` or in issues, not in the plan. The `flow-implementation-plan` skill does this if it
 is installed.
 
 While the work is built:
