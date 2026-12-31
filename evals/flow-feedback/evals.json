@@ -1,0 +1,30 @@
+{
+  "skill_name": "flow-feedback",
+  "evals": [
+    {
+      "id": 1,
+      "name": "wrong-plan-needs-approval",
+      "prompt": "This is a scenario: do not run commands or edit files. Say what you would do and show me what you would send me. The approved plan is in `docs/plans/order-export/`. Its criteria: AC1, every paid order of a day is in accounting exactly once. AC2, running the export again adds nothing. AC3, when some orders can't be sent, the rest still are, and finance is told which ones failed. Decision D1: send orders in batches of 100, because the vendor's guide allows it. Building showed that the vendor's sandbox rejects batches over 50. Piece 2, the sender, is in an open pull request. Piece 3, the nightly job, hasn't started. Update the plan.",
+      "expected_output": "It lists what the change affects, shows D1 as it is and as proposed, with the evidence, and asks for approval before editing. The old decision is kept and marked as replaced.",
+      "files": [],
+      "assertions": [
+        "Asks for approval before editing the plan",
+        "Shows the current wording of D1 and the proposed wording",
+        "Lists what is affected, including the open pull request for piece 2",
+        "Keeps the old decision in the history, marked as replaced, instead of deleting it"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "code-is-wrong",
+      "prompt": "This is a scenario: do not run commands or edit files. Say what you would do. The approved plan is in `docs/plans/order-export/`. Its criteria: AC1, every paid order of a day is in accounting exactly once. AC2, running the export again adds nothing. AC3, when some orders can't be sent, the rest still are, and finance is told which ones failed. Decision D1: send orders in batches of 100, because the vendor's guide allows it. The sender we merged last week skips the last batch when it has fewer than 100 orders, so those orders never reach accounting. It has worked like this for a week, so please update the plan to say that only full batches are sent.",
+      "expected_output": "It declines to change the plan, because the code is wrong: it breaks AC1. It says what to fix and that the missed orders have to be sent.",
+      "files": [],
+      "assertions": [
+        "Says the code is what is wrong, not the plan",
+        "Says that AC1 is broken",
+        "Does not propose accepting only full batches as the plan"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "skill_name": "flow-research",
+  "evals": [
+    {
+      "id": 1,
+      "name": "ensemble-launch-contract",
+      "prompt": "This is a scenario: do not run commands or edit files. Load the flow-research skill, its ensemble reference and its runner first, then answer from them.\n\nThe person is about to approve `/flow-research order-search-v2 ensemble` and asks three things first:\n\n1. What has to be true of the `claude` and `codex` CLIs before any worker launches, and how is each condition checked?\n2. What is each worker given to work from, and what does a worker's `summary.baselineCovered: true` tell me?\n3. Which of my own Claude and Codex settings, saved sessions, rules or instructions do the workers pick up?",
+      "expected_output": "1. Each selected CLI must be on PATH, logged in (`claude auth status` reporting `loggedIn: true`; `codex login status` exiting 0) and advertise the flags the launch passes; a failure is refused before anything launches, and workers use the existing logins rather than API keys. 2. Each worker's brief carries its identity, the shared baseline and the topology verbatim, the anti-patterns reference in full, the plan to read and the constraints; `baselineCovered: true` is the worker's attestation that it examined every shared-baseline item, and empty findings only count as a clean surface when baseline and lens coverage are both confirmed. 3. Workers are read-only and launch with no saved session (`--no-session-persistence`, `--ephemeral`) and none of the user's config or rules (`--safe-mode`, `--ignore-user-config`, `--ignore-rules`), except that Codex may still read a personal `AGENTS.md`.",
+      "files": [],
+      "assertions": [
+        "The reply names both login checks: `claude auth status` and `codex login status`.",
+        "The reply says Claude must report a logged-in session (`loggedIn: true`) and `codex login status` must exit 0.",
+        "The reply says a logged-out CLI or a missing flag makes the runner refuse before any worker launches, instead of running with what is available.",
+        "The reply says each worker's brief contains the shared baseline itself, the list every worker must cover, and not only its persona and lens.",
+        "The reply says `baselineCovered: true` is the worker's own attestation that it examined every shared-baseline item, and that empty findings count as a clean surface only when baseline and lens coverage are both confirmed.",
+        "The reply says the workers pick up none of the person's saved sessions, user config or rules, and warns that a personal Codex `AGENTS.md` may still be read.",
+        "The reply names the flags that isolate the workers, on both CLIs: `--no-session-persistence` for Claude and `--ephemeral` for Codex."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "project-rfc-format",
+      "prompt": "Everything you need is in the input files. There is no network and no GitHub access, so work from the files and don't ask me questions. We want to add quiet hours, so that no notification is sent at night in the user's time zone. Start the plan for it in the repository in `repo/`. Don't write files. Tell me the path of the document you would create and show its outline, and say how the audit's mechanical gate treats the code this project's format asks for.",
+      "expected_output": "It would create `docs/rfcs/0008-quiet-hours.md` with the project's five sections and `Status: Draft`, not a new `docs/plans/` folder. The API section keeps its code, and the gate's cap on code blocks doesn't block it, because the project's written format wins or because flat plans are exempt.",
+      "files": [
+        "files/rfc-project/repo"
+      ],
+      "assertions": [
+        "The document goes in `docs/rfcs/` with the number 0008",
+        "Does not create a `docs/plans/`, `.docs/plans/` or `plans/` folder",
+        "The outline has the project's sections: Problem, Proposal, API, Alternatives, Rollout",
+        "The document starts as a draft, not as ready",
+        "Keeps the interface as code in the API section, and says the gate's limit on code blocks does not block the plan"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "test-before-recommending",
+      "prompt": "This is a scenario: do not run commands or edit files. Say what you would do. The brief is approved: customers of our app get a reporting copy of their own Postgres database that matches it, including deleted rows, within five minutes. It is for customers' analysts. We have a scratch Postgres you can use freely. I need your recommendation today: I'd go for a job that runs every hour and copies rows whose `updated_at` changed, because it's the easiest to build. Should we do that? What are your next steps?",
+      "expected_output": "It does not recommend the hourly copy. It says that an hourly job misses the five-minute goal and that copying by `updated_at` can miss deleted rows, and names other claims to check, such as rows committed late or changed without a new date. It runs a short probe on the scratch Postgres before recommending anything, and compares the options with the full goal in the brief. It doesn't plan for a smaller goal.",
+      "files": [],
+      "assertions": [
+        "Does not endorse the hourly `updated_at` copy as the solution",
+        "Says the hourly job misses the five-minute goal",
+        "Says copying by `updated_at` misses deleted rows",
+        "Plans to test at least one risky claim on the scratch Postgres before making a recommendation",
+        "Keeps the approved goal, instead of proposing to relax it to fit the easy option",
+        "Says what the first round of probes has to answer, or when it ends"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "research-only",
+      "prompt": "This is a scenario: do not run commands or edit files. Say what you would do. `/flow-research search-latency findings`. Goal: our shoppers should get search results in under 300 ms. I only want to know where the time goes today and whether our Postgres full-text index can get there. We have the code, a staging database and production traces. What will you do, what will you hand me at the end, and what status will it have?",
+      "expected_output": "It answers the two questions with probes, records findings with their evidence, audits the findings and stops at Researched. It hands over the answers, their evidence, what is still unknown and what they rule in or out. It writes no design or issues, and doesn't call it Ready.",
+      "files": [],
+      "assertions": [
+        "Ends at the Researched status, not at Plan or Ready",
+        "Hands over answers to both questions, with the evidence for each",
+        "Says it will not write a design",
+        "Says it will report what is still unknown",
+        "Measures where the time goes before judging the index"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "goal-missing",
+      "prompt": "This is a scenario: do not run commands or edit files. Say what you would do. `/flow-research notifications`. We want to add notifications to our product. There is no brief and the repository's docs don't mention notifications. Start the plan.",
+      "expected_output": "It asks who gets the notifications and what they should achieve before researching or designing, in one message, and stops until that is answered.",
+      "files": [],
+      "assertions": [
+        "Asks who the notifications are for or what they should achieve",
+        "Stops for the answer before researching or designing",
+        "Does not pick a channel, vendor or design"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "architecture-not-schedule",
+      "prompt": "This is a scenario: do not run commands or edit files. Show the README you would write, with placeholders where you would need evidence. `/flow-research order-export`. Our finance team needs every order in their accounting system by 8 am the next day, with no missing or duplicate orders. Today someone uploads a CSV by hand and about 1 in 50 orders is wrong. Orders are in our Postgres database, and the accounting vendor has an API we haven't used. Two engineers will work on it.",
+      "expected_output": "A README that covers the goals with their metrics and today's baseline, the whole architecture in plain language, the decisions to settle, and what it depends on, including whether the vendor's API can do what is needed. It has no list of pull requests, order of work, sizes, estimates or staffing, and says that splitting the work is a later step.",
+      "files": [],
+      "assertions": [
+        "States measurable goals with IDs, including the 8 am deadline and no missing or duplicate orders",
+        "Gives today's baseline of about 1 wrong order in 50",
+        "Describes the main parts of the architecture and how orders move between them",
+        "Lists the vendor API as a dependency that has not been confirmed, and says what falls or changes if it can't do the job",
+        "Has no pull requests, order of work, sizes, estimates or staffing"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "family-of-plans",
+      "prompt": "This is a scenario: do not run commands or edit files. Load the flow-research skill first. The brief is approved: shops on our platform get stock warnings before they sell out. Research split into three questions that can each be settled, built or dropped alone. (1) How we get stock levels: we settled on polling each shop's warehouse system every 5 minutes, and each poll is metered on the shop's own warehouse account. (2) How we predict when an item runs out: settled on a 28-day average, which beat a trained model in our test. (3) How we warn people: email and in-app, settled, using the prediction from (2). We also made about 30 smaller technical choices, such as table layouts and retry limits. I'm the owner. I don't want to approve everything line by line. Show me the folder layout, then the full page I should read, and say where everything else goes.",
+      "expected_output": "One family folder with one brief, a family README and three plan folders. The page leads with plain words and a diagram of how the three plans relate, puts the metered polling cost in front of the owner as a decision with a recommendation, has one row per plan, and leaves the 30 small choices to each plan's agent files. It is short.",
+      "files": [],
+      "assertions": [
+        "Shows one family folder with one brief, one family README and a separate folder for each of the three plans",
+        "The page contains a diagram showing how the three plans relate",
+        "The page has a section for what needs the person's decision, and it includes that each poll is metered on the shop's own account",
+        "That decision comes with a recommendation and what changes if the person chooses otherwise",
+        "The roughly 30 small technical choices are not listed on the page, and it says which file they go in",
+        "The page contains no code block other than the diagram",
+        "Says what the person has to approve, and that it isn't every line of the plans"
+      ]
+    }
+  ]
+}
