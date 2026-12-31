@@ -7,25 +7,26 @@ and other agents that support it.
 ## The process
 
 Seven skills take work from an idea to something shipped and checked. Each one also works alone.
+Their names start with `flow-`, so they list together and don't clash with commands your agent already has.
 
 | Step | Skill | What it does | What you need |
 |---|---|---|---|
-| Shape | [`shape-idea`](skills/shape-idea/SKILL.md) | Settle the goal, who it is for and what is out of scope, on one page | An idea |
-| Research | [`research-architecture`](skills/research-architecture/SKILL.md) | Find out what holds up, and design the whole system: goals, metrics, architecture, dependencies and feasibility | A brief, or the goal in your own words |
-| Plan | [`plan-implementation`](skills/plan-implementation/SKILL.md) | Split the design into pieces and order them. Pull requests start here, not earlier | An approved design, or a clear feature |
-| Build | [`implement-change`](skills/implement-change/SKILL.md) | Build one piece with its tests, and stop if the design turns out to be wrong | An issue, a piece or a request |
-| Review | [`review-pr`](skills/review-pr/SKILL.md) | Read the code for problems, and check it against the plan | A pull request |
-| Test | [`verify-change`](skills/verify-change/SKILL.md) | Run the software and check every criterion | A pull request, branch or feature |
-| Update | [`update-plan`](skills/update-plan/SKILL.md) | Change the plan when it was wrong, with your approval, or close it once it ships | A plan |
+| Shape | [`flow-shape-idea`](skills/flow-shape-idea/SKILL.md) | Settle the goal, who it is for and what is out of scope, on one page | An idea |
+| Research | [`flow-research-design`](skills/flow-research-design/SKILL.md) | Find out what holds up, and design the whole system: goals, metrics, architecture, dependencies and feasibility | A brief, or the goal in your own words |
+| Plan | [`flow-split-work`](skills/flow-split-work/SKILL.md) | Split the design into pieces and order them. Pull requests start here, not earlier | An approved design, or a clear feature |
+| Build | [`flow-build-task`](skills/flow-build-task/SKILL.md) | Build one piece with its tests, and stop if the design turns out to be wrong | An issue, a piece or a request |
+| Review | [`flow-review-pr`](skills/flow-review-pr/SKILL.md) | Read the code for problems, and check it against the plan | A pull request |
+| Test | [`flow-test-build`](skills/flow-test-build/SKILL.md) | Run the software and check every criterion | A pull request, branch or feature |
+| Update | [`flow-update-plan`](skills/flow-update-plan/SKILL.md) | Change the plan when it was wrong, with your approval, or close it once it ships | A plan |
 
-[`next-step`](skills/next-step/SKILL.md) looks at what exists and runs the step that comes next. `/next-step <plan> run` keeps
+[`flow-next-step`](skills/flow-next-step/SKILL.md) looks at what exists and runs the step that comes next. `/flow-next-step <plan> run` keeps
 going until it needs you: to approve the brief, the plan or a change to either, or to merge.
 
 The approved plan is what everything after it is checked against. When code and plan disagree, the
 code gets fixed or the plan gets changed on purpose. Nobody edits the plan to match the code.
 
-You don't have to start at the top. For research alone, use `/research-architecture <topic> findings`.
-For a small fix, start at `implement-change`. Without a plan, each skill works from the issue or
+You don't have to start at the top. For research alone, use `/flow-research-design <topic> findings`.
+For a small fix, start at `flow-build-task`. Without a plan, each skill works from the issue or
 what you tell it.
 
 ## Around the process
@@ -68,14 +69,14 @@ through `gh`, a connector or the web.
 ```bash
 npx skills add emoralesb05/skills                    # every skill, in this project
 npx skills add emoralesb05/skills -g                 # every skill, in all projects
-npx skills add emoralesb05/skills@research-architecture      # one skill
+npx skills add emoralesb05/skills@flow-review-pr     # one skill
 ```
 
 Run the same command again to update. Some skills have new names, so an older install keeps the old
 folders. Remove those with:
 
 ```bash
-npx skills remove research-plan create-github-issue commit-standards generate-pr-description generate-release-notes scan-module review-collab-audit
+npx skills remove research-plan create-github-issue commit-standards generate-pr-description generate-release-notes scan-module review-collab-audit review-pr
 ```
 
 ## Working on the skills
@@ -84,6 +85,6 @@ Only `skills/` gets installed. Each folder there has to work alone, so a skill n
 outside its own folder. Evals and tests stay in this repository:
 
 ```bash
-node evals/run.mjs review-pr --only with_skill                 # evals, on your Claude Code login
-for t in tests/research-architecture/{validate,plans/*-cases}.mjs; do node "$t"; done   # script tests, no model
+node evals/run.mjs flow-review-pr --only with_skill                 # evals, on your Claude Code login
+for t in tests/flow-research-design/{validate,plans/*-cases}.mjs; do node "$t"; done   # script tests, no model
 ```

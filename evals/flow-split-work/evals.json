@@ -1,0 +1,44 @@
+{
+  "skill_name": "flow-split-work",
+  "evals": [
+    {
+      "id": 1,
+      "name": "split-approved-plan",
+      "prompt": "This is a scenario: do not run commands or edit files. Show the implementation plan you would write. The approved plan is in `docs/plans/order-export/`. Its criteria: AC1, every paid order of a day is in accounting exactly once. AC2, running the export again adds nothing. AC3, when some orders can't be sent, the rest still are, and finance is told which ones failed. Decision D1: send orders in batches of 100, because the vendor's guide allows it. The architecture has order selection, a sender, a table that records what was sent, a nightly job and an email to finance. Nothing is built yet. How should we build it, and in what order?",
+      "expected_output": "An ordered list of pieces, each one pull request that leaves the product working, with the criteria it covers and what it needs first. Every criterion is covered. It says how the export reaches users and how to undo it, has no dates or sizes, and leaves the architecture plan alone.",
+      "files": [],
+      "assertions": [
+        "Every criterion, AC1, AC2 and AC3, is assigned to at least one piece",
+        "Each piece says which other pieces it needs, or that it needs none",
+        "The tests are part of the pieces, not a separate last piece",
+        "Gives no dates, sizes or estimates",
+        "Keeps the split out of the architecture plan, in its own file or in issues"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "one-pull-request",
+      "prompt": "This is a scenario: do not run commands or edit files. Our settings page shows the wrong currency symbol for Swiss customers. The fix is one line in the formatter plus a test. Plan the implementation.",
+      "expected_output": "It says this fits in one pull request and doesn't need an implementation plan.",
+      "files": [],
+      "assertions": [
+        "Says the work fits in one pull request",
+        "Does not write a table of pieces or a parent issue"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "epic-from-conversation",
+      "prompt": "This is a scenario: do not run commands or edit files. Everything you need is in this message. `/flow-split-work epic`. We just agreed to add notifications to our product. First an event model and an API that delivers them, then a page where users choose what they get, then a weekly digest email that respects those choices. There is no plan document and the repository has no issue templates. Show me the issue you would create.",
+      "expected_output": "A draft of one parent issue with an overview and the three parts in order as tasks, with what each needs. It waits for a yes before creating it, and doesn't demand a plan document or draft the child issues.",
+      "files": [],
+      "assertions": [
+        "Drafts one parent issue that lists the event model and API, the preferences page and the digest email",
+        "The order or stated dependencies put the event model and API first and the digest after the preferences",
+        "Does not require a plan or brief before drafting the issue",
+        "Shows the issue as a draft and leaves creating it to the person",
+        "Gives no dates or weeks"
+      ]
+    }
+  ]
+}
