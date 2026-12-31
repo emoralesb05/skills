@@ -86,7 +86,8 @@ doesn't say, use `docs/plans/<name>/BRIEF.md`, or the plans folder it already ha
 repository yet, use whatever document the person can open and edit, and move it into the
 repository once there is one.
 
-Keep it to one page:
+Keep it to one page that a person can read in two minutes. Add a small diagram when the idea is a flow or
+has several parts, such as today beside after:
 
 ```md
 # <Idea>: brief
@@ -110,6 +111,10 @@ here, and say how it leads to the goal.>
 ## Assumptions
 | We assume | It would change the work if |
 |---|---|
+
+## Likely plans
+<Only when the idea holds several questions that could be settled, built or dropped separately. One line
+each, and what one needs from another. A guess at this point; the research settles it.>
 
 ## What has to be proven
 <The claims the idea depends on, riskiest first: the one that would end it comes first. No

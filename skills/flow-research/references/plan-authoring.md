@@ -25,12 +25,13 @@ existing plans directory, commonly `.docs/plans/`, `docs/plans/` or `plans/`. If
 none, default to `docs/plans/`. The rest of this doc says
 `<plans>/` for it.
 
-## Two shapes
+## Three shapes
 
 | Shape | When | Files |
 |---|---|---|
 | **Flat** `<name>.md` | small/clear work, little empirical risk | one file |
 | **Directory** `<name>/` | design forks to resolve or empirical risk | `README.md` (+ `ARCHITECTURE.md`, `RESEARCH.md`, `DECISIONS.md`, `probes/`, `evals/` as needed) |
+| **Family** `<name>/` | one idea that needs several plans | a family `README.md`, one `BRIEF.md`, and a plan folder for each |
 
 ```
 <plans>/<name>/
@@ -50,13 +51,50 @@ plan has enough resolved forks that the README's decision list stops being scann
 `evals/` only when a claim needs **real-data** validation. Scaffold each from the
 skill's `assets/templates.md`.
 
+## Families of plans
+
+One idea can need several plans. Keep them together, with one page a person can read to understand
+all of them:
+
+```
+<plans>/<family>/
+├── BRIEF.md     # one brief for the whole idea
+├── README.md    # the family page, for people
+├── <plan-a>/    # each a normal plan, with its own README.md and agent layer
+└── <plan-b>/
+```
+
+**Start with one plan.** Split it when a part has its own questions and could be approved, built or
+dropped without the others. Don't split by layer, by team or by pull request. Existing plans that
+turn out to belong together can become a family without moving: put the family page where the project's
+plans live, and link to them.
+
+- **The family page** says what the whole thing is, shows a diagram of the plans and what each gives the
+  others, lists what needs the person's decision anywhere in the family, and gives each plan one row: the
+  question it answers, what it owns, and its status. Same caps as any README. Template:
+  [`assets/templates.md`](../assets/templates.md).
+- **Every decision has one owner.** A decision that several plans rely on goes on the family page. Any other
+  belongs to one plan, and the rest link to it. Never restate it: two copies drift apart. An open call from
+  one plan appears on the family page only while it needs the person, linked to its plan.
+- **Criteria belong to the plans.** The family page says how the whole is judged and links to their IDs.
+- **What one plan gives another is a dependency**, listed on both sides, and confirmed or not like any other.
+- **Moving something between plans** is one change: move it, leave a pointer at the old place, and update
+  the family page and every plan that relied on it.
+- **Approval:** the person approves the brief and the family page. After that, each plan needs them only for its
+  own *What needs your decision* and its merge.
+- **The gate and audit** run on each plan, then once on the family folder for its page, links and shared
+  decisions. An open call holds back the plans that depend on it, not the rest.
+- **One level.** A family inside a family means the idea is really two.
+
+An agent working on one plan reads the family page and that plan, not the whole family.
+
 ## Two layers
 
 A plan directory has two readers, and conflating them is the most common way a good
 plan becomes unread.
 
-- **`README.md` is the human layer** — a person deciding whether this is the right thing
-  to build and whether it can work, orienting in one sitting.
+- **`README.md` is the human layer**, with the brief: a diagram, the calls only a person can make,
+  and enough to judge whether this is the right thing to build and whether it can work.
 - **Everything else is the agent layer** — an agent or an engineer already committed,
   who needs any detail resolvable without re-deriving it.
 
@@ -150,6 +188,8 @@ finding goes stale or gets reversed; say so plainly rather than protecting the b
    A deadline the person set is a constraint, and stays.
 9. **Registered + cross-linked.** The registration step below completed, or its failure
    recorded in the plan.
+10. **A person can approve it from the README.** The diagram and *What needs your decision* are there,
+    and no choice about cost, access, what users see or what is hard to undo sits only in the agent layer.
 
 ## The probe / research method
 

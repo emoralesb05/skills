@@ -61,7 +61,7 @@ export function build(root) {
   }
   const P = 'plans'
 
-  w(`${P}/INDEX.md`, `# Plans\n\n- [clean](./clean/README.md)\n- [drifted](./drifted/README.md)\n- [undetermined](./undetermined/README.md)\n- [expired](./expired/README.md)\n- [archived](./archived/README.md)\n- [anchors](./anchors/README.md)\n- [dirlink](./dirlink/README.md)\n- [verdicts](./verdicts/README.md)\n- [badpath](./badpath/README.md)\n- [unvouched](./unvouched/README.md)\n- [fresh](./fresh/README.md)\n- [stubvouch](./stubvouch/README.md)\n- [solovouch](./solovouch/README.md)\n- [noevidence](./noevidence/README.md)\n- [sibling](./sibling/README.md)\n- rechecked, mentioned, retagged, dashes, dashdead, barelink, wrapped, committed, editedprobe, flat, uncommitted, inprogress, terms, unparsed, building, builddirty, buildlater, buildstale, buildunready, buildnocommit, buildelsewhere, buildsquash\n`)
+  w(`${P}/INDEX.md`, `# Plans\n\n- [clean](./clean/README.md)\n- [drifted](./drifted/README.md)\n- [undetermined](./undetermined/README.md)\n- [expired](./expired/README.md)\n- [archived](./archived/README.md)\n- [anchors](./anchors/README.md)\n- [dirlink](./dirlink/README.md)\n- [verdicts](./verdicts/README.md)\n- [badpath](./badpath/README.md)\n- [unvouched](./unvouched/README.md)\n- [fresh](./fresh/README.md)\n- [stubvouch](./stubvouch/README.md)\n- [solovouch](./solovouch/README.md)\n- [noevidence](./noevidence/README.md)\n- [sibling](./sibling/README.md)\n- rechecked, mentioned, retagged, dashes, dashdead, barelink, wrapped, committed, editedprobe, flat, uncommitted, inprogress, terms, unparsed, building, builddirty, buildlater, buildstale, buildunready, buildnocommit, buildelsewhere, buildsquash, drawn, undrawn, drawncode, wordy, longrow, settled, history, family\n`)
   w(`${P}/sibling/README.md`, `# Sibling\n\n> **Status:** 📋 Plan\n> **Related:** [dirlink](../dirlink)\n`)
 
   const research = (id, extra, probe = 'probe 01') =>
@@ -145,6 +145,29 @@ export function build(root) {
   w(`${P}/verdicts/RESEARCH.md`,
     `# Research\n\n### F1 — measured claim <a id="f1"></a>\n> \`probe 01\` · **measured** · SNAP · **LIVE**\n\n### D1 — a judgment call <a id="d1"></a>\n> **decided** · **LIVE**\n\n## Verification log\n\n| Finding | Verdict |\n|---|---|\n| F1 | \`refuted\` |\n`)
   w(`${P}/verdicts/probes/01-a.ts`, probe('src/kept.ts'))
+
+  // --- the human layer: a diagram is asked for, Mermaid isn't code, and long rows aren't short lines
+  const drawing = '```mermaid\nflowchart LR\n  A[Orders] --> B[Report]\n```'
+  const long = Array(70).fill('word').join(' ')
+  for (const [name, body] of [
+    ['drawn', drawing],
+    ['undrawn', 'Nothing drawn.'],
+    ['drawncode', `${drawing}\n\n\`\`\`sql\nselect 1\n\`\`\``],
+    ['wordy', `${drawing}\n\n${Array(16).fill(long).join('\n')}`],
+    ['longrow', `${drawing}\n\n| # | Decision |\n|---|---|\n| 1 | ${long} |`],
+  ]) w(`${P}/${name}/README.md`, readme(name, body))
+
+  // --- settled / history: DECISIONS.md backs the plan by its current decisions, not by its log
+  for (const [name, heading] of [['settled', 'Current decisions'], ['history', '2026-01-02 — an old choice']]) {
+    w(`${P}/${name}/README.md`, readme(name, drawing))
+    w(`${P}/${name}/DECISIONS.md`, `# Decisions\n\n## ${heading}\n\nBacked by [F1](./RESEARCH.md#f1).\n`)
+    w(`${P}/${name}/RESEARCH.md`, research('F1', '').replace('`holds`', '`refuted`'))
+    w(`${P}/${name}/probes/01-a.ts`, probe('src/kept.ts'))
+  }
+
+  // --- family: the family page is the index of its plans, and the group has one entry in the main index
+  w(`${P}/family/README.md`, readme('Family', `${drawing}\n\n- [one](./one/README.md)`))
+  for (const name of ['one', 'left-out']) w(`${P}/family/${name}/README.md`, readme(name, `Part of [the family](../README.md).\n\n${drawing}`))
 
   // --- rechecked / mentioned: which row of the verification log is the finding's verdict
   const logged = (rows) => research('F1', '').replace(/\| F1 \| `holds` \|\n$/, rows)

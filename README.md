@@ -26,6 +26,17 @@ plan or a change to either, or to merge.
 The approved plan is what everything after it is checked against. When code and plan disagree, the
 code gets fixed or the plan gets changed on purpose. Nobody edits the plan to match the code.
 
+**People and agents read different things.** You read one page: a diagram, the few decisions that need you, and
+what the result will be judged on. That is what you approve. The rest is for agents.
+
+| | Files | What is in them |
+|---|---|---|
+| For people | `BRIEF.md`, `README.md` | The goal, how it fits together in a diagram, what needs your decision, what is still unknown |
+| For agents | `ARCHITECTURE.md`, `RESEARCH.md`, `DECISIONS.md`, `IMPLEMENTATION.md`, `probes/` | The mechanism, the evidence, every smaller decision, the pieces of work |
+
+One idea can become a **family** of plans, each with its own folder. The family has one brief and one page for
+people that shows how the plans fit together.
+
 You don't have to start at the top. For research alone, use `/flow-research <topic> findings`.
 For a small fix, start at `flow-build`. Without a plan, each skill works from the issue or
 what you tell it.

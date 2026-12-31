@@ -310,7 +310,10 @@ const box = (id, name, pass, detail, kind = 'defect') =>
   boxes.push({ id, name, pass, detail, kind: pass ? null : kind })
 const adoption = (total, adopted) => (total > 0 && adopted === 0 ? 'adoption' : 'defect')
 
-const citedIds = new Set([...unfenced(README).matchAll(ID)].map((m) => m[1]))
+// The README keeps only the decisions a person needs. The rest sit under "Current decisions" in
+// DECISIONS.md, and what they cite is just as load-bearing. The dated log below it is history.
+const settled = isDir ? (read(join(planPath, 'DECISIONS.md'))?.split(/^##\s+/m).find((s) => /^current decisions/i.test(s)) ?? '') : ''
+const citedIds = new Set([...unfenced(`${README}\n\n${settled}`).matchAll(ID)].map((m) => m[1]))
 // A checker that parsed nothing must say so. `0/0` is never a pass - see anti-patterns § 10.
 // `S3`, `Q3` and `P95` look like finding ids too, so a citation alone isn't proof that
 // findings exist. A bold provenance tag is, and so is an entry that starts with an id in a
@@ -324,7 +327,13 @@ const blindMsg = `BLIND: parsed 0 findings from RESEARCH.md but README cites ${c
 // ---------------------------------------------------------------- readme-caps
 {
   const lines = README.split('\n')
-  const fences = (README.match(/^```/gm) ?? []).length
+  // A Mermaid diagram is a picture for the reader, not code.
+  const drawn = README.replace(/^```mermaid\b[\s\S]*?^```[ \t]*$/gm, '')
+  const fences = (drawn.match(/^```/gm) ?? []).length
+  const count = (s) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length
+  const words = count(drawn)
+  const longRows = drawn.split('\n').filter((l) => l.startsWith('|') && count(l) > 60).length
+  const pictured = drawn !== README || /!\[[^\]]*\]\([^)]+\)|<img\b/i.test(README)
   const header = []
   for (const l of lines) {
     if (l.startsWith('>')) header.push(l)
@@ -336,8 +345,14 @@ const blindMsg = `BLIND: parsed 0 findings from RESEARCH.md but README cites ${c
   // A flat plan has no lower layer to move code into.
   if (isDir && fences > 0) bad.push(`${fences / 2 | 0} fenced block(s) (cap 0)`)
   if (headerWords > 120) bad.push(`${headerWords}-word status header (cap 120)`)
+  if (isDir && words > 1000) bad.push(`${words} words (cap 1000)`)
+  if (isDir && longRows) bad.push(`${longRows} table row(s) over 60 words`)
+  // A plan written before diagrams were asked for has one thing to add, not a defect.
+  const onlyPicture = isDir && !pictured && bad.length === 0
+  if (isDir && !pictured) bad.push('no diagram')
   box('readme-caps', 'README within human-layer caps', bad.length === 0,
-    bad.length ? bad.join('; ') : `${lines.length} lines, ${isDir ? '0 fences, ' : ''}${headerWords}-word header`)
+    bad.length ? bad.join('; ') : `${lines.length} lines, ${words} words, ${isDir ? '0 code fences, ' : ''}${headerWords}-word header`,
+    onlyPicture ? 'adoption' : 'defect')
 }
 
 // --------------------------------------------------------------- probe-backed

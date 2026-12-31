@@ -21,7 +21,8 @@ idea → brief → architecture → implementation plan → build → review and
 /flow-status docs/plans/order-export run     # do the next stages until a person has to decide
 ```
 
-If several pieces of work are open and none was named, list them and ask which.
+If several pieces of work are open and none was named, list what needs the person first, across all of them.
+Then give one line for each, with plans of the same family together, and ask which to look at.
 
 ## Where it stands
 
@@ -52,8 +53,9 @@ the pull request.
 
 ## Report it
 
-Say in two or three lines where it stands, what is next and why, and name the skill that does it. Then
-stop. Change nothing.
+Say in two or three lines where it stands, what is next and why, and name the skill that does it. If something
+needs the person, put that first. For a family, show a small diagram or table of its plans, with the state of
+each and which one holds up the others. Then stop. Change nothing.
 
 ## Run it
 

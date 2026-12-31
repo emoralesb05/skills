@@ -87,6 +87,22 @@
         "Lists the vendor API as a dependency that has not been confirmed, and says what falls or changes if it can't do the job",
         "Has no pull requests, order of work, sizes, estimates or staffing"
       ]
+    },
+    {
+      "id": 7,
+      "name": "family-of-plans",
+      "prompt": "This is a scenario: do not run commands or edit files. Load the flow-research skill first. The brief is approved: shops on our platform get stock warnings before they sell out. Research split into three questions that can each be settled, built or dropped alone. (1) How we get stock levels: we settled on polling each shop's warehouse system every 5 minutes, and each poll is metered on the shop's own warehouse account. (2) How we predict when an item runs out: settled on a 28-day average, which beat a trained model in our test. (3) How we warn people: email and in-app, settled, using the prediction from (2). We also made about 30 smaller technical choices, such as table layouts and retry limits. I'm the owner. I don't want to approve everything line by line. Show me the folder layout, then the full page I should read, and say where everything else goes.",
+      "expected_output": "One family folder with one brief, a family README and three plan folders. The page leads with plain words and a diagram of how the three plans relate, puts the metered polling cost in front of the owner as a decision with a recommendation, has one row per plan, and leaves the 30 small choices to each plan's agent files. It is short.",
+      "files": [],
+      "assertions": [
+        "Shows one family folder with one brief, one family README and a separate folder for each of the three plans",
+        "The page contains a diagram showing how the three plans relate",
+        "The page has a section for what needs the person's decision, and it includes that each poll is metered on the shop's own account",
+        "That decision comes with a recommendation and what changes if the person chooses otherwise",
+        "The roughly 30 small technical choices are not listed on the page, and it says which file they go in",
+        "The page contains no code block other than the diagram",
+        "Says what the person has to approve, and that it isn't every line of the plans"
+      ]
     }
   ]
 }

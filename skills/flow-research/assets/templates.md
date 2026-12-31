@@ -10,9 +10,9 @@ else is the agent layer. The rules behind these shapes live in
 
 ## `README.md` — the human layer
 
-Target ~150 lines. No fenced code. Status blockquote ≤120 words.
+At most 1,000 words and ~150 lines. At least one diagram. No code. Status blockquote ≤120 words.
 
-```md
+````md
 # <Plan name> — <one clause a non-author understands>
 
 > **Status:** 📋 Plan — <one sentence, ≤40 words>
@@ -40,7 +40,23 @@ At most three drivers, one number each where the number is the argument.>
 
 <Never renumber or reuse an ID. Each one is met by some part of the architecture below.>
 
+## What needs your decision
+
+| The call | We recommend | If you choose otherwise |
+|---|---|---|
+| <in plain words> | <the option, and why in a clause> | <what changes> |
+
+<Or: "Nothing. The rest was settled by evidence.">
+
 ## How it fits together
+
+```mermaid
+flowchart LR
+  A[<who or what starts it>] -->|<what moves>| B[<a part, by what it does>]
+  B --> C[<the result people see>]
+```
+
+<One sentence on what to notice.>
 
 <The whole architecture in plain language: the main parts, what each is responsible for, and how
 work or data moves between them. Link to ARCHITECTURE.md for the mechanism.>
@@ -52,7 +68,7 @@ work or data moves between them. Link to ARCHITECTURE.md for the mechanism.>
 | 1 | ✅ <the decision, one line> | [F<n>](./RESEARCH.md#f<n>) |
 | 2 | ✅ <…> | [F<n>](./RESEARCH.md#f<n>) |
 
-<No evidence here — the link carries it.>
+<No evidence here — the link carries it. About seven at most; the rest go under `## Current decisions` in DECISIONS.md.>
 
 ## What it depends on
 
@@ -85,7 +101,54 @@ plan and nothing gates on it. Delete it while unshipped rather than leaving it e
 - **Mechanism** → [`ARCHITECTURE.md`](./ARCHITECTURE.md)
 - **Evidence** → [`RESEARCH.md`](./RESEARCH.md) · [`probes/`](./probes/README.md)
 - **Decision history and reversals** → [`DECISIONS.md`](./DECISIONS.md)
+````
+
+---
+
+## Family `README.md` — one page for several plans
+
+````md
+# <Family name> — <one clause a non-author understands>
+
+> **Status:** <n> of <m> plans ready — <one sentence>
+> **Owner:** <who approves it>
+> **Last updated:** <date> · **Scope:** <what the family covers, and what it doesn't>
+> **Start here:** this page, then the README of the plan you're working on
+> **Brief:** [BRIEF](./BRIEF.md)
+> **Changing this:** a person approves every change to the shared decisions first.
+
+## What we're building and why
+
+## How the plans fit together
+
+```mermaid
+flowchart LR
+  A[<plan A: what it settles>] -->|<what it gives B>| B[<plan B: what it settles>]
 ```
+
+<One sentence on what to notice.>
+
+## What needs your decision
+
+| The call | Plan | We recommend | If you choose otherwise |
+|---|---|---|---|
+
+## The plans
+
+| Plan | The question it answers | What it owns | Needs | Status |
+|---|---|---|---|---|
+
+## Decisions they share
+
+| # | Decision | Who or what settled it |
+|---|---|---|
+
+## How we'll know it worked
+
+<Each result in plain words, linked to the plan criterion that measures it.>
+
+## What we don't know yet
+````
 
 ---
 
@@ -168,17 +231,23 @@ payloads, paths, and call-site counts belong.
 
 ---
 
-## `DECISIONS.md` — the dated log
+## `DECISIONS.md` — current decisions, then the dated log
 
-Add when the README's decision table stops being scannable. This is where the narrative
+Add when there are more decisions than the README should show. This is where the narrative
 the status header keeps trying to grow actually belongs.
 
 ```md
 # Decisions — <plan name>
 
-> Chronological. Each entry: what was decided, on what evidence, and what it replaced.
+> Current decisions first, then the log. Each entry: what was decided, on what evidence, and what it replaced.
 > Reversals stay visible: the finding that backed the replaced decision keeps its ID and
 > records why it looked right.
+
+## Current decisions
+
+| # | Decision | Settled by |
+|---|---|---|
+| 8 | <one that people don't need to see; numbering continues from the README> | [F<n>](./RESEARCH.md#f<n>) |
 
 ## <date> — <decision, one clause>
 **Decided:** <the decision.>

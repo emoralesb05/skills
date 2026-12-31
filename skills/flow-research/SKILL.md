@@ -71,7 +71,7 @@ anything else with a clear message rather than guessing.
 | [`finding-lifecycle.md`](./references/finding-lifecycle.md) | **always** — staleness is recomputed every audit |
 | [`verification.md`](./references/verification.md) | **always** — § Auditing a plan defines the audit |
 | [`anti-patterns.md`](./references/anti-patterns.md) | auditing, designing probes, writing coverage gaps |
-| [`readme-standard.md`](./references/readme-standard.md) | the README box is failing |
+| [`readme-standard.md`](./references/readme-standard.md) | you write or change a README or family page, or its box fails |
 | [`ensemble.md`](./references/ensemble.md) | `ensemble` is set |
 | [`assets/gate.mjs`](./assets/gate.mjs) | **every audit** — settles the seven mechanical boxes |
 | [`assets/snapshot.mjs`](./assets/snapshot.mjs) | **every audit on a dirty tree** — computes and publishes the snapshot record the gate verifies against |
@@ -102,8 +102,17 @@ could be read two ways that lead to different designs, ask in one message and st
 answered. A technology the person named is a preference unless they said it is required.
 
 **Keep it small enough to approve.** A plan is one set of decisions that a person can read and say yes
-to. If the README won't fit its cap, or new rounds mostly repair earlier ones, stop and tell the
-person. Propose splitting it, or approving the settled part and leaving the rest as open questions.
+to from one page. If the README won't fit its caps, or new rounds mostly repair earlier ones, stop and tell
+the person. Propose a family of plans, or approving the settled part and leaving the rest as open questions.
+
+**One idea can need several plans.** Keep them as a family: one brief, one page for people that shows how the
+plans fit together, and a plan for each question that can be settled on its own. When the target is in a
+family, read its page first, and don't settle there what another plan owns. See *Families of plans* in
+[`plan-authoring.md`](./references/plan-authoring.md).
+
+**Write for two readers.** People get the README: a diagram, the calls only they can make, and the few
+decisions that shape the result. Agents get the rest. The person approves the first, so nothing they'd want
+to decide may sit only in the second.
 
 **Name who approves it.** Take it from the brief. If nobody is named, ask before calling the plan ready.
 Approval is the merge to the default branch, so a plan kept on a long-lived branch is still a draft.
@@ -130,7 +139,7 @@ record lands in `<plans>/.research-runs/`, beside the file rather than inside it
 stamped with that, not with a bare SHA: mid-loop the plan is usually uncommitted, and a
 bare SHA names a tree that was never measured.
 
-**New plan** (target doesn't exist, or holds only a brief) → scaffold per the standard's "Two shapes" from
+**New plan** (target doesn't exist, or holds only a brief) → scaffold per the standard's "Three shapes" from
 `assets/templates.md`, only the files the work needs. Open at `Placeholder` if
 user/product questions remain, else `📋 Plan` / `🔬 Researched`. Never `✅ Ready`:
 an unaudited plan has not earned it. Then enter the loop.
@@ -210,7 +219,7 @@ Use the probe, writing, and registration methods in
 [`plan-authoring.md`](./references/plan-authoring.md). Apply
 [`finding-lifecycle.md`](./references/finding-lifecycle.md) to stable IDs and statuses;
 stamp new empirical findings with the audited snapshot. Read
-[`readme-standard.md`](./references/readme-standard.md) only when the README box fails.
+[`readme-standard.md`](./references/readme-standard.md) when you change the README or its box fails.
 Registration must report every failed spine, reciprocal-link, or consistency update and
 record the gap in the plan.
 
@@ -264,7 +273,9 @@ ceremony.
 
 ## After Ready
 
-The person approves the plan, usually by merging its pull request. Stop there and ask for it. From
+The person approves the plan, usually by merging its pull request. Stop there and ask for it. Show them
+the diagram, what needs their decision and what you'd recommend, and link the README. Don't ask them to
+read the agent layer. From
 then on the plan is what the work is checked against.
 
 Splitting the work comes next, as its own step: which pull requests, in what order. It takes the

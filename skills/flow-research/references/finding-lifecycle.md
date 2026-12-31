@@ -33,6 +33,15 @@ Tag describes *how much weight the evidence carries*. Status describes *whether 
 still applies*. They move independently: a `measured` finding can be `STALE`, and a
 `decided` one can be `REVERSED`.
 
+## Keep a finding short
+
+A finding is the claim, the number, what would have refuted it and how to rerun it: about 300 words at
+most. Agents load `RESEARCH.md` whole, and one that no longer fits stops being used.
+
+- Raw output and long run histories go in `evidence/`, linked from the finding.
+- A second claim is a second finding.
+- When one is replaced, cut it to its claim, why it looked right, and what replaced it. Git has the rest.
+
 ## Stable IDs
 
 - **Preserve an ID** when the claim's wording, probe, tag, or status changes.

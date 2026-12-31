@@ -37,7 +37,8 @@ touch: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md` and what they point to, inclu
 docs. The rule closest to the code wins, unless an organization rule is marked mandatory.
 
 Read the plan on the default branch, where the approved version is. If it is only on another branch,
-it isn't approved: ask before you build on it. A plan isn't required. A clear
+it isn't approved: ask before you build on it. Load the plan's README, what the piece's *Read first* names,
+and the family page if there is one. Open more only when you need it. A plan isn't required. A clear
 bug or small change only needs what has to be true when it is done.
 
 Write down that list, using the plan's IDs (`AC1`) where it has them. If you can't tell what done

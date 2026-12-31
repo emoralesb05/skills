@@ -42,13 +42,16 @@ recommend researching it again instead of patching it.
 Search for every ID and term involved, and list what you find:
 
 - the standard or architecture doc, the brief, and the plan's goals, decisions, dependencies and evidence
+- the other plans in its family, and any plan elsewhere that links to it. Change a shared decision where it is
+  owned, never in a copy
 - pieces and issues not started, and pull requests that are open
 - merged work that no longer fits
 - checks that no longer prove anything
 
 ### 3. Propose it
 
-Show the person, in one message:
+Show the person, in one message they can decide from without opening the plan. Say it in plain words, and put IDs
+and file names after them. When the change moves parts around, show a small diagram before and after:
 
 - what was found, with the evidence
 - the change, as the words now and the words proposed

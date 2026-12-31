@@ -100,9 +100,11 @@ architecture plan.
 > Builds [the plan](./README.md). This file can change without a new approval of the plan.
 
 ## Pieces
-| # | Delivers | Criteria | Needs | Issue | State |
-|---|---|---|---|---|---|
-| 1 | <what works once it is merged> | AC1 | none | <#n> | To do |
+<With more than three pieces, a Mermaid flowchart of what needs what comes first.>
+
+| # | Delivers | Criteria | Needs | Read first | Issue | State |
+|---|---|---|---|---|---|---|
+| 1 | <what works once it is merged> | AC1 | none | <the plan sections, decisions and standards this piece needs> | <#n> | To do |
 
 ## Reaching users
 <What is hidden, what runs in between, and how to undo it.>
@@ -115,6 +117,11 @@ architecture plan.
 | Criterion | Result | Commit | Evidence |
 |---|---|---|---|
 ```
+
+*Read first* is what lets an agent build one piece without loading the whole plan, so name sections, not files.
+
+In a family, each plan has its own `IMPLEMENTATION.md`. When a piece needs one from another plan, name both,
+such as `collection #3`, and check that the other plan lists it.
 
 The last two tables start empty. Building fills in the first and checking fills in the second.
 States are To do, Blocked, In progress, In review and Merged. When a piece has an issue or a pull request,
